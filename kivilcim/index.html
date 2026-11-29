@@ -3275,6 +3275,9 @@ html body:not(.dmode) #panel.homep>.skbar::before,html body:not(.dmode) #panel.h
 html body:not(.dmode) #panel.homep>.skbar::before{left:-10px}html body:not(.dmode) #panel.homep>.skbar::after{right:-10px}
 
 /* v857 renkli görünümler */
+
+/* v860 rehber eli: etiket elin yanında, Rehber kutusunu kapatmasın */
+#tutHand.up b{top:-50px!important;bottom:auto!important;left:34px!important;right:auto!important;transform:none}
 </style>
 </head>
 <body>
@@ -5645,7 +5648,7 @@ function tutHandTick(){let h=document.getElementById('tutHand');if(!h){h=documen
  let t=null;try{if(!npcOn&&!dun&&!PV)t=tutTarget();}catch(e){}
  const b=document.getElementById('boot');if(b&&getComputedStyle(b).display!=='none')t=null;
  if(!t||!t[0]||!t[0].getBoundingClientRect().width){h.style.display='none';return;}
- const r=t[0].getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width*.5)+'px';const up=r.top>innerHeight*.8;h.style.top=(up?r.top+4:r.top+r.height*.55)+'px';const hi=h.querySelector('i');if(hi.textContent!==(up?'👇':'👆'))hi.textContent=up?'👇':'👆';const lb=h.querySelector('b');if(lb.textContent!==t[1])lb.textContent=t[1];lb.style.transform='';const lr=lb.getBoundingClientRect();if(lr.left<4)lb.style.transform=(up?'translateX(-50%) ':'')+`translateX(${4-lr.left}px)`;else if(lr.right>innerWidth-4)lb.style.transform=(up?'translateX(-50%) ':'')+`translateX(${innerWidth-4-lr.right}px)`;
+ const r=t[0].getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width*.5)+'px';const up=r.top>innerHeight*.8;h.style.top=(up?r.top+4:r.top+r.height*.55)+'px';const hi=h.querySelector('i');if(hi.textContent!==(up?'👇':'👆'))hi.textContent=up?'👇':'👆';const lb=h.querySelector('b');if(lb.textContent!==t[1])lb.textContent=t[1];lb.style.transform='';const lr=lb.getBoundingClientRect();if(lr.left<4)lb.style.transform=`translateX(${4-lr.left}px)`;else if(lr.right>innerWidth-4)lb.style.transform=`translateX(${innerWidth-4-lr.right}px)`;
  h.classList.toggle('up',up);}
 setInterval(()=>{try{tutHandTick();}catch(e){}},250);
 function navLocks(){document.querySelectorAll('#tabs .tab[data-tab]').forEach(x=>{const f=NAVLK[x.dataset.tab];x.classList.toggle('nlk',!!f&&!f());});}
