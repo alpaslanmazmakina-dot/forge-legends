@@ -1836,7 +1836,7 @@ body.dmode #sceneWrap{justify-content:stretch!important}body.dmode #scene{flex:1
  #tabs .tab .nvi{max-width:50px}#tabs .tab.big .nvi{max-width:58px}
 }
 /* v490: giriş ekranı Legend of Mushroom tarzı */
-#boot .bt-bg{background:url(a/ref/boot.webp?v=4) center bottom/cover no-repeat,#7fc8f0!important;animation:btBgIn 1.2s ease-out}
+#boot .bt-bg{background:url(a/ref/boot.webp?v=5) center bottom/cover no-repeat,#7fc8f0!important;animation:btBgIn 1.2s ease-out}
 @keyframes btBgIn{from{transform:scale(1.08);filter:brightness(.6)}to{transform:none;filter:none}}
 #boot .bt-bg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#0007 60%,#000a)}
 #boot .bt-logo{top:5%!important;filter:drop-shadow(0 6px 0 #4a2000) drop-shadow(0 0 18px #fff8)!important}
@@ -5654,11 +5654,12 @@ function tutTarget(){if(S.tut>=TUT.length)return null;const q=x=>document.queryS
   case 7:if(mo||tab!=='home')return null;{const b=q('#bossCh');return b&&b.offsetParent?[b,'Mücadeleye dokun']:null;}
  }return null;}
 const TUTSVG=`<svg viewBox='0 0 46 72' width='32' height='50'><g stroke='#7a4a1c' stroke-width='2.6' stroke-linejoin='round' fill='#fffaf0'><rect x='24' y='28' width='11' height='20' rx='5.5'/><rect x='32' y='31' width='11' height='20' rx='5.5'/><rect x='8' y='2' width='13' height='36' rx='6.5'/><rect x='4' y='32' width='37' height='28' rx='11'/><ellipse cx='6' cy='46' rx='5.5' ry='9'/></g><g fill='none' stroke='#e2cba0' stroke-width='2' stroke-linecap='round'><path d='M23 36v12'/><path d='M31 40v8'/></g><path d='M9 6v14' stroke='#fff' stroke-width='3' stroke-linecap='round' opacity='.9'/><rect x='9' y='58' width='28' height='12' rx='4' fill='#ffc93a' stroke='#7a4a1c' stroke-width='2.6'/></svg>`;
+const TUTARROW=`<svg viewBox='0 0 40 54' width='34' height='46'><defs><linearGradient id='tag' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff3b0'/><stop offset='1' stop-color='#f2a21a'/></linearGradient></defs><path d='M13 3h14v20h10L20 51 3 23h10z' fill='url(#tag)' stroke='#7a4a1c' stroke-width='3' stroke-linejoin='round'/><path d='M16 7h8v16' fill='none' stroke='#fff' stroke-opacity='.75' stroke-width='2.5' stroke-linecap='round'/></svg>`;
 function tutHandTick(){let h=document.getElementById('tutHand');if(!h){h=document.createElement('div');h.id='tutHand';h.innerHTML='<b></b><i>👆</i>';document.body.appendChild(h);}
  let t=null;try{if(!npcOn&&!dun&&!PV)t=tutTarget();}catch(e){}
  const b=document.getElementById('boot');if(b&&getComputedStyle(b).display!=='none')t=null;
  if(!t||!t[0]||!t[0].getBoundingClientRect().width){h.style.display='none';return;}
- const r=t[0].getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width*.5)+'px';const up=r.top>innerHeight*.8;h.style.top=(up?r.top+4:r.top+r.height*.55)+'px';const hi=h.querySelector('i');if(!hi.firstChild||hi.firstChild.nodeName!=='svg')hi.innerHTML=TUTSVG;const lb=h.querySelector('b');if(lb.textContent!==t[1])lb.textContent=t[1];lb.style.transform='';const lr=lb.getBoundingClientRect();if(lr.left<4)lb.style.transform=`translateX(${4-lr.left}px)`;else if(lr.right>innerWidth-4)lb.style.transform=`translateX(${innerWidth-4-lr.right}px)`;
+ const r=t[0].getBoundingClientRect();h.style.display='block';h.style.left=(r.left+r.width*.5)+'px';const up=r.top>96;h.style.top=(r.top+r.height*.5)+'px';h.style.setProperty('--hh',Math.min(r.height/2,60)+'px');h.style.setProperty('--gs',Math.max(84,Math.min(r.width,150)+40)+'px');const hi=h.querySelector('i');if(!hi.firstChild||hi.firstChild.nodeName!=='svg')hi.innerHTML=TUTARROW;const lb=h.querySelector('b');if(lb.textContent!==t[1])lb.textContent=t[1];lb.style.translate='';const lr=lb.getBoundingClientRect();if(lr.left<4)lb.style.translate=`calc(-50% + ${4-lr.left}px) 0`;else if(lr.right>innerWidth-4)lb.style.translate=`calc(-50% + ${innerWidth-4-lr.right}px) 0`;
  h.classList.toggle('up',up);}
 setInterval(()=>{try{tutHandTick();}catch(e){}},250);
 function navLocks(){document.querySelectorAll('#tabs .tab[data-tab]').forEach(x=>{const f=NAVLK[x.dataset.tab];x.classList.toggle('nlk',!!f&&!f());});}
@@ -8130,5 +8131,17 @@ const BKV={
 
 
 </script>
-<style>/* v864: para kutuları sahneye uyumlu yarı saydam cam */html body #curr .res{border-radius:999px!important;overflow:hidden;background:rgba(255,248,225,.16)!important;border:1px solid rgba(255,236,170,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 5px #0005,inset 0 1px 0 #fff6!important;text-shadow:0 1px 2px #000c,0 0 3px #000a}html body #curr .res.g{color:#ffe27a!important}html body #curr .res.w span{color:#fff!important}html body .pw .pwi{width:22px!important;height:22px!important;filter:drop-shadow(0 1px 1px #0008)}html body #curr{overflow:visible!important;gap:10px!important}html body #curr .res{overflow:visible!important;padding-right:15px!important;margin-right:2px}html body #curr .rplus{display:block!important;left:auto!important;right:-7px!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);width:17px;height:17px;line-height:15px;font-size:14px;z-index:2}</style></body>
+<style>/* v864: para kutuları sahneye uyumlu yarı saydam cam */html body #curr .res{border-radius:999px!important;overflow:hidden;background:rgba(255,248,225,.16)!important;border:1px solid rgba(255,236,170,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 5px #0005,inset 0 1px 0 #fff6!important;text-shadow:0 1px 2px #000c,0 0 3px #000a}html body #curr .res.g{color:#ffe27a!important}html body #curr .res.w span{color:#fff!important}html body .pw .pwi{width:22px!important;height:22px!important;filter:drop-shadow(0 1px 1px #0008)}html body #curr{overflow:visible!important;gap:10px!important}html body #curr .res{overflow:visible!important;padding-right:15px!important;margin-right:2px}html body #curr .rplus{display:block!important;left:auto!important;right:-7px!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);width:17px;height:17px;line-height:15px;font-size:14px;z-index:2}</style><style>/* v867 rehber işareti: el yerine zıplayan altın ok + yumuşak parıltı (kutu/halka yok) */
+html body #tutHand::before{left:calc(var(--gs,110px)/-2)!important;top:calc(var(--gs,110px)/-2)!important;width:var(--gs,110px)!important;height:var(--gs,110px)!important;border:none!important;border-radius:50%!important;box-shadow:none!important;background:radial-gradient(circle,rgba(255,236,150,.6) 0,rgba(255,210,90,.28) 42%,transparent 70%)!important;animation:thGlow 1.4s ease-in-out infinite!important}
+@keyframes thGlow{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+html body #tutHand i{left:-17px!important;font-size:0!important;filter:drop-shadow(0 0 7px #ffd25a) drop-shadow(0 3px 2px #0008)!important}
+html body #tutHand.up i{top:calc(var(--hh,30px)*-1 - 50px)!important;animation:thArU .8s ease-in-out infinite!important}
+html body #tutHand.up i svg{transform:none!important}
+html body #tutHand:not(.up) i{top:calc(var(--hh,30px) + 4px)!important;animation:thArD .8s ease-in-out infinite!important}
+html body #tutHand:not(.up) i svg{transform:rotate(180deg)!important}
+@keyframes thArU{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes thArD{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+html body #tutHand.up b{top:calc(var(--hh,30px)*-1 - 88px)!important;left:0!important;right:auto!important;translate:-50% 0}
+html body #tutHand:not(.up) b{top:calc(var(--hh,30px) + 56px)!important;left:0!important;right:auto!important;bottom:auto!important;translate:-50% 0}
+</style></body>
 </html>
