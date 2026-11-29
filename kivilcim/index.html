@@ -6164,8 +6164,8 @@ function wFix(W){const key=W.r.join(',');if(WFIX[key])return WFIX[key];const [rx
    if(wn>wp){vx=-vx;vy=-vy;const T=t0;t0=-t1;t1=-T;}/* v: sap→uç (ağır uç) yönü */
    const len=t1-t0,gx=mx+vx*(t0+len*.13),gy=my+vy*(t0+len*.13);const wid=u1-u0,round=len/Math.max(1,wid)<1.6;o={ang:-Math.PI/2-Math.atan2(vy,vx),len,gx:round?mx+vx*(t0+len*.05):gx,gy:round?my+vy*(t0+len*.05):gy,round};}}catch(e){}
  if(!o)o={ang:0,len:Math.max(rw,rh),gx:rw/2,gy:rh*.9};WFIX[key]=o;return o;}
-function narFist(w,h,t,anim,q,front){if(!NAR_EQ)return;const W0=narWpn();if(!W0)return;if(anim==='die'||(anim==='atk'&&q>=.06&&q<.6))return;const F=wFix(W0),RV0=window.__RV||[.62,.26,.5,0];if(!!front!==!!(F.round&&RV0[3]))return;const sw=anim==='walk'?Math.sin(hero.walk*1.15)*.07:Math.sin(t*3.4)*.035;
- ctx.save();const RV=window.__RV||[.62,.26,.5];ctx.translate(w*(F.round?RV[0]:.42),-h*(F.round?RV[1]:.22));ctx.rotate(.22+sw);const sc=(F.round?h*RV[2]:h*1.0)/F.len;ctx.save();ctx.scale(sc,sc);ctx.rotate(F.ang);ctx.drawImage(W0.im,W0.r[0],W0.r[1],W0.r[2],W0.r[3],-F.gx,-F.gy,W0.r[2],W0.r[3]);ctx.restore();
+function narFist(w,h,t,anim,q,front){if(!NAR_EQ)return;const W0=narWpn();if(!W0)return;if(anim==='die'||(anim==='atk'&&q>=.06&&q<.6))return;const F=wFix(W0),RND=!!F.round||(W0.r[2]/W0.r[3]>.7&&W0.r[2]/W0.r[3]<1.45),RV0=window.__RV||[.62,.26,.5,1];if(!!front!==!!(RND&&RV0[3]))return;const sw=anim==='walk'?Math.sin(hero.walk*1.15)*.07:Math.sin(t*3.4)*.035;
+ ctx.save();const RV=window.__RV||[.62,.24,.5];ctx.translate(w*(RND?RV[0]:.42),-h*(RND?RV[1]:.22));ctx.rotate(.22+sw);const sc=(RND?h*RV[2]:h*1.0)/F.len;ctx.save();ctx.scale(sc,sc);ctx.rotate(F.ang);ctx.drawImage(W0.im,W0.r[0],W0.r[1],W0.r[2],W0.r[3],-F.gx,-F.gy,W0.r[2],W0.r[3]);ctx.restore();
  /* v640b: ayrı el çizilmez (kullanıcı istemedi) */ctx.restore();}
 function narHand(w,h,t,anim){if(!NAR_EQ)return;if(narWpn())return;const W0=null,sw=anim==='walk'?Math.sin(hero.walk*1.15)*.08:Math.sin(t*3.4)*.04;ctx.save();ctx.translate(w*.38,-h*.4);ctx.rotate(.42+sw);
  if(W0){const r=W0.r,L=h*.8,f=L/Math.max(r[2],r[3]),dw=r[2]*f,dh=r[3]*f;ctx.drawImage(W0.im,r[0],r[1],r[2],r[3],-dw/2,-dh*.86,dw,dh);}
