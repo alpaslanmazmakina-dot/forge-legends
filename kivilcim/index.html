@@ -7969,12 +7969,12 @@ addEventListener('pagehide',save);
 /* ================= DÖNGÜ ================= */
 /* v646: ×1/×2 düğmesi basınca anında güncellenir */
 function x2Sync(){document.querySelectorAll('.lx2').forEach(b=>{const t=S.x2?'×2':'×1';if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',!!S.x2);});document.querySelectorAll('.lround .loto').forEach(b=>b.classList.toggle('on',!!S.lamp.auto));}
-let last=performance.now(),glob=0,uiT=0,saveT=0,prevT=0;
+const BSPD=.7;/* v875: savaş/yetenek temposu ×1'de %30 yavaş (×2 = 1,4) */ let last=performance.now(),glob=0,uiT=0,saveT=0,prevT=0;
 function frame(now){
  let dt=(now-last)/1000;last=now;
  if(dt>2){offline(dt,false);dt=0;}
  dt=Math.min(dt,.1);glob+=dt;
- update(dt);if(S.x2)update(dt);if(DEV&&S.adm&&S.adm.spd>1)for(let i=1;i<Math.min(10,S.adm.spd);i++)update(dt);
+ const dtB=dt*BSPD;update(dtB);if(S.x2)update(dtB);if(DEV&&S.adm&&S.adm.spd>1)for(let i=1;i<Math.min(10,S.adm.spd);i++)update(dtB);
  if(ascConfirm>0){ascConfirm-=dt;if(ascConfirm<=0)uiDirty=true;}if(prConfirm>0){prConfirm-=dt;if(prConfirm<=0)uiDirty=true;}
  if(wipeC>0){wipeC-=dt;if(wipeC<=0)uiDirty=true;}
  render(glob,dt);
