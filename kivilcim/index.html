@@ -3602,7 +3602,7 @@ function npPanel(){const n=NPS(),ns=palSlotN(),team=n.plans[n.pi],own=npOwnTotal
  <div class="npbtns"><button class="btn npb1" data-act="npmerge">Tek tıklamayla<br>birleştir${anyPend?'<span class="npdot"></span>':''}</button><button class="btn npb2" data-act="npupall">Tek tıklamayla<br>güçlendir${anyUp?'<span class="npdot"></span>':''}</button></div></div>`;
  return h;}
 /* v632: Dost Ayrıntıları sahnesinde dost canlı: nefes, göz kırpma, arada kızıp vuruş */
-let npStT=0;function npStage(){const c=document.querySelector('.npcv');if(!c){npStT=0;return;}const R=NPRIG[c.dataset.k],o=ctx;if(!npStT)npStT=performance.now();const t=(performance.now()-npStT)/1000,cyc=t%2.6,a=cyc>1.8?(cyc-1.8)/.8:-1;
+let npStT=0;function npStage(){const c=document.querySelector('canvas.npcv');if(!c){npStT=0;return;}const R=NPRIG[c.dataset.k],o=ctx;if(!npStT)npStT=performance.now();const t=(performance.now()-npStT)/1000,cyc=t%2.6,a=cyc>1.8?(cyc-1.8)/.8:-1;
  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);ctx=g;try{npRigDraw(R,c.width*.46,c.height*.95,c.height*.58,t,false,a,0);}catch(e){}ctx=o;requestAnimationFrame(npStage);}
 function npInfo(k,tb){const n=NPS(),p=npP(k),o=n.o[k],pe=n.pend[k]||0,ord=npOrder(),ix=ord.findIndex(x=>x.k===k),pv=ord[(ix-1+ord.length)%ord.length].k,nx=ord[(ix+1)%ord.length].k,lv=o?o.lv:1,dl0=o?(o.dl||1):1,nd=npNeed(lv),on=n.plans[n.pi].includes(k),E1=NPEF[p.ef],T=tb||'b',ev=npIsEv(p.k),st=npSt(p);
  let body='';
