@@ -4923,7 +4923,7 @@ const zHMS=ms=>{ms=Math.max(0,Math.floor(ms/1000));const p=n=>String(n).padStart
 function zRewTxt(k,L){const r=dLvRew(k,L);return Object.entries(r).slice(0,3).map(([q,v])=>`<span>${(REWN[q]||['🎁'])[0]} ${fmt(v)}</span>`).join('');}
 function zcard(D,bl){const i=DZ2[D.k]||(D.k==='sea'?6:0),keys=S.dkeys[D.k]||0,cap=dunCap(D.k);
  return `<div class="zc${D.k==='sea'?' sea':''}" data-act="zopen" data-k="${D.k}" style="--i:${i}"><i class="zbg"></i><i class="zsh"></i><i class="zbs"></i><span class="zic">${D.i}</span><div class="znm"><b>${D.n}</b><em>Sv.${cap}</em><div class="zrw">${zRewTxt(D.k,cap)}</div></div><span class="zinf" data-act="zinfo" data-k="${D.k}">i</span><span class="zkey"><u>🗝️</u><b>${keys}/2</b>${bl>0?`<button class="zpl" data-act="dkey" data-k="${D.k}">+</button>`:''}</span><button class="zkat" data-act="zopen" data-k="${D.k}">Katıl</button></div>`;}
-function zList(L,bl){return `<div class="zinfo"><span>Zindan anahtarları her gün üst limite kadar yenilenir</span><span class="zrm">Kalan Süre <b id="ztm">${zHMS(nextReset()-Date.now())}</b></span></div><div class="zlist">${L.map(D=>zcard(D,bl)).join('')}</div>`;}
+function zList(L,bl){return `<div class="zinfo"><span>Zindan anahtarları her gün üst limite kadar yenilenir</span><span class="zrm">Kalan Süre <b id="ztm">${zHMS(nextReset()-Date.now())}</b></span></div><div class="zlist">${unl('dung')?abyssCard():''}${L.map(D=>zcard(D,bl)).join('')}</div>`;}
 setInterval(()=>{const e=document.getElementById('ztm');if(e)e.textContent=zHMS(nextReset()-Date.now());},1000);
 let zlK=null;
 function closeZL(){zlK=null;const v=document.getElementById('zlv');if(v)v.style.display='none';}
@@ -7969,6 +7969,129 @@ addEventListener('pagehide',save);
 /* ================= DÖNGÜ ================= */
 /* v646: ×1/×2 düğmesi basınca anında güncellenir */
 function x2Sync(){document.querySelectorAll('.lx2').forEach(b=>{const t=S.x2?'×2':'×1';if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',!!S.x2);});document.querySelectorAll('.lround .loto').forEach(b=>b.classList.toggle('on',!!S.lamp.auto));}
+
+/* ===== v877: Uçurum Kapısından Geç — sunucu boss seferi (video düzeni) ===== */
+const AB_SRV=['s42282','s36002','s30215','s30348'];
+const AB_NAMES=['Nooby','Fanzi','karamelle','Byakko','RESET_K','Zhrima','JaH','Mavi Kurt','Dilek','Kaan_77','Tatlı Nar','Ejder Avcısı','Sessiz Ok','Bulut','Lav Golemi','Gece Kuşu'];
+const AB_FOOD=[
+ {t:'Cehennem köpeği alınan kombo saldırı hasarı %70 artar',k:'combo',v:.7},
+ {t:'Cehennem köpeği alınan kritik hasar %60 artar',k:'crit',v:.6},
+ {t:'Cehennem köpeği alınan yetenek hasarı %80 artar',k:'skill',v:.8},
+ {t:'Cehennem köpeği alınan yoldaş hasarı %90 artar',k:'pal',v:.9},
+ {t:'Cehennem köpeği alınan saldırı hasarı %50 artar',k:'atk',v:.5}];
+const AB_RES=[[5,10],[10,20],[20,30],[30,40],[50,50]];
+const AB_BOSS=[{e:'🐕',n:'Cehennem Köpeği'},{e:'🐺',n:'Kurt Patron'},{e:'🐶',n:'Husky Muhafız'}];
+const AB_MAXT=600;
+function abS(){const d=gameDay();let A=S.abyss;if(!A||typeof A!=='object')A=S.abyss={day:d,plays:2,best:0,ch:[0,0,0],daily:0,first:0,srv:AB_SRV[1],hist:0};
+ if(A.day!==d){try{if(A.best>0){const rk=abRank(A.best,A.unit||abUnit());const g=rk<=1?300:rk<=3?200:rk<=10?120:rk<=50?60:30;sendMail('Uçurum Kapısı — Bireysel Sıralama Ödülü',`Dünkü sıralaman: ${rk}. Hasar: ${fmt(A.best)}`,{gems:g,coupons:Math.max(3,Math.round(g/10))});}}catch(e){}
+  A.day=d;A.plays=2;A.best=0;A.ch=[0,0,0];A.daily=0;}
+ if(A.hist==null)A.hist=0;return A;}
+const abUnit=()=>Math.max(100,(C&&C.dps||100))*3000;
+function abTop(){return abUnit()*60;}
+function abBot(i){return abTop()*Math.pow(.93,i);}
+function abRank(my,u){const T=(u||abUnit())*60;let n=0;for(let i=0;i<300;i++){if(T*Math.pow(.93,i)>my)n++;else break;}return n+1;}
+function abSrvTot(){const A=abS(),u=abUnit(),now=new Date(),fr=(now.getHours()*60+now.getMinutes())/1440;return u*(.9+8.6*fr)+A.best;}
+const abMs=()=>{const u=abUnit();return[u*2.28,u*4.56,u*7.6];};
+function abOpen(){const n=new Date(),h=n.getHours()+n.getMinutes()/60;return(DEV&&S.adm)||(h>=1&&h<23);}
+function abFood(){return AB_FOOD[Math.floor(gT()/864e5)%AB_FOOD.length];}
+function abLive(){return 1+((Math.floor(Date.now()/90000)+(new Date().getHours()))%5===0?Math.floor(Math.random()*3):0);}
+function abMyRank(){const A=abS();return A.best>0?abRank(A.best):0;}
+function abImg(p,emoji,cls){return `<img class="${cls||''}" src="${p}" alt="" onerror="this.outerHTML='<span class=&quot;abem ${cls||''}&quot;>${emoji}</span>'">`;}
+function abardImg(){return (document.getElementById('avaImg')||{}).src||'';}
+/* liste kartı */
+function abyssCard(){const A=abS();
+ return `<div class="zc abz" data-ab="open"><i class="abzbg"></i><span class="abzflag">💀</span><div class="abznm"><b>Uçurum Kapısından Geç</b><small>Baş Düşman Ortaya Çıktı: <em>01:00 – 23:00 (UTC+3)</em></small></div><div class="abzbd">${abImg('a/ab/dogs.webp','🐕🐺🐶','abzd')}</div><div class="abzbest">En Güçlü Kahraman:<b>Nooby</b></div><span class="zinf abzi" data-ab="rew">i</span><span class="abzhak">Mücadele Hakkı:<b>${A.plays}/2</b></span><button class="zkat" data-ab="open">Katıl</button></div>`;}
+/* ana pencere */
+function abClose(id){const e=document.getElementById(id);if(e)e.remove();}
+function abPop(id,title,body,btn){abClose(id);const o=document.createElement('div');o.id=id;o.className='abov';o.innerHTML=`<div class="abpb"><div class="abrib"><span>${title}</span></div>${body}${btn===false?'':`<button class="abgo" data-ab="pc" data-id="${id}">${btn||'Onayla'}</button>`}</div>`;document.body.appendChild(o);return o;}
+function abMain(){const A=abS(),F=abFood(),M=abMs(),T=abSrvTot(),my=A.best,rk=abMyRank(),live=abLive();
+ const pct=Math.min(100,T/M[2]*100);
+ abClose('abm');const o=document.createElement('div');o.id='abm';o.className='abov';
+ o.innerHTML=`<div class="abwin"><div class="abrib big"><span>Uçurum Kapısından Geç</span></div><button class="abinfo" data-ab="rew">i</button>
+ <div class="abhero"><i class="abhbg"></i>${abImg('a/ab/dogs.webp','🐕🐺🐶','abhd')}
+  <div class="abic"><button data-ab="rank"><span>🏆</span><small>Sıralama Listesi</small></button><button data-ab="rew"><span>🎁</span><small>Ödül Açıklaması</small></button><button data-ab="res"><span>✴️</span><small>Rezonans</small></button></div>
+  <div class="abtop"><b>En Güçlü Kahraman:</b><em>Nooby</em></div><button class="absrv" data-ab="srv">Bölge sunucusuna katıl</button>
+  <div class="ablive">Canlı Kişi Sayısı <b>${live-1}</b></div><div class="abfood"><b>Bugünün Yemek Tercihi:</b><span>${F.t}</span></div></div>
+ <div class="abme"><span class="abmr">${rk?rk+'.':'Listede<br>yok'}</span><span class="abav"><img src="${abardImg()}" alt=""></span><div class="abmn"><b>${S.name||'Sen'}</b><small>Lv.${S.level||1}</small></div><div class="abmd">Hasar:<b>${fmt(my)}</b></div></div>
+ <div class="abpg"><div class="abpgt">✦ Sunucu Geneli Hasar İlerlemesi ✦</div><div class="abpgn">${M.map(m=>`<span>${fmt(m)}</span>`).join('')}</div><div class="abbar"><i style="width:${pct}%"></i>${M.map((m,i)=>{const ok=T>=m,got=A.ch[i];return `<button class="abch ${got?'got':ok?'ok':''}" style="left:${[15,48,86][i]}%" data-ab="chest" data-i="${i}">🎁</button>`;}).join('')}</div></div>
+ <div class="abfj">İlk Katılım Ödülü <b>150</b> 💎 <b>1</b> 🥚${A.first?' <em>(alındı)</em>':''}</div>
+ <button class="abgo2" data-ab="go" ${A.plays<1||!abOpen()?'disabled':''}>⚔ Mücadele${A.plays>0?`<u>${A.plays}</u>`:''}</button>
+ <button class="abx" data-ab="close">✖</button></div>`;
+ document.body.appendChild(o);}
+function abRankWin(tab){tab=tab||'p';const A=abS(),u=abUnit(),me=A.best,rk=abMyRank();
+ let body;
+ if(tab==='s'){const S4=[['s36002',abTop()*.98*4],['s30215',abTop()*.36*4],['s42282',abTop()*.2*4],['s30348',abTop()*.047*4]];
+  body=`<div class="abpod">${[1,0,2].map(p=>{const r=S4[p];return `<div class="abpd p${p+1}"><i class="abbn">🍄</i><b>${p+1}</b><span>[${r[0]}]</span><small>Hasar: ${fmt(r[1])}</small></div>`;}).join('')}<button class="abrp" data-ab="rew">🎁<small>Ödül Önizlemesi</small></button></div>
+  <div class="abrr"><b>4</b><span>[${S4[3][0]}]</span><u>Hasar: ${fmt(S4[3][1])}</u></div><div class="abmine"><b>1</b><span>${S.name||'Sen'}<br>[${A.srv}]</span><u>Hasar: ${fmt(Math.max(me,S4[0][1]*.5))}</u></div>`;
+ }else{const rows=[];for(let i=0;i<10;i++){const mine=false;rows.push([i+1,AB_NAMES[i],abBot(i)]);}
+  body=`<div class="abpod">${[1,0,2].map(p=>{const r=rows[p];return `<div class="abpd p${p+1}"><i class="abbn">🍄</i><b>${p+1}</b><span>${r[1]}</span><small>Hasar: ${fmt(r[2])}</small></div>`;}).join('')}<button class="abrp" data-ab="rew">🎁<small>Ödül Önizlemesi</small></button></div>
+  <div class="abrl">${rows.slice(3).map(r=>`<div class="abrr"><b>${r[0]}</b><span>${r[1]}</span><u>Hasar: ${fmt(r[2])}</u></div>`).join('')}</div><div class="abmine"><b>${rk?rk:'—'}</b><span>${S.name||'Sen'}<br>[${A.srv}]</span><u>Hasar: ${fmt(me)}</u></div>`;}
+ const o=abPop('abr','Sıralama Listesi',body+`<div class="abtabs"><button class="${tab==='s'?'on':''}" data-ab="rt" data-t="s">Sunucu Sıralaması</button><button class="${tab==='p'?'on':''}" data-ab="rt" data-t="p">Bireysel Sıralama</button></div>`,false);
+ const x=document.createElement('button');x.className='abx';x.dataset.ab='pc';x.dataset.id='abr';x.textContent='✖';o.firstChild.appendChild(x);}
+function abRewWin(){abPop('abw','Ödül Açıklaması',`<div class="abtx"><p>1. Günlük Mücadele Ödülü: Herhangi bir zaman diliminde bir mücadeleyi tamamlayarak elde edilebilecek sabit ödül. Günde yalnızca bir kez alınabilir.</p><p>2. Bireysel Sıralama Ödülü: Her gün gece yarısı, bugünkü en yüksek hasar sıralamana göre sıralama ödülü posta kutuna gönderilir.</p><p>3. Sunucu Sıralama Ödülü: Her Pazar, sunucunun bu haftaki toplam hasar sıralamasına göre ödül posta kutuna gönderilir. Sunucunun haftalık toplam hasarı, her gün sunucudaki tüm oyuncuların tek günlük en yüksek hasarının toplanmasıyla bulunur.</p><p>4. Sunucu Geneli Hasar İlerlemesi: Sunucunun toplam hasarı sandık eşiklerine ulaştıkça sandıkları açıp ödül alabilirsin.</p></div>`);}
+function abResWin(){const live=abLive();abPop('abz','Rezonans Etkisi',`<div class="abtx"><p><small>Şu an canlı kişi: ${live}</small></p>${AB_RES.map(r=>`<div class="abrs ${live>=r[0]?'on':''}"><b>${r[0]}</b><span>Cehennem Köpeği'nin aldığı hasar %${r[1]} artar.</span></div>`).join('')}</div>`);}
+function abSrvWin(){const A=abS();abPop('abs','Bölge sunucusuna katıl',`<div class="absv">${AB_SRV.map(s=>`<button class="${A.srv===s?'on':''}" data-ab="sv" data-s="${s}">[${s}]</button>`).join('')}</div>`,false).firstChild.insertAdjacentHTML('beforeend','<button class="abx" data-ab="pc" data-id="abs">✖</button>');}
+function abChest(i){const A=abS(),M=abMs();if(A.ch[i])return toast('Bu sandık zaten alındı','#ffd98a');if(abSrvTot()<M[i])return toast('Sunucunun toplam hasarı bu eşiğe henüz ulaşmadı','#ff9aa6');A.ch[i]=1;const r=[{coupons:20,gems:20,eggs:1},{coupons:20,gems:40,charges:30},{coupons:60,gems:100,scrolls:10}][i];giveR(r);sfx('coin');uiDirty=true;rewPop(r);abMain();}
+/* ===== savaş ===== */
+let abF=null;
+function abStart(){const A=abS();if(A.plays<1)return toast('Bugünkü mücadele hakkın bitti','#ff9aa6');if(!abOpen())return toast('Baş düşman 01:00–23:00 arasında ortaya çıkar','#ff9aa6');if(abF)return;
+ A.plays--;abClose('abm');const dps=Math.max(1,C.dps||1),F=abFood(),u=abUnit();
+ abF={t:AB_MAXT,dmg:0,lv:1,dps,hpB:dps*25,hp:0,max:0,auto:true,sk:{},live:abLive(),F,last:performance.now(),cmb:0,fin:false,bot:[],un:u,quick:0};
+ abF.max=abF.hp=abHp(1);
+ const o=document.createElement('div');o.id='abf';
+ const eq=(typeof eqSkills==='function'?eqSkills():[]).slice(0,6);const ks=eq.length?eq:SKS.slice(0,6).map(x=>x.k);while(ks.length<6)ks.push(null);abF.ks=ks;
+ o.innerHTML=`<i class="abfbg"></i><div class="abft"><button class="abexit" data-ab="exit">⏏</button><div class="abtm"><span>⏱</span><div class="abtmb"><i></i><b>10:00</b></div></div><div class="abhp"><em>Lv.1</em><div class="abhpb"><i></i><b></b></div></div>
+ <div class="abrk"><div class="abrkl"></div><div class="abrkm"></div><button class="abrkt" data-ab="rkt">⌃</button></div></div>
+ <div class="abfld"><div class="abbs">${abImg('a/ab/boss_1.webp','🐕','abbi')}</div><div class="abal"></div><div class="abnums"></div></div>
+ <div class="abfb"><button class="abrez" data-ab="res"><span>✴️</span><small>Rezonans</small></button><span class="ablv">Canlı Kişi Sayısı: ${abF.live}</span>
+ <div class="abskr"><button class="abauto on" data-ab="auto">AUTO<br><b>ON</b></button>${ks.map((k,i)=>`<button class="absk" data-ab="sk" data-i="${i}">${k?`<img src="a/i/bk_${k}.webp" alt="" onerror="this.style.opacity=.2">`:'🔒'}<u></u></button>`).join('')}</div></div>`;
+ document.body.appendChild(o);abAllies();abF.raf=requestAnimationFrame(abLoop);}
+function abHp(L){return abF.hpB*Math.pow(1.22,L-1);}
+function abAllies(){const al=document.querySelector('#abf .abal');if(!al)return;const em=['🍓','🐰','🐸','🍄','🐱','🦊','🐻'];al.innerHTML=`<span class="abhr"><img src="${abardImg()}" alt=""></span>`+em.map((e,i)=>`<span class="abpal" style="--i:${i};animation-delay:${i*.17}s">${e}</span>`).join('');}
+function abNum(txt,big,col){const nm=document.querySelector('#abf .abnums');if(!nm)return;const s=document.createElement('span');s.className='abn'+(big?' big':'');s.textContent=txt;s.style.left=(20+Math.random()*60)+'%';s.style.top=(18+Math.random()*40)+'%';if(col)s.style.color=col;nm.appendChild(s);setTimeout(()=>s.remove(),900);while(nm.children.length>14)nm.firstChild.remove();}
+function abHit(){const fl=document.querySelector('#abf .abfld');if(!fl)return;const h=document.createElement('i');h.className='abhit';const n=Math.floor(Math.random()*4);h.style.backgroundImage=`url(a/ab/hit_${n}.webp)`;h.style.left=(25+Math.random()*50)+'%';h.style.top=(10+Math.random()*45)+'%';fl.appendChild(h);setTimeout(()=>h.remove(),420);}
+function abLoop(now){if(!abF||abF.fin)return;const F=abF,dt=Math.min(.1,(now-F.last)/1000);F.last=now;F.t-=dt;
+ let m=1;const R=AB_RES.filter(r=>F.live>=r[0]).pop();if(R)m*=1+R[1]/100;const fd=F.F;m*=1+fd.v*.5;
+ let d=F.dps*m*dt;
+ /* yetenekler */
+ F.ks.forEach((k,i)=>{if(!k)return;const sk=F.sk[i]||(F.sk[i]={cd:2+i*1.1,max:8+i});sk.cd-=dt;const b=document.querySelectorAll('#abf .absk')[i];if(b){const u=b.querySelector('u');if(u)u.style.height=Math.max(0,sk.cd/sk.max*100)+'%';}
+  if(sk.cd<=0&&F.auto){abSkill(i);}});
+ F.cmb-=dt;if(F.cmb<=0){F.cmb=.9+Math.random()*.5;abNum('Kombo Saldırı!',false,'#ffe14d');abHit();if(Math.random()<.35)abNum(fmt(F.dps*.8*m),true);}
+ F.dmg+=d;F.hp-=d;
+ while(F.hp<=0){F.lv++;F.max=abHp(F.lv);F.hp+=F.max;sfx('win');abNum('Seviye '+F.lv+'!',true,'#8fe3ff');const bi=document.querySelector('#abf .abbs');if(bi){bi.style.animation='none';void bi.offsetWidth;bi.style.animation='';}const bb=document.querySelector('#abf .abbs .abbi');if(bb&&bb.tagName==='IMG'){const n=1+(F.lv%3);bb.src=`a/ab/boss_${n}.webp`;}else if(bb){bb.textContent=AB_BOSS[(F.lv-1)%3].e;}}
+ F.quick+=dt;if(F.quick>.12){F.quick=0;abUI();}
+ if(F.t<=0){abEnd();return;}
+ F.raf=requestAnimationFrame(abLoop);}
+function abSkill(i){const F=abF;if(!F)return;const sk=F.sk[i];if(!sk)return;if(sk.cd>0)return;sk.cd=sk.max;const v=F.dps*(4+i)*(1+F.F.v*.3);F.dmg+=v;F.hp-=v;abNum(fmt(v),true,'#ff9a5a');abHit();abHit();sfx('skill');}
+function abUI(){const F=abF;if(!F)return;const q=s=>document.querySelector('#abf '+s);const tb=q('.abtmb');if(tb){const t=Math.max(0,Math.ceil(F.t));tb.querySelector('b').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');tb.querySelector('i').style.width=(F.t/AB_MAXT*100)+'%';}
+ q('.abhp em').textContent='Lv.'+F.lv;q('.abhpb i').style.width=Math.max(0,Math.min(100,F.hp/F.max*100))+'%';q('.abhpb b').textContent=Math.max(0,Math.floor(F.hp))+'/'+Math.floor(F.max);
+ const u=F.un,top=[];for(let i=0;i<4;i++)top.push([i+1,AB_NAMES[i],abBot(i)]);
+ q('.abrkl').innerHTML=top.map(r=>`<div><i>${r[0]}</i><span>${r[1]}</span><b>${fmt(r[2])}</b></div>`).join('');
+ q('.abrkm').innerHTML=`<i>${abRank(F.dmg,u)}</i><span>${S.name||'Sen'}</span><b>${fmt(F.dmg)}</b>`;}
+function abEnd(){const F=abF;if(!F||F.fin)return;F.fin=true;cancelAnimationFrame(F.raf);const A=abS();const rec=F.dmg>A.best;if(rec)A.best=F.dmg;A.unit=abUnit();
+ const L=F.lv,r={coupons:Math.min(60,2+L*2),scrolls:Math.min(20,L),charges:Math.min(40,3+L*2)};if(!A.daily){A.daily=1;r.gems=(r.gems||0)+60;}if(!A.first){A.first=1;r.gems=(r.gems||0)+150;r.eggs=1;}giveR(r);S.qc&&(S.qc.dung=(S.qc.dung||0)+1);uiDirty=true;
+ const f=document.getElementById('abf');if(f)f.remove();abF=null;
+ abPop('abe','Sefer Sonlandı',`<div class="abend"><small>Mevcut Hasar</small><b>${fmt(F.dmg)} ${rec?'<i>⬆</i>':''}</b><p>Ulaşılan boss seviyesi: <b>${L}</b></p>${rec?'<p class="abrec">Bugünün en yüksek kaydı güncellendi!</p>':''}<div class="abrw">${rewT(r)}</div></div>`,'Tamam');
+ sfx('win');try{renderPanel();}catch(e){}}
+/* tıklamalar */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ab]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.ab;try{sfx('click');}catch(_){}
+ if(a==='open'){if(!unl('dung'))return toast('Zindanlar henüz açılmadı','#ff9aa6');abMain();}
+ else if(a==='close'){abClose('abm');}
+ else if(a==='pc'){abClose(t.dataset.id);}
+ else if(a==='rank')abRankWin('p');
+ else if(a==='rt')abRankWin(t.dataset.t);
+ else if(a==='rew')abRewWin();
+ else if(a==='res')abResWin();
+ else if(a==='srv')abSrvWin();
+ else if(a==='sv'){abS().srv=t.dataset.s;abClose('abs');toast('Bölge sunucusu: ['+t.dataset.s+']','#9be37a');}
+ else if(a==='chest')abChest(+t.dataset.i);
+ else if(a==='go')abStart();
+ else if(a==='auto'){if(abF){abF.auto=!abF.auto;t.classList.toggle('on',abF.auto);t.querySelector('b').textContent=abF.auto?'ON':'OFF';}}
+ else if(a==='sk'){if(abF)abSkill(+t.dataset.i);}
+ else if(a==='rkt'){document.querySelector('#abf .abrk').classList.toggle('mini');}
+ else if(a==='exit'){abEnd();}
+},true);
+
 const BSPD=.7;/* v875: savaş/yetenek temposu ×1'de %30 yavaş (×2 = 1,4) */ let last=performance.now(),glob=0,uiT=0,saveT=0,prevT=0;
 function frame(now){
  let dt=(now-last)/1000;last=now;
@@ -8136,6 +8259,7 @@ const BKV={
  window.__bootReset=()=>{try{localStorage.removeItem(LK);}catch(_){}location.reload();};})();
 
 
+
 </script>
 <style>/* v864: para kutuları sahneye uyumlu yarı saydam cam */html body #curr .res{border-radius:999px!important;overflow:hidden;background:rgba(255,248,225,.16)!important;border:1px solid rgba(255,236,170,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 5px #0005,inset 0 1px 0 #fff6!important;text-shadow:0 1px 2px #000c,0 0 3px #000a}html body #curr .res.g{color:#ffe27a!important}html body #curr .res.w span{color:#fff!important}html body .pw .pwi{width:22px!important;height:22px!important;filter:drop-shadow(0 1px 1px #0008)}html body #curr{overflow:visible!important;gap:10px!important}html body #curr .res{overflow:visible!important;padding-right:15px!important;margin-right:2px}html body #curr .rplus{display:block!important;left:auto!important;right:-7px!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);width:17px;height:17px;line-height:15px;font-size:14px;z-index:2}</style><style>/* v867 rehber işareti: el yerine zıplayan altın ok + yumuşak parıltı (kutu/halka yok) */
 html body #tutHand::before{left:calc(var(--gs,110px)/-2)!important;top:calc(var(--gs,110px)/-2)!important;width:var(--gs,110px)!important;height:var(--gs,110px)!important;border:none!important;border-radius:50%!important;box-shadow:none!important;background:radial-gradient(circle,rgba(255,236,150,.6) 0,rgba(255,210,90,.28) 42%,transparent 70%)!important;animation:thGlow 1.4s ease-in-out infinite!important}
@@ -8162,6 +8286,54 @@ html body #tutHand:not(.up) b{top:calc(var(--hh,30px) + 56px)!important;left:0!i
 .bkpa{display:flex;gap:5px}.bkpi{position:relative;flex:1;aspect-ratio:1;background:#d8c08a;border:2px solid #a8743c;border-radius:8px;display:flex;align-items:center;justify-content:center}.bkpi .nski{width:80%;height:80%}.bkpi.lk{filter:grayscale(.8);opacity:.7}.bkpi u{position:absolute;right:0;top:-2px;font-size:11px;text-decoration:none}
 .bkevn{margin:8px 0 2px;font-size:10.5px;color:#7a4a26;font-weight:700;text-align:center}.bkbtn.red{background:linear-gradient(#ff7b6a,#c9302a)}
 .bkwt{background:#fff8e6;border-radius:8px;padding:8px;font-size:12px;line-height:1.35;max-height:42vh;overflow-y:auto;color:#4a2c12;margin-top:6px}
+</style>
+<style>/* v877 Uçurum Kapısı */
+.zc.abz{background:#1d1530;height:36cqw}.abz .abzbg{position:absolute;inset:0;background:url(a/ab/card.webp) center/cover,radial-gradient(ellipse at 70% 30%,#6a4aa8 0,#2c1d4c 55%,#140c24 100%)}
+.abzflag{position:absolute;left:1.5cqw;top:1.2cqw;width:9cqw;height:9cqw;background:#c1272d;border-radius:1.5cqw 1.5cqw 4cqw 4cqw;display:flex;align-items:center;justify-content:center;font-size:5.5cqw;z-index:2;border:.5cqw solid #ffd24a}
+.abznm{position:absolute;left:12.5cqw;top:1cqw;z-index:2;color:#fff;text-shadow:0 .4cqw 0 #000,0 0 1cqw #000}.abznm b{font-size:4.6cqw;display:block}.abznm small{font-size:2.8cqw;color:#9be37a}.abznm em{font-style:normal}
+.abzbd{position:absolute;left:2cqw;bottom:6cqw;font-size:16cqw;z-index:1;filter:drop-shadow(0 1cqw 1cqw #000a);display:flex}.abzd{height:25cqw;width:auto}.abzbd .abem{font-size:15cqw}
+.abzbest{position:absolute;left:36cqw;bottom:12cqw;z-index:2;color:#fff;font-weight:800;font-size:3.4cqw;text-shadow:0 .3cqw 0 #000}.abzbest b{display:block;font-family:serif;font-size:3.6cqw}
+.abzi{position:absolute;left:3cqw;bottom:2cqw;z-index:3}.abzhak{position:absolute;left:12cqw;bottom:2cqw;z-index:2;background:#000a;color:#fff;border-radius:99px;padding:.6cqw 4cqw;font-size:3.2cqw;font-weight:800}.abzhak b{margin-left:1cqw}
+.abov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px;font-family:inherit}
+.abpb,.abwin{position:relative;width:min(92vw,400px);background:linear-gradient(#f6ebcf,#e8d4a2);border:4px solid #8a5a2c;border-radius:16px;padding:34px 14px 16px;box-shadow:0 0 0 3px #4a2c12,0 10px 24px #000a;color:#4a2c12}
+.abrib{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:linear-gradient(#8a6038,#5a3a1c);border:3px solid #c9a467;border-radius:12px;padding:5px 26px;color:#fff;font-weight:900;white-space:nowrap;font-size:16px;z-index:2}
+.abwin{padding-top:34px}.abinfo{position:absolute;right:8px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid #5a3a18;background:linear-gradient(#f6ebcf,#d9b878);font-weight:900;font-style:italic;color:#5a3a18;z-index:3}
+.abhero{position:relative;height:215px;border-radius:10px;overflow:hidden;border:3px solid #6a4a2a;background:#241a3c;color:#fff}.abhbg{position:absolute;inset:0;background:url(a/ab/card.webp) center/cover,radial-gradient(ellipse at 70% 30%,#6a4aa8,#2c1d4c 55%,#140c24)}
+.abhd{position:absolute;left:4px;bottom:34px;height:120px}.abhero .abem{position:absolute;left:8px;bottom:50px;font-size:70px}
+.abic{position:absolute;left:4px;top:4px;display:flex;flex-direction:column;gap:2px;z-index:3}.abic button{background:none;border:0;color:#fff;font-size:9px;font-weight:800;text-shadow:0 1px 1px #000;display:flex;flex-direction:column;align-items:center;width:62px}.abic span{font-size:26px}
+.abtop{position:absolute;right:10px;top:34px;text-align:right;color:#fff;text-shadow:0 1px 2px #000;z-index:2}.abtop b{display:block;font-size:12px}.abtop em{font-family:serif;font-size:15px;font-weight:900;font-style:normal}
+.absrv{position:absolute;right:6px;top:4px;z-index:3;background:linear-gradient(#e8a24a,#a8601c);border:2px solid #fff3c4;border-radius:6px;color:#fff;font-size:10px;font-weight:800;padding:2px 6px}
+.ablive{position:absolute;left:0;right:0;top:122px;text-align:center;background:linear-gradient(90deg,#0000,#000a,#0000);font-weight:900;font-size:15px;z-index:2}.ablive b{color:#ffd24a}
+.abfood{position:absolute;left:8px;right:8px;bottom:6px;font-size:11px;z-index:2;text-shadow:0 1px 2px #000}.abfood b{display:block;font-size:13px}
+.abme{display:flex;align-items:center;gap:8px;margin-top:8px;background:linear-gradient(#d9544a,#b03030);border:2px solid #7a2020;border-radius:8px;padding:5px 8px;color:#fff;font-weight:900}
+.abmr{width:50px;text-align:center;font-size:14px;line-height:1.1}.abav{width:42px;height:42px;border:3px solid #ffd24a;border-radius:6px;overflow:hidden;background:#fff}.abav img{width:100%;height:100%;object-fit:cover}.abmn{flex:1}.abmn small{display:block;opacity:.85}.abmd{text-align:right;color:#ffd24a;font-size:12px}.abmd b{display:block;font-size:15px;color:#fff}
+.abpg{margin-top:8px;background:linear-gradient(#ffe48a,#f6c04a);border-radius:12px;padding:6px 8px 12px;border:2px solid #c9902a}.abpgt{text-align:center;font-weight:900;font-size:13px;color:#7a4a10}
+.abpgn{display:flex;justify-content:space-around;font-weight:900;font-size:13px;margin-top:4px}.abbar{position:relative;height:28px;margin-top:2px;background:#e8a82a;border-radius:99px;box-shadow:inset 0 2px 4px #0005}.abbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(#fff6a0,#f2c230)}
+.abch{position:absolute;top:-6px;transform:translateX(-50%);width:42px;height:38px;border:0;background:none;font-size:30px;filter:grayscale(.7)}.abch.ok{filter:none;animation:abpl 1s infinite}.abch.got{filter:grayscale(1) opacity(.5)}@keyframes abpl{50%{transform:translateX(-50%) scale(1.18)}}
+.abfj{text-align:center;font-size:12px;font-weight:800;margin-top:6px;color:#5a3a18}.abfj em{color:#2a8a2a;font-style:normal}
+.abgo2,.abgo{display:block;margin:8px auto 0;border:3px solid #2a5a14;border-radius:12px;background:linear-gradient(#8fe03a,#3d9a1a);color:#fff;font-weight:900;font-size:17px;padding:7px 26px;text-shadow:0 2px 0 #1a4a0a;position:relative}.abgo2[disabled]{filter:grayscale(1);opacity:.6}
+.abgo2 u{position:absolute;right:-6px;top:-10px;width:22px;height:22px;border-radius:50%;background:#e03030;color:#fff;font-size:12px;text-decoration:none;line-height:22px}
+.abx{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:3px solid #7a4a26;background:radial-gradient(#ff6a5a,#c9302a);color:#fff;font-size:20px;font-weight:900}
+.abwin{margin-bottom:24px}.abtx{font-size:13px;line-height:1.35;background:#fff8e6;border-radius:8px;padding:8px;max-height:52vh;overflow:auto}.abtx p{margin:0 0 6px}
+.abrs{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid #d8c08a;opacity:.55}.abrs.on{opacity:1;color:#2a7a1a;font-weight:800}.abrs b{font-size:20px;width:34px}.abrs span{font-size:12px}
+.absv{display:flex;flex-wrap:wrap;gap:8px;background:#fff8e6;border-radius:8px;padding:12px}.absv button{background:#e4cf9e;border:2px solid #b8923a;border-radius:99px;padding:6px 14px;font-weight:900;color:#4a2c12}.absv button.on{background:#7b5a34;color:#fff}
+.abpod{position:relative;height:170px;background:linear-gradient(#a8c4b0,#6a8a74);border-radius:10px;display:flex;align-items:flex-end;justify-content:space-around;padding:8px;border:2px solid #6a4a2a}.abpd{text-align:center;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;display:flex;flex-direction:column;align-items:center}.abpd .abbn{font-style:normal;font-size:44px;background:#c1272d;border-radius:6px 6px 16px 16px;padding:2px 10px;border:2px solid #ffd24a}.abpd.p1 .abbn{font-size:58px}.abpd b{font-size:15px;color:#ffd24a}.abpd small{font-size:10px;color:#ffe9a8}
+.abrp{position:absolute;right:4px;top:4px;background:none;border:0;color:#fff;font-size:24px;text-shadow:0 1px 2px #000}.abrp small{display:block;font-size:9px;font-weight:800}
+.abrl{max-height:160px;overflow:auto}.abrr,.abmine{display:flex;align-items:center;gap:10px;margin-top:6px;background:#f3e6c8;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px}.abrr b{font-size:20px;width:30px}.abrr span{flex:1}.abrr u,.abmine u{text-decoration:none;background:#d8b45a;border-radius:99px;padding:3px 10px;font-size:11px;color:#fff}
+.abmine{background:linear-gradient(#d9544a,#b03030);color:#fff}.abmine b{font-size:20px;width:30px}.abmine span{flex:1}
+.abtabs{display:flex;justify-content:center;margin-top:10px;background:#d8c08a;border-radius:99px;padding:3px}.abtabs button{flex:1;border:0;border-radius:99px;background:none;font-weight:800;color:#8a6a3a;padding:5px}.abtabs button.on{background:#f6ebcf;color:#4a2c12}
+.abend{text-align:center;font-weight:800}.abend small{font-size:13px}.abend>b{display:block;font-size:26px;color:#2a8a2a}.abend i{color:#3ddc3d;font-style:normal}.abrec{color:#b03030}.abrw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:900}
+#abf{position:fixed;inset:0;z-index:99990;background:#140c24;overflow:hidden;color:#fff;font-weight:800}.abfbg{position:absolute;inset:0;background:url(a/ab/bg.webp) center/cover,radial-gradient(ellipse at 50% 20%,#6a4aa8,#2a1c48 50%,#10091c)}
+.abft{position:absolute;left:0;right:0;top:0;padding:10px 12px;z-index:3}.abexit{position:absolute;left:8px;top:8px;width:40px;height:40px;border-radius:10px;border:2px solid #fff;background:#c9302a;color:#fff;font-size:20px}.abtm{display:flex;justify-content:center;align-items:center;gap:6px;margin-left:40px;margin-right:40px;margin-top:2px}
+.abtmb{position:relative;flex:1;max-width:260px;height:22px;border-radius:99px;background:#0a2a4a;border:2px solid #cfe9ff;overflow:hidden}.abtmb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#5ae0ff,#1a8ad8)}.abtmb b{position:absolute;inset:0;text-align:center;font-size:13px;line-height:20px}
+.abhp{display:flex;align-items:center;gap:4px;margin-top:6px}.abhp em{font-style:normal;background:#b03030;border-radius:99px;padding:6px 8px;font-size:13px;border:2px solid #ffd24a}.abhpb{position:relative;flex:1;height:24px;border-radius:99px;background:#2a1018;border:3px solid #8a5a2c;overflow:hidden}.abhpb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffe86a,#f0a020)}.abhpb b{position:absolute;inset:0;text-align:center;font-size:12px;line-height:18px;text-shadow:0 1px 2px #000}
+.abrk{margin:8px auto 0;width:78%;background:#0009;border:2px solid #7a4a26;border-radius:8px;padding:4px 8px;font-size:12px}.abrk.mini .abrkl{display:none}.abrkl>div,.abrkm{display:flex;gap:10px;justify-content:space-between;padding:1px 0}.abrkl i,.abrkm i{font-style:normal;width:34px;text-align:center}.abrkl span,.abrkm span{flex:1;text-align:center}.abrkm{background:#b0483a;border-radius:6px;padding:4px 6px;margin-top:3px}.abrkt{display:block;margin:2px auto 0;border:0;background:none;color:#ffd24a;font-size:18px}
+.abfld{position:absolute;left:0;right:0;top:230px;bottom:110px;z-index:2}.abbs{position:absolute;left:50%;top:0;transform:translateX(-50%);animation:abbob 1.4s ease-in-out infinite;font-size:120px;filter:drop-shadow(0 6px 6px #0008)}.abbi{height:190px;width:auto}.abbs .abem,.abbi.abem{font-size:120px}@keyframes abbob{50%{transform:translateX(-50%) translateY(8px)}}
+.abal{position:absolute;left:0;right:0;bottom:0;height:140px}.abhr{position:absolute;left:30%;bottom:6px;width:64px;height:64px;animation:abhop .5s infinite alternate}.abhr img{width:100%;height:100%;object-fit:contain}.abpal{position:absolute;bottom:8px;left:calc(8% + var(--i)*11%);font-size:34px;animation:abhop .4s infinite alternate}@keyframes abhop{to{transform:translateY(-12px)}}
+.abnums{position:absolute;inset:0;pointer-events:none;overflow:hidden}.abn{position:absolute;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000;animation:abfl .9s forwards}.abn.big{font-size:30px;color:#ff5a4a}@keyframes abfl{from{transform:translateY(0) scale(.7);opacity:1}to{transform:translateY(-60px) scale(1.15);opacity:0}}
+.abhit{position:absolute;width:90px;height:90px;transform:translate(-50%,-50%);background-size:contain;background-repeat:no-repeat;animation:abht .42s forwards;pointer-events:none}.abhit::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(#fff 0,#ffd24a 35%,#ff7a2a 55%,#0000 70%);z-index:-1}@keyframes abht{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+.abfb{position:absolute;left:0;right:0;bottom:0;height:110px;z-index:3;padding:0 8px}.abrez{position:absolute;left:8px;bottom:62px;background:none;border:0;color:#fff;font-size:30px;display:flex;flex-direction:column;align-items:center}.abrez small{font-size:10px}.ablv{position:absolute;left:78px;bottom:78px;font-size:16px;text-shadow:0 2px 0 #000}
+.abskr{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:6px;justify-content:center;align-items:center}.abskr button{position:relative;width:46px;height:46px;border-radius:50%;border:3px solid #e8b84a;background:radial-gradient(#4a3418,#1a1008);color:#fff;overflow:hidden;padding:0}.abskr img{width:34px;height:34px}.absk u{position:absolute;left:0;right:0;bottom:0;background:#000a;height:0}.abauto{font-size:10px;line-height:1.1;font-weight:900}.abauto b{font-size:12px;color:#ffd24a}.abauto:not(.on) b{color:#aaa}
 </style>
 </body>
 </html>
