@@ -7486,8 +7486,8 @@ function itemCard(it,mode){const R=RAR[it.r];const c=mode==='eq'?null:cmp(it);
  ${mode==='eq'?'<div class="note">Kuşanılmış</div>':`<div class="cmp">Kuşanırsan: DPS <b class="${c.d>=0?'pos':'neg'}">${c.d>=0?'+':''}${c.d.toFixed(1)}%</b> · Can <b class="${c.h>=0?'pos':'neg'}">${c.h>=0?'+':''}${c.h.toFixed(1)}%</b></div>
  ${mode==='pend'?`<button class="btn ok sm" data-act="pendeq">Kuşan</button> <button class="btn ghost sm" data-act="pendsell">Sat (+${fmt(sellVal(it))} <img class="gcn" src="a/i/gold.png" alt="">)</button> <button class="btn ghost sm" data-act="pendbag">Çantaya at</button>`:
  `<button class="btn ok sm" data-act="equip" data-id="${it.id}">Kuşan</button> <button class="btn ghost sm" data-act="sell" data-id="${it.id}">Sat (+${fmt(sellVal(it))} <img class="gcn" src="a/i/gold.png" alt="">)</button>`}`}</div>`;}
-const TGRP={fm:'hero',eq:'hero',skl:'skl',up:'hero',sk:'hero',st:'hero',lamp:'home',pal:'pal',man:'man',adv:'adv',guild:'guild',shop:'shop',home:'home',rew:'rew',mys:'mys',pr:'pr'};
-const SUBT={hero:[['eq','Ekipman'],['up','Güç'],['st','Bilgi']]};
+const TGRP={fm:'hero',eq:'hero',skl:'hero',up:'hero',sk:'hero',st:'hero',lamp:'home',pal:'pal',man:'man',adv:'adv',guild:'guild',shop:'shop',home:'home',rew:'rew',mys:'mys',pr:'pr'};
+const SUBT={hero:[['eq','Ekipman'],['skl','Beceri'],['up','Güç'],['st','Bilgi']]};
 function navSync(){const g=TGRP[tab]||tab;document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',(TGRP[x.dataset.tab]||x.dataset.tab)===g));document.querySelectorAll('.tab.side').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));const av=$('#tabs .tab[data-tab=eq] img');if(av){const ap=myPT()||BLANKP;if(!av.src.endsWith(ap))av.src=ap;}}
 setInterval(()=>{try{navSync()}catch(e){}},1500);
 function subBar(){const g=TGRP[tab];const L=SUBT[g];return L?`<div class="subt">${L.map(([k,n])=>`<button class="${tab===k?'on':''}" data-act="gotab" data-k="${k}">${n}</button>`).join('')}</div>`:'';}
