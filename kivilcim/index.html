@@ -6294,7 +6294,21 @@ function narRushTick(dt){if(NRUSH.cdT>0)NRUSH.cdT-=dt;
  if((S.autoSk!==false||NRUSH.req)&&hero.swing<0&&!(NSK.gap>0)){NRUSH.req=false;narRushCast();NSK.gap=.45;}}
 function narRushDx(){if(NRUSH.t<0||!E)return 0;if(narArt()===NEVART.arc2)return 0;const p=NRUSH.t,D=Math.max(0,enemyX()-heroX()-KH()*22);return p<.3?D*easeOut(p/.3):p<.55?D:D*(1-easeOut((p-.55)/.45));}
 function narFxDraw(P,i,x,y,wd,rot,al){const im=img(P.fx.img);if(!im||!im.complete)return;const sc=wd/P.fx.w[i];ctx.save();ctx.globalAlpha=al==null?1:al;ctx.translate(x,y);ctx.rotate(rot||0);ctx.drawImage(im,i*P.fx.cw,0,P.fx.cw,P.fx.ch,-P.fx.cw*sc/2,-P.fx.ch*sc/2,P.fx.cw*sc,P.fx.ch*sc);ctx.restore();}
-function narArcherFx(k){const P=narArt();if(!P||!P.fx||NRUSH.t<0||!E)return;const p=NRUSH.t,D=enemyX()-heroX(),ey=-k*28,y0=-k*50,x0=k*26,tt=performance.now()/1000;
+let ARK=null;
+function narGroundCracks(k){if(!ARK)return;const age=(performance.now()-ARK.t0)/1000,D=ARK.D;if(age>2.1){ARK=null;return;}
+ const grow=Math.min(1,age/.28),fade=age<1.1?1:Math.max(0,1-(age-1.1)/1),sd=ARK.sd;let r=sd;const rn=()=>{r=(r*16807)%2147483647;return r/2147483647;};
+ ctx.save();ctx.translate(D,-k*2);ctx.scale(1,.32);
+ const cr=[];for(let i=0;i<9;i++){const an=i*(6.283/9)+rn()*.4,len=k*(34+rn()*34),pts=[[0,0]];let x=0,y=0,a=an;for(let j=1;j<=5;j++){a+=(rn()-.5)*.9;x+=Math.cos(a)*len/5;y+=Math.sin(a)*len/5;pts.push([x,y]);}cr.push({pts,w:1-i%3*.15,br:rn()>.4?[Math.floor(2+rn()*2),(rn()-.5)*1.6]:null});}
+ const stroke=(w,col,al)=>{ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=col;ctx.globalAlpha=al;for(const c of cr){const n=Math.max(2,Math.ceil(c.pts.length*grow));ctx.beginPath();ctx.moveTo(0,0);for(let j=1;j<n;j++)ctx.lineTo(c.pts[j][0]*Math.min(1,grow*1.2),c.pts[j][1]*Math.min(1,grow*1.2));ctx.stroke();if(c.br&&n>c.br[0]){const p0=c.pts[c.br[0]-1],p1=c.pts[c.br[0]];ctx.beginPath();ctx.moveTo(p0[0]*Math.min(1,grow*1.2),p0[1]*Math.min(1,grow*1.2));ctx.lineTo((p0[0]+(p1[0]-p0[0])*.8+Math.cos(c.br[1])*k*9)*Math.min(1,grow*1.2),(p0[1]+(p1[1]-p0[1])*.8+Math.sin(c.br[1])*k*9)*Math.min(1,grow*1.2));ctx.stroke();}}};
+ const gl=ctx.createRadialGradient(0,0,0,0,0,k*70*grow+1);gl.addColorStop(0,'rgba(140,255,110,'+(.5*fade)+')');gl.addColorStop(1,'rgba(60,200,60,0)');ctx.globalAlpha=1;ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,k*70*grow+1,0,7);ctx.fill();
+ ctx.globalAlpha=.5*fade;ctx.fillStyle='#2a1608';ctx.beginPath();ctx.arc(0,0,k*16*grow,0,7);ctx.fill();stroke(k*9,'#24120a',.9*fade);stroke(k*5.5,'#5a3a1a',.95*fade);
+ ctx.globalCompositeOperation='lighter';stroke(k*3.4,'#4dff4a',.95*fade*(.75+.25*Math.sin(age*18)));stroke(k*1.4,'#eaffd0',.95*fade);
+ ctx.restore();
+ /* toz ve taş parçaları */
+ ctx.save();ctx.translate(D,-k*2);r=sd+7;for(let i=0;i<14;i++){const an=rn()*6.283,sp=k*(30+rn()*50),t=Math.min(age,1.1),x=Math.cos(an)*sp*t*.9,up=(rn()*.6+.4)*k*70,y=-(up*t-up*1.6*t*t);ctx.globalAlpha=Math.max(0,1-age/1.1)*.95;ctx.fillStyle=i%3?'#7a5030':'#a8844a';ctx.save();ctx.translate(x,y*1+Math.sin(an)*sp*t*.25);ctx.rotate(an+age*5);ctx.fillRect(-k*1.8,-k*1.2,k*3.6,k*2.4);ctx.restore();}
+ for(let i=0;i<7;i++){const an=i*.9+rn(),t=Math.min(age,1.6),x=Math.cos(an)*k*(14+t*34),y=-k*(4+t*22)+Math.sin(an)*k*3;ctx.globalAlpha=Math.max(0,.45-t*.28);ctx.fillStyle='#d8c8a0';ctx.beginPath();ctx.arc(x,y,k*(5+t*7),0,7);ctx.fill();}
+ ctx.restore();}
+function narArcherFx(k){const P=narArt();if(!P||!P.fx)return;narGroundCracks(k);if(NRUSH.t<0||!E)return;if(NRUSH.t>=.8&&!ARK){ARK={t0:performance.now(),D:enemyX()-heroX(),sd:1+Math.floor(Math.random()*9999)};try{camShake=Math.max(camShake||0,.3);}catch(e){}}const p=NRUSH.t,D=enemyX()-heroX(),ey=-k*28,y0=-k*50,x0=k*26,tt=performance.now()/1000;
  const g=(x,y,r,c0,c1,a)=>{const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c0);q.addColorStop(1,c1);ctx.globalAlpha=a==null?1:a;ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;};
  ctx.save();ctx.globalCompositeOperation='lighter';
  /* 1) şarj: yay parıltısı, içe akan yapraklar, yer çemberi */
