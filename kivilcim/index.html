@@ -2890,6 +2890,8 @@ html.nar #tabs .tab .nvi.advsw{--n:3!important}
 #ncinfo .cibtn.red{background:linear-gradient(#e8574a,#b8302a)}#ncinfo .cibtn.blue{background:linear-gradient(#5aa8ff,#2a64c8)}#ncinfo .cibtn.gold{width:100%;margin-top:8px;background:linear-gradient(#ffd24a,#f0961a);color:#3a1c00}
 .hsq{float:right;width:26px;height:26px;border-radius:50%;border:2px solid #b8742a;background:#f3e4c0;color:#7a4a1a;font-weight:900;font-size:15px;line-height:20px;cursor:pointer;padding:0}
 .hsgl{max-height:62vh;overflow:auto;text-align:left;font-size:13px;line-height:1.35;padding:2px 4px}.hsgl p{margin:0 0 8px}.hsgl b{color:#7a4a1a}
+.cdd{position:fixed;z-index:99999;background:#f6ecd2;border:3px solid #8a5a2a;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45);overflow:auto;-webkit-overflow-scrolling:touch}
+.cddi{padding:11px 14px;font-weight:800;font-size:15px;color:#4a2f14;border-bottom:1px solid rgba(138,90,42,.2)}.cddi:last-child{border-bottom:0}.cddi.on{background:#ffd98a;color:#7a3a05}.cddi:active{background:#ffe6ad}
 .ciai{width:46px;height:46px;border-radius:50%;border:2px solid #b8742a;background:#3a2a1c;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
 .cibadge{margin:2px 0 0 6px;padding:1px 8px;border-radius:10px;border:2px solid #7a4a1e;background:#ffe9b0;color:#5a3a18;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit}
 
@@ -7630,6 +7632,21 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(/^p\d$/.test(a)){const key=ciSel||ciCur(),p=ciPass(key)[+a[1]];const d=$('#cipd');if(d&&p){d.innerHTML=p.open?`<b>${p.ic} ${p.n}</b><br>${p.d}`:`<b>🔒 ${p.n}</b><br>${p.d}<br><small>${p.lv>30?'Lv.'+p.lv+' ve doğru yol gerekir':'Lv.30 gerekir'}</small>`;}}
 });
 
+/* v939: yerel (Android) seçim penceresi yerine oyunun kendi açılır listesi */
+var CDDOpen=null;
+function cddClose(){if(CDDOpen){CDDOpen.remove();CDDOpen=null;}}
+function cddShow(sel){cddClose();const r=sel.getBoundingClientRect(),opts=[...sel.options],box=document.createElement('div');box.className='cdd';
+ box.innerHTML=opts.map((o,i)=>`<div class="cddi ${i===sel.selectedIndex?'on':''}" data-i="${i}">${o.textContent}</div>`).join('');
+ document.body.appendChild(box);CDDOpen=box;
+ const W=Math.max(r.width,150),vh=window.innerHeight,hh=Math.min(box.scrollHeight,Math.floor(vh*.45)),below=vh-r.bottom-8,up=r.top-8;
+ let top=below>=Math.min(hh,160)||below>=up?r.bottom+4:r.top-4-Math.min(hh,up);
+ const mh=Math.min(hh,below>=Math.min(hh,160)||below>=up?below:up);
+ box.style.cssText=`left:${Math.max(6,Math.min(r.left,window.innerWidth-W-6))}px;top:${top}px;width:${W}px;max-height:${mh}px`;
+ const on=box.querySelector('.on');if(on)box.scrollTop=Math.max(0,on.offsetTop-40);
+ box.addEventListener('click',e=>{const it=e.target.closest('.cddi');if(!it)return;e.stopPropagation();const i=+it.dataset.i;cddClose();if(i!==sel.selectedIndex){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));}});}
+document.addEventListener('mousedown',e=>{const t=e.target;if(t&&t.tagName==='SELECT'){e.preventDefault();}else if(CDDOpen&&!(t.closest&&t.closest('.cdd')))cddClose();},true);
+document.addEventListener('click',e=>{const t=e.target;if(t&&t.tagName==='SELECT'){e.preventDefault();e.stopPropagation();if(t.disabled)return;if(CDDOpen){cddClose();return;}cddShow(t);}},true);
+window.addEventListener('scroll',e=>{if(CDDOpen&&!(e.target.closest&&e.target.closest('.cdd')))cddClose();},true);
 let ncSel=null,ncMode='cls',ncSkip={};
 try{NCLS.forEach(c=>{if(window.FKIMG&&FKIMG[c.k])c.img=FKIMG[c.k];});}catch(e){}
 function narClsName(){const c=NCLS.find(x=>x.k===(S&&S.nCls));return c?c.n:null;}
