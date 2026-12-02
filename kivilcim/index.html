@@ -6324,7 +6324,7 @@ function nskTick(dt){nfkTick(dt);for(const k in NSK.cd)if(NSK.cd[k]>0)NSK.cd[k]-
  for(const r of NSK.rain){r.t+=dt;if(!r.hit&&r.t>=.55){r.hit=true;if(fight){damage(C.atk*1.2*(C.skM||1)*rnd(.9,1.1),false,true,null,'#ff8fa6');E.flash=Math.max(E.flash||0,.1);}}}
  NSK.rain=NSK.rain.filter(r=>r.t<.8);
  if(NSK.gt>=0){const p0=NSK.gt;NSK.gt+=dt/.9;if(p0<.55&&NSK.gt>=.55&&fight){damage(C.atk*12*(C.skM||1)*rnd(.95,1.05),false,true,null,'#ffb020');const n=nums[nums.length-1];if(n)n.size=22;E.flash=.25;E.kb=1;camShake=Math.max(camShake||0,.4);burstAt(enemyX(),groundY()-HH()*.12,26,'#ff3a4a',200);}if(NSK.gt>=1)NSK.gt=-1;}
- if(!fight||NSK.gap>0||NRUSH.t>=0)return;
+ if(!fight||NSK.gap>0||NRUSH.t>=0||(narArt()===NEVART.arc2&&NEVART.arc2.ska))return;
  for(let i=1;i<NSKL.length;i++){const L=NSKL[i];if(!nskOpen(i)||(NSK.cd[L.k]||0)>0)continue;const want=NSK.req[L.k]||((L.k!=='juice'||hero.hp<C.hp*.85)&&(L.k!=='shield'||!NSK.sh));if(want){NSK.req[L.k]=false;nskCast(L.k);break;}}}
 
 /* v904: Okçu yetenek efektleri (GPT atlas fx2) */
