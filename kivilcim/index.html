@@ -2848,6 +2848,28 @@ html.nar #tabs .tab .nvi.advsw{--n:3!important}
 #ncls .nccard .ncfb{z-index:1}#ncls .nccard .ncff{z-index:3}
 
 #ncls .ncgrid2{grid-template-columns:1fr 1fr;align-content:center}
+/* v922: sade, hafif sınıf seçim ekranı (canvas efektleri kalktı, sadece CSS) */
+#ncls{background:radial-gradient(ellipse at 50% -10%,#4a3a8a 0,#20183f 45%,#0d0a1e 100%)!important}
+#ncls .nchead{background:none!important;border:0!important;box-shadow:none!important;min-width:0;padding:4px 0 0!important}
+#ncls .nchead:before,#ncls .nchead:after{display:none!important}
+#ncls .nchead b{display:inline-block;font-size:13px;letter-spacing:2px;padding:2px 12px;border-radius:20px;background:#ffffff1a;color:#ffd24a;text-shadow:none;border:1px solid #ffd24a88}
+#ncls .nchead span{margin-top:6px;font-size:26px;font-weight:900;text-shadow:0 2px 12px #000a}
+#ncls .ncsub{background:none!important;border:0!important;color:#cfc8ee;font-weight:600}
+#ncls .nccard{padding:10px 8px 6px;border-radius:20px;border:2px solid #ffffff22;background:linear-gradient(180deg,#ffffff14,#ffffff05),linear-gradient(160deg,color-mix(in srgb,var(--c1) 30%,#120d26),color-mix(in srgb,var(--c2) 45%,#120d26));box-shadow:0 6px 16px #0006}
+#ncls .nccard .ncn{background:none!important;border:0!important;box-shadow:none!important;font-size:17px;letter-spacing:.3px;color:#fff;text-shadow:0 0 10px var(--g),0 2px 0 #000a}
+#ncls .nccard .ncd{background:none!important;color:#d6d0f0;font-weight:600}
+#ncls .nccard .ncch img{margin-bottom:10px;max-height:calc(100% - 14px);transition:transform .25s;will-change:auto}
+#ncls .nccard .ncped{left:14%;right:14%;bottom:2px;height:26px;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--g) 70%,transparent) 0,transparent 70%)!important;border:0!important;box-shadow:none!important;opacity:.7}
+#ncls .nccard .ncped:before{display:none}
+#ncls.has .nccard:not(.sel){opacity:.5;filter:none}
+#ncls .nccard.sel{transform:none;border-color:var(--g);box-shadow:0 0 0 2px var(--g),0 0 24px 2px color-mix(in srgb,var(--g) 55%,transparent),0 6px 16px #0006}
+#ncls .nccard.sel .ncch img{animation:ncbob2 1.6s ease-in-out infinite}
+#ncls .nccard.sel .ncped{animation:none;box-shadow:none!important;opacity:1}
+@keyframes ncbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#ncls .nccard .ncck{top:8px;right:8px}
+#ncls .ncok{border:0;background:linear-gradient(#ffd24a,#f0961a);color:#3a1c00;text-shadow:none;box-shadow:0 4px 0 #8a4a05,0 8px 16px #0006}
+#ncls .ncback{background:#ffffff1f;border:1px solid #ffffff44;color:#fff;box-shadow:none}
+
 #nvtree{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:linear-gradient(#5b3a22,#3a2314);color:#fff}
 #nvtree.on{display:flex}
 #nvtree .nvhead{display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(#7a4a24,#4e2e16);border-bottom:4px solid #e8a93a;box-shadow:0 4px 8px #0006}
@@ -7477,8 +7499,8 @@ function openNarPick(mode){if(mode!=='cls')return;let el=$('#ncls');if(!el){el=d
  ncSel=null;ncMode=mode;let cards;
  if(mode==='cls'){cards=NCLS.map(c=>({id:c.k,fx:c.k,n:c.n,d:c.d,ic:c.ic,c1:c.c1,c2:c.c2,g:c.g,img:c.img}));}
  else{const c=NCLS.find(x=>x.k===S.nCls);cards=NEVO[S.nCls].br.map(b=>({id:S.nCls+'.'+b.k,fx:S.nCls,n:b.n,d:b.d,ic:b.ic,c1:c.c1,c2:c.c2,g:c.g,img:c.img}));}
- el.className='';el.innerHTML=`<div class="ncback" data-nc="back">‹</div><div class="nchead"><b>${mode==='cls'?'Lv.30':'Lv.50'}</b><span>${mode==='cls'?'Sınıfını Seç':'Yolunu Seç'}</span></div><div class="ncsub">${mode==='cls'?'Kendi yolunu seç, efsanene başla!':(NCLS.find(x=>x.k===S.nCls).n+' yolunda iki koldan birini seç')}</div><div class="ncgrid ${mode==='br'?'ncgrid2':''}">${cards.map(c=>`<div class="nccard" data-nc="${c.id}" data-fx="${c.fx}" data-g="${c.g}" style="--c1:${c.c1};--c2:${c.c2};--g:${c.g}"><div class="ncn">${c.n}</div><div class="ncd">${c.d}</div><div class="ncch"><div class="ncped"><div class="ncem">${c.ic}</div></div><canvas class="ncfb"></canvas><img src="${c.img}" alt="" style="${mode==='br'?'filter:drop-shadow(0 4px 4px #0008) saturate(.9)':''}"><canvas class="ncff"></canvas></div><div class="ncck">✓</div></div>`).join('')}</div><button class="ncok" data-nc="ok" disabled>✓ Seçimi Onayla</button>`;
- el.classList.add('on');el.style.display='flex';$('#ncPend')&&($('#ncPend').style.display='none');ncSetup();if(!ncRaf)ncRaf=requestAnimationFrame(ncLoop);}
+ el.className='';el.innerHTML=`<div class="ncback" data-nc="back">‹</div><div class="nchead"><b>${mode==='cls'?'Lv.30':'Lv.50'}</b><span>${mode==='cls'?'Sınıfını Seç':'Yolunu Seç'}</span></div><div class="ncsub">${mode==='cls'?'Kendi yolunu seç, efsanene başla!':(NCLS.find(x=>x.k===S.nCls).n+' yolunda iki koldan birini seç')}</div><div class="ncgrid ${mode==='br'?'ncgrid2':''}">${cards.map(c=>`<div class="nccard" data-nc="${c.id}" data-fx="${c.fx}" data-g="${c.g}" style="--c1:${c.c1};--c2:${c.c2};--g:${c.g}"><div class="ncn">${c.n}</div><div class="ncd">${c.d}</div><div class="ncch"><div class="ncped"></div><img src="${c.img}" alt="" decoding="async"></div><div class="ncck">✓</div></div>`).join('')}</div><button class="ncok" data-nc="ok" disabled>✓ Seçimi Onayla</button>`;
+ el.classList.add('on');el.style.display='flex';$('#ncPend')&&($('#ncPend').style.display='none');}
 function closeNarClass(skip){const el=$('#ncls');if(el){el.classList.remove('on');el.style.display='none';}if(skip){ncSkip[ncMode]=true;}ncPendShow();}
 function ncPendShow(){let b=$('#ncPend');const need=!NAR||!S?null:(S.level>=30&&!S.nCls)?'cls':null;if(!need){if(b)b.style.display='none';return;}if(!b){b=document.createElement('div');b.id='ncPend';b.onclick=()=>openNarPick(b.dataset.m);document.body.appendChild(b);}b.dataset.m=need;b.textContent=need==='cls'?'🧭 Sınıfını Seç (Lv.30)':'🌿 Yolunu Seç (Lv.50)';b.style.display=ncOpen()?'none':'block';}
 function narEvoFx(txt,col){try{toast(txt,col);sfx('win');burstAt(heroX(),groundY()-HH()*.2,50,col,200);}catch(_){}}
