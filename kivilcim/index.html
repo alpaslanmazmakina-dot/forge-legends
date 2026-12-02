@@ -6550,7 +6550,7 @@ function drawEnemy(t){
  ctx.restore();ctx.globalAlpha=1;
 }
 function heroBarK(){const _b=heroBarK0();try{if(NAR){const A=narArt();if(A&&A.m)return _b*Math.max(1,A.m/1.15);}}catch(e){}return _b;}
-function heroBarK0(){if(true)return 56*HSZ*[1,1.04,1.08,1.12][Math.min(3,VE())]*CK(ACL(),VE());return 55*evoScale();}
+function heroBarK0(){if(true)return 56*HSZ*[1,1.04,1.08,1.12][Math.min(3,VE())]*CK(ACL(),VE())*(narArt()===NEVART.arc2?1.4:1);return 55*evoScale();}
 function hpBar(x,y,w,v,max,col,label,lag){const h=Math.max(3,H*.01,Math.min(7,w*.11));ctx.fillStyle='rgba(0,0,0,.55)';rr(x-w/2-2,y-2,w+4,h+4,h);ctx.fill();
  if(lag!=null&&isFinite(max)&&lag>v){ctx.fillStyle='#ffd23a';rr(x-w/2,y,Math.max(0,w*clamp(lag/max,0,1)),h,h);ctx.fill();}
  ctx.fillStyle=col;rr(x-w/2,y,Math.max(0,w*(isFinite(max)?clamp(v/max,0,1):1)),h,h);ctx.fill();
