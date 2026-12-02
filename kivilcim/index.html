@@ -7440,14 +7440,14 @@ try{NCLS.forEach(c=>{if(window.FKIMG&&FKIMG[c.k])c.img=FKIMG[c.k];});}catch(e){}
 function narClsName(){const c=NCLS.find(x=>x.k===(S&&S.nCls));return c?c.n:null;}
 const ncOpen=()=>!!($('#ncls')&&$('#ncls').classList.contains('on'));
 function ncSpark(card,col){const r=card.getBoundingClientRect(),o=$('#ncls').getBoundingClientRect();for(let i=0;i<14;i++){const d=document.createElement('i');d.className='ncsp';const a=Math.random()*6.28,s=30+Math.random()*50;d.style.cssText=`left:${r.left-o.left+r.width/2}px;top:${r.top-o.top+r.height*.62}px;background:${col};box-shadow:0 0 6px ${col};--dx:${Math.cos(a)*s}px;--dy:${Math.sin(a)*s-20}px`;$('#ncls').appendChild(d);setTimeout(()=>d.remove(),950);}}
-function openNarPick(mode){return;/* v795 kaldırıldı */let el=$('#ncls');if(!el){el=document.createElement('div');el.id='ncls';document.body.appendChild(el);}
+function openNarPick(mode){if(mode!=='cls')return;let el=$('#ncls');if(!el){el=document.createElement('div');el.id='ncls';document.body.appendChild(el);}
  ncSel=null;ncMode=mode;let cards;
  if(mode==='cls'){cards=NCLS.map(c=>({id:c.k,fx:c.k,n:c.n,d:c.d,ic:c.ic,c1:c.c1,c2:c.c2,g:c.g,img:c.img}));}
  else{const c=NCLS.find(x=>x.k===S.nCls);cards=NEVO[S.nCls].br.map(b=>({id:S.nCls+'.'+b.k,fx:S.nCls,n:b.n,d:b.d,ic:b.ic,c1:c.c1,c2:c.c2,g:c.g,img:c.img}));}
  el.className='';el.innerHTML=`<div class="ncback" data-nc="back">‹</div><div class="nchead"><b>${mode==='cls'?'Lv.30':'Lv.50'}</b><span>${mode==='cls'?'Sınıfını Seç':'Yolunu Seç'}</span></div><div class="ncsub">${mode==='cls'?'Kendi yolunu seç, efsanene başla!':(NCLS.find(x=>x.k===S.nCls).n+' yolunda iki koldan birini seç')}</div><div class="ncgrid ${mode==='br'?'ncgrid2':''}">${cards.map(c=>`<div class="nccard" data-nc="${c.id}" data-fx="${c.fx}" data-g="${c.g}" style="--c1:${c.c1};--c2:${c.c2};--g:${c.g}"><div class="ncn">${c.n}</div><div class="ncd">${c.d}</div><div class="ncch"><div class="ncped"><div class="ncem">${c.ic}</div></div><canvas class="ncfb"></canvas><img src="${c.img}" alt="" style="${mode==='br'?'filter:drop-shadow(0 4px 4px #0008) saturate(.9)':''}"><canvas class="ncff"></canvas></div><div class="ncck">✓</div></div>`).join('')}</div><button class="ncok" data-nc="ok" disabled>✓ Seçimi Onayla</button>`;
  el.classList.add('on');el.style.display='flex';$('#ncPend')&&($('#ncPend').style.display='none');ncSetup();if(!ncRaf)ncRaf=requestAnimationFrame(ncLoop);}
 function closeNarClass(skip){const el=$('#ncls');if(el){el.classList.remove('on');el.style.display='none';}if(skip){ncSkip[ncMode]=true;}ncPendShow();}
-function ncPendShow(){let b=$('#ncPend');if(b)b.style.display='none';return;const need=!NAR||!S?null:(S.level>=30&&!S.nCls)?'cls':(S.level>=50&&S.nCls&&!S.nBr)?'br':null;if(!need){if(b)b.style.display='none';return;}if(!b){b=document.createElement('div');b.id='ncPend';b.onclick=()=>openNarPick(b.dataset.m);document.body.appendChild(b);}b.dataset.m=need;b.textContent=need==='cls'?'🧭 Sınıfını Seç (Lv.30)':'🌿 Yolunu Seç (Lv.50)';b.style.display=ncOpen()?'none':'block';}
+function ncPendShow(){let b=$('#ncPend');const need=!NAR||!S?null:(S.level>=30&&!S.nCls)?'cls':null;if(!need){if(b)b.style.display='none';return;}if(!b){b=document.createElement('div');b.id='ncPend';b.onclick=()=>openNarPick(b.dataset.m);document.body.appendChild(b);}b.dataset.m=need;b.textContent=need==='cls'?'🧭 Sınıfını Seç (Lv.30)':'🌿 Yolunu Seç (Lv.50)';b.style.display=ncOpen()?'none':'block';}
 function narEvoFx(txt,col){try{toast(txt,col);sfx('win');burstAt(heroX(),groundY()-HH()*.2,50,col,200);}catch(_){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#ncls [data-nc]');if(!t)return;const k=t.dataset.nc;
  if(k==='back'){closeNarClass(true);return;}
@@ -7476,7 +7476,8 @@ function openNarTree(){return;/* v795 kaldırıldı */let el=$('#nvtree');if(!el
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#nvtree [data-nv]');if(t&&t.dataset.nv==='back'){const el=$('#nvtree');el.classList.remove('on');el.style.display='none';}const n=e.target.closest&&e.target.closest('#nvtree .nvn.avail');if(n){const el=$('#nvtree');el.classList.remove('on');el.style.display='none';openNarPick(S.nCls?'br':'cls');}});
 /* otomatik açılış + evrim bildirimleri */
 setInterval(()=>{try{if(!NAR||!S)return;ncPendShow();const idle=!dun&&!PV&&!AF&&!document.body.classList.contains('dmode')&&$('#modal').style.display!=='flex'&&!ncOpen()&&!($('#nvtree')&&$('#nvtree').classList.contains('on'));
- const need=(S.level>=30&&!S.nCls)?'cls':(S.level>=50&&S.nCls&&!S.nBr)?'br':null;
+ const need=(S.level>=30&&!S.nCls)?'cls':null;
+ if(need==='cls'&&idle&&!ncSkip.cls&&!window.__ncAuto){window.__ncAuto=1;openNarPick('cls');}
  if(S.nSeen==null){S.nSeen=NEVLV.filter(v=>v<=S.level).pop()||0;}else if(idle){const top=[15,70,100].filter(v=>v<=S.level).pop()||0;if(false&&top>S.nSeen&&(top===15||S.nBr)){S.nSeen=top;narEvoFx('✨ Evrim! Artık bir '+narStageName()+' oldun!','#ffd24a');}else if(top>S.nSeen&&top!==15){}}}catch(e){console.error('NEVOERR '+e.message);}},1500);
 
 function openClassModal(){if(NAR){return;/* v795 */if(!S.cls||S.cls!=='axe'){clsFree=true;chooseClass('axe');}openNarTree();return;}const pv=clsPrev&&CLASSES[clsPrev]?clsPrev:null;const pos={war:'w',arc:'a',mag:'m',sum:'s',axe:'x',dag:'d'};
