@@ -5883,7 +5883,7 @@ function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r)
 function withCtx(c,fn){const o=ctx;ctx=c;try{fn();}finally{ctx=o;}}
 
 /* v575: bütün yol haritası yeni çayır resmi. Sonra bölüm bölüm farklı sürümler gelecek: resmi a/bg/<ad>.jpg koy, BGV'de yerine yaz, NEWBG'ye ekle (yol resmin %72-82'sinde olmalı). Eski: [['spring','summer','forestbr'],['col','autumn','bamboo'],['winter','skybr','winter'],['autumn','castlebr','col'],['skybr','avlu','castlebr']] */
-const BGV=[['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir']],NEWBG=new Set(['cayir']);
+const BGV=[['orman','orman','orman'],['orman','orman','orman'],['orman','orman','orman'],['orman','orman','orman'],['orman','orman','orman']],NEWBG=new Set(['cayir','orman']);/* v941 deneme: orman.jpg (geri almak için 'orman' -> 'cayir') */
 const DBG={sea:'winter',gold:'castlebr',seed:'forestbr',lamp:'bamboo',scroll:'avlu',feather:'skybr',ruin:'col',time:'spring',cloud:'skybr',gboss:'winter'};
 let bgCur=null,bgPrev=null,bgFT=-9;
 const bgKey=()=>dun?(DBG[dun.k]||'castlebr'):dHold()?(DBG[dunLastK]||'castlebr'):BGV[(S.zone-1)%5][Math.floor((S.zone-1)/5)%3];
