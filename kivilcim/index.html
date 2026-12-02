@@ -6289,15 +6289,17 @@ const NBOMB={c:0,need:7,ready:false,cloud:0,ct:0};
 const NRUSH={t:-1,cd:9,cdT:2.5,hit:false,req:false};
 function narRushCast(){NRUSH.t=0;NRUSH.hit=false;NRUSH.cdT=NRUSH.cd*(C.cdM||1);hero.skGlow=.4;try{sfx('skill');}catch(e){}}
 function narRushTick(dt){if(NRUSH.cdT>0)NRUSH.cdT-=dt;
- if(NRUSH.t>=0){NRUSH.t+=dt/.9;if(!NRUSH.hit&&NRUSH.t>=(narArt()===NEVART.arc2?.72:.34)){NRUSH.hit=true;if(E&&E.state==='fight'){const d=C.atk*(C.skM||1)*6*rnd(.92,1.08);damage(d,false,true,null,'#ffd25a');const n=nums[nums.length-1];if(n){n.size=16;n.y=groundY()-HH()*.2;}E.flash=Math.max(E.flash||0,.2);E.kb=1;camShake=Math.max(camShake||0,.25);hitSpark();hitSpark();}}if(NRUSH.t>=1)NRUSH.t=-1;return;}
+ if(NRUSH.t>=0){NRUSH.t+=dt/(narArt()===NEVART.arc2?1.25:.9);if(!NRUSH.hit&&NRUSH.t>=(narArt()===NEVART.arc2?.82:.34)){NRUSH.hit=true;if(E&&E.state==='fight'){const d=C.atk*(C.skM||1)*6*rnd(.92,1.08);damage(d,false,true,null,'#ffd25a');const n=nums[nums.length-1];if(n){n.size=16;n.y=groundY()-HH()*.2;}E.flash=Math.max(E.flash||0,.2);E.kb=1;camShake=Math.max(camShake||0,.25);hitSpark();hitSpark();}}if(NRUSH.t>=1)NRUSH.t=-1;return;}
  if(NRUSH.cdT>0||hero.dead>0||!E||E.state!=='fight')return;
  if((S.autoSk!==false||NRUSH.req)&&hero.swing<0&&!(NSK.gap>0)){NRUSH.req=false;narRushCast();NSK.gap=.45;}}
 function narRushDx(){if(NRUSH.t<0||!E)return 0;if(narArt()===NEVART.arc2)return 0;const p=NRUSH.t,D=Math.max(0,enemyX()-heroX()-KH()*22);return p<.3?D*easeOut(p/.3):p<.55?D:D*(1-easeOut((p-.55)/.45));}
 function narFxDraw(P,i,x,y,wd,rot,al){const im=img(P.fx.img);if(!im||!im.complete)return;const sc=wd/P.fx.w[i];ctx.save();ctx.globalAlpha=al==null?1:al;ctx.translate(x,y);ctx.rotate(rot||0);ctx.drawImage(im,i*P.fx.cw,0,P.fx.cw,P.fx.ch,-P.fx.cw*sc/2,-P.fx.ch*sc/2,P.fx.cw*sc,P.fx.ch*sc);ctx.restore();}
-function narArcherFx(k){const P=narArt();if(!P||!P.fx||NRUSH.t<0||!E)return;const p=NRUSH.t,D=enemyX()-heroX();
- if(p>.08&&p<.62){const q=Math.min(1,(p-.08)/.5),c=Math.min(7,5+Math.floor(q*3));ctx.save();ctx.translate(0,-k*1);ctx.scale(1,.34);narFxDraw(P,c,0,0,k*70,q*1.2,.55+.35*Math.sin(q*3.14));ctx.restore();}
- if(p>=.6&&p<.78){const q=(p-.6)/.18,y=-k*170+(k*170-k*20)*q*q;narFxDraw(P,1,D,y,k*46,1.5708,1);}
- if(p>=.78&&p<1){const q=(p-.78)/.22,c=Math.min(4,2+Math.floor(q*3));narFxDraw(P,c,D,-k*16,k*(34+22*q),0,Math.max(0,1-q*.6));}}
+function narArcherFx(k){const P=narArt();if(!P||!P.fx||NRUSH.t<0||!E)return;const p=NRUSH.t,D=enemyX()-heroX(),ey=-k*16;
+ if(p>.06&&p<.66){const q=Math.min(1,(p-.06)/.5),c=Math.min(7,5+Math.floor(q*3));ctx.save();ctx.translate(0,-k*1);ctx.scale(1,.34);narFxDraw(P,c,0,0,k*70,q*1.2,.55+.35*Math.sin(q*3.14));ctx.restore();}
+ if(p>=.6&&p<.82){const q=(p-.6)/.22,x0=k*24,y0=-k*88,x=x0+(D-x0)*q,y=y0+(ey-y0)*q-Math.sin(Math.PI*q)*k*46,qq=Math.min(1,q+.04),xn=x0+(D-x0)*qq,yn=y0+(ey-y0)*qq-Math.sin(Math.PI*qq)*k*46,ang=Math.atan2(yn-y,xn-x);
+  for(let i=1;i<=6;i++){const pq=Math.max(0,q-i*.045),px=x0+(D-x0)*pq,py=y0+(ey-y0)*pq-Math.sin(Math.PI*pq)*k*46;ctx.save();ctx.globalAlpha=.4-i*.06;ctx.fillStyle='rgb(150,255,140)';ctx.beginPath();ctx.arc(px,py,k*(5-i*.5),0,7);ctx.fill();ctx.restore();}
+  narFxDraw(P,1,x,y,k*50,ang,1);}
+ if(p>=.8&&p<1){const q=(p-.8)/.2,c=Math.min(4,2+Math.floor(q*3));ctx.save();ctx.translate(D,-k*3);ctx.scale(1,.34);narFxDraw(P,Math.min(7,5+Math.floor(q*3)),0,0,k*(46+30*q),q*1.5,Math.max(0,1-q*.7));ctx.restore();narFxDraw(P,c,D,ey,k*(40+34*q),0,Math.max(0,1-q*.5));}}
 function narRushTrail(k,dx){if(NRUSH.t<0||NRUSH.t>.62)return;const p=NRUSH.t,a=p<.3?1:Math.max(0,1-(p-.3)/.32),x0=-dx+k*4,gy=-k*22;ctx.save();ctx.globalAlpha=a;
  for(let i=0;i<7;i++){const y=gy+(i-3)*k*4.2,len=(dx-k*6)*(.55+.45*((i*37)%10)/10),xs=-k*6-len*(i%2?.15:0),th=k*(i===3?3.4:1.6);const g=ctx.createLinearGradient(xs-len,0,xs,0);g.addColorStop(0,'rgba(255,60,80,0)');g.addColorStop(.6,i%2?'rgba(255,255,255,.85)':'rgba(255,70,90,.9)');g.addColorStop(1,'rgba(255,255,255,1)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(xs-len,y);ctx.lineTo(xs,y-th/2);ctx.lineTo(xs+k*2,y);ctx.lineTo(xs,y+th/2);ctx.closePath();ctx.fill();}
  if(p>.3&&p<.5){const q=(p-.3)/.2;ctx.globalAlpha=1-q;ctx.strokeStyle='#fff';ctx.lineWidth=k*2.2*(1-q)+1;ctx.beginPath();ctx.arc(k*18,gy,k*(8+26*q),0,7);ctx.stroke();ctx.strokeStyle='#ff5a6e';ctx.lineWidth=k*1.4;ctx.beginPath();ctx.arc(k*18,gy,k*(4+18*q),0,7);ctx.stroke();}
