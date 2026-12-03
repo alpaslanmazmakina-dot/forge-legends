@@ -5403,7 +5403,7 @@ function pvSide(A,B,dt){if(A.hp<=0)return;for(const k in A.b)if(A.b[k]>0)A.b[k]-
   if(d>0&&Math.random()*100<A.stun&&B.hp>0){B.stunT=1.2;pvNum(B,'Sersem!','#d9b0ff',1.1);}
   if(Math.random()*100<A.combo&&B.hp>0){pvHit(A,B,A.atk*n,{lbl:'Kombo',col:'#ffb35c'});}
   if(d>0&&B.hp>0&&B.stunT<=0&&Math.random()*100<B.counter){B.sw=0;pvHit(B,A,B.atk*.6*B.cntM,{lbl:'Karşı',col:'#ff8a7a'});}};
-  if(A.cls==='arc'||A.cls==='mag'||A.cls==='sum')PV.pr.push({from:A.side,t:-.17,dur:.24,col:A.cls==='arc'?'#f0e0a0':A.cls==='sum'?'#ffa04a':'#ffe04a',sz:A.cls==='arc'?.5:.8,arrow:A.cls==='arc',cb:go});else go();}}
+  const AA=A.cls==='arc'||pvArc(A);if(AA||A.cls==='mag'||A.cls==='sum')PV.pr.push({from:A.side,t:-.17,dur:.24,col:AA?'#f0e0a0':A.cls==='sum'?'#ffa04a':'#ffe04a',sz:AA?.5:.8,arrow:AA,cb:go});else go();}}
 function pvStep(dt){const P=PV;if(P.intro>0){P.intro-=dt;return;}if(P.over){P.endT+=dt;return;}P.t+=dt;if(P.turn==null)P.turn=P.A.spd>=P.B.spd?P.A.side:P.B.side;if(P.tl>0)P.tl-=dt;
  const ab=Math.random()<.5;if(ab){pvSide(P.A,P.B,dt);pvSide(P.B,P.A,dt);}else{pvSide(P.B,P.A,dt);pvSide(P.A,P.B,dt);}
  for(const p of P.pr){p.t+=dt;if(p.t>=p.dur&&!p.done){p.done=true;if(!P.over)p.cb();}}P.pr=P.pr.filter(p=>!p.done);
