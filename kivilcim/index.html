@@ -1712,7 +1712,7 @@ body.presrdy .tab[data-tab=pr] .dot{background:#b46bff!important;box-shadow:0 0 
 #tclock{bottom:auto!important;top:8px!important}
 .pvi-f.full{width:190px!important;height:178px!important;filter:drop-shadow(0 6px 10px #000c)}.pvi-f.full::after{display:none!important}
 .pvi-f.full img{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0!important;background:none!important;object-fit:contain!important}
-.pvi-f.r.full img{transform:scaleX(-1)}.pvi-r{top:4px!important}.pvi-b{bottom:24%!important}.pvi-b .pvi-f.full img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.pvi-f.r.full img{transform:scaleX(-1)}.pvi-f.full .pvcv{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;object-fit:contain}.pvi-f.r.full .pvcv{transform:scaleX(-1)}.pvi-r{top:4px!important}.pvi-b{bottom:24%!important}.pvi-b .pvi-f.full img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
 .pvi-b .pvi-f.full img{-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}
 .fhow{display:flex;flex-direction:column;gap:3px;text-align:left;background:linear-gradient(#fff8e6,#f1ddb0);border:2px solid #c9a46a;border-radius:12px;padding:7px 10px;margin:6px 0;font-size:11.5px;color:#4a2a10;box-shadow:0 2px 0 #8a5a2b}.fhow>b{font-size:12.5px}
 .freel{position:relative;height:26px;margin:8px 4px 4px;border-radius:12px;background:linear-gradient(#5a3418,#3a200a);border:2px solid #2e1806;box-shadow:inset 0 2px 4px #0008;overflow:hidden}
@@ -5493,7 +5493,7 @@ const hotCards=()=>`<div class="hotw"><div class="hotc" data-act="hotgo" data-k=
 function pvIntroShow(){const P=PV,el=$('#pvIntro'),pan=$('#pvPan');if(!P||!el)return;pan.style.display=P.duel?'flex':'none';if(P.duel){$('#pvMode').textContent=P.mode==='practice'?'🔄 Antrenman':'🏟️ Arena maçı';}
  if(!P.duel){el.innerHTML='';el.style.display='none';return;}
  const myP=((HAS(VC())&&axeFull(VE(),VC()||'start'))||myPT()),foP=(HAS(P.R.cls)&&axeFull(rivEv(P.R.n),P.R.cls))||rivSrc(P.R.cls,P.R.n);
- el.style.display='block';el.innerHTML=`<div class="pvi-bg"></div><div class="pvi-r"><div class="pvi-f r full"><img src="${foP}"></div><div class="pvi-t"><b>${P.R.n}</b><small>Güç ${fmt(pwr()*(P.R.f||1))}</small></div></div><div class="pvi-b"><div class="pvi-f b full"><img src="${myP}"></div><div class="pvi-t"><b>Sen</b><small>Güç ${fmt(pwr())}</small></div></div><div class="pvi-vs"></div><div class="pvi-n" id="pviN">3</div>`;
+ el.style.display='block';el.innerHTML=`<div class="pvi-bg"></div><div class="pvi-r"><div class="pvi-f r full">${NAR&&!P.R.mon?`<canvas class="pvcv" data-elf="" width="260" height="280"></canvas>`:`<img src="${foP}">`}</div><div class="pvi-t"><b>${P.R.n}</b><small>Güç ${fmt(pwr()*(P.R.f||1))}</small></div></div><div class="pvi-b"><div class="pvi-f b full">${NAR?`<canvas class="pvcv" data-elf="" width="260" height="280"></canvas>`:`<img src="${myP}">`}</div><div class="pvi-t"><b>Sen</b><small>Güç ${fmt(pwr())}</small></div></div><div class="pvi-vs"></div><div class="pvi-n" id="pviN">3</div>`;
  let n=3;const tick=()=>{if(!PV||PV!==P)return;n--;const e=$('#pviN');if(!e)return;if(n>0){e.textContent=n;e.style.animation='none';void e.offsetWidth;e.style.animation='';setTimeout(tick,650);}else if(n===0){e.textContent='SAVAŞ!';e.classList.add('go');e.style.animation='none';void e.offsetWidth;e.style.animation='';setTimeout(tick,650);}else{el.classList.add('out');setTimeout(()=>{el.style.display='none';el.classList.remove('out');},350);}};setTimeout(tick,650);}
 function duelRec(R,win){S.duel=S.duel||{};const o=S.duel[R.n]||(S.duel[R.n]={w:0,l:0});if(win)o.w++;else o.l++;}
 function duelShare(){const P=PV;if(!P)return;const t=`⚔️ Kıvılcım: Şahmaran Yolu düellosu: Sen ${P.win?'kazandın':'kaybettin'} — rakip ${P.R.n} · Gücün ${fmt(pwr())}`;try{navigator.clipboard.writeText(t);toast('📋 Sonuç panoya kopyalandı, istediğin yere yapıştır','#7df3e1');}catch(e){toast(t,'#7df3e1');}}
@@ -8345,7 +8345,7 @@ function frame(now){
  uiT+=dt;saveT+=dt;prevT+=dt;
  if(uiDirty){const ae=document.activeElement;if(!(ae&&ae.tagName==='SELECT'&&ae.closest('#panel,#mbox,#modal'))){uiDirty=false;renderPanel();}}
  if(uiT>.25){uiT=0;if((forceT+=.25)>=1.5){forceT=0;forceChk();}updateUI();dunHudUpd();if(tab==='st'&&Math.random()<.15&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))renderPanel();}
- if(prevT>.05){prevT=0;if(towOpen)towDraw(glob);if($('#modal').style.display==='flex')previews($('#mbox'),glob);if(tab==='pal'||tab==='sk'||tab==='eq')previews($('#panel'),glob);else if(tab==='home'){const g=$('#panel .ggrid');if(g)previews(g,glob);}}
+ if(prevT>.05){prevT=0;if(towOpen)towDraw(glob);if($('#modal').style.display==='flex')previews($('#mbox'),glob);{const pi=$('#pvIntro');if(pi&&pi.style.display==='block')previews(pi,glob);}if(tab==='pal'||tab==='sk'||tab==='eq')previews($('#panel'),glob);else if(tab==='home'){const g=$('#panel .ggrid');if(g)previews(g,glob);}}
  if(AF)arenaTick(dt);wheelTick(dt);musicTick();
  if(saveT>10){saveT=0;save();}
  requestAnimationFrame(frame);
