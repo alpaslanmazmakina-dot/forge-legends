@@ -6886,7 +6886,7 @@ function profOpen(){const A=$('#app').getBoundingClientRect();let o=document.get
  const nm=S.name||'Sen';
  o.innerHTML=`<div class="pfbg"></div><div class="pfp"><div class="pftop"><div class="pfav"><img src="${$('#avaImg').src}" alt=""><u>UID:${pfUid()}</u></div><div class="pfrows"><div class="pfr"><b>Ad</b>${pfEdit?`<input id="pfin" maxlength="14" value="${nm.replace(/"/g,'')}">`:`<span>${nm}</span>`}<button class="pfpen" data-a="edit">✎</button></div><div class="pfr"><b>Cinsiyet</b><span>${S.gender==='f'?'<em style="color:#e0509a;font-style:normal;font-size:17px">♀</em>':S.gender==='m'?'<em style="color:#2a7ad8;font-style:normal;font-size:17px">♂</em>':'Belirtilmemiş'}</span><button class="pfpen" data-a="gen">✎</button></div><div class="pfr"><b>MBTI</b>${pfEditM?`<select id="pfmb">${['Belirtilmemiş','INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'].map(x=>`<option ${((S.mbti||'Belirtilmemiş')===x)?'selected':''}>${x}</option>`).join('')}</select>`:`<span>${S.mbti||'Belirtilmemiş'}</span>`}<button class="pfpen" data-a="mbti">✎</button></div><div class="pfr"><b>Seviye</b><span>${S.level}</span></div><div class="pfr"><b>Güç</b><span>${fmt(power())}</span></div></div></div>
  <div class="pfsrv">Mevcut Sunucu: Server-1<br>Ana Sunucu: Server-1</div>
- <div class="pfbody"><div class="pfch"><div class="pfpt">${PTI(VC()||'start',VE())}</div><button class="pfgrn" data-a="cos">Görünümü<br>Değiştir</button></div><div class="pfbt"><button data-a="srv">Sunucuyu Seç</button><button data-a="feat">Oyun Duyurusu</button><button data-a="bug">Destek</button><button data-a="code">Kullanma Kodu</button><button data-a="acc">Hesabı Değiştir</button><button data-a="cloud">Hesap Bağlama</button><button class="red" data-a="set">Hesabı Sil</button></div></div>
+ <div class="pfbody"><div class="pfch"><div class="pfpt">${pfFig()||PTI(VC()||'start',VE())}</div><button class="pfgrn" data-a="cos">Görünümü<br>Değiştir</button></div><div class="pfbt"><button data-a="srv">Sunucuyu Seç</button><button data-a="feat">Oyun Duyurusu</button><button data-a="bug">Destek</button><button data-a="code">Kullanma Kodu</button><button data-a="acc">Hesabı Değiştir</button><button data-a="cloud">Hesap Bağlama</button><button class="red" data-a="set">Hesabı Sil</button></div></div>
  <div class="pftabs"><button class="on" data-a="char">Karakter</button><button data-a="cos">Kostüm</button><button data-a="set">Ayarlar</button></div><button class="mvx" data-a="x"><img src="a/ui/mail_x_btn.webp" alt=""></button></div>`;
  o.onclick=e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.classList.contains('pfbg'))pfClose();return;}const a=b.dataset.a;
   if(a==='x')pfClose();else if(a==='char')return;
@@ -6894,6 +6894,13 @@ function profOpen(){const A=$('#app').getBoundingClientRect();let o=document.get
   else if(a==='edit'){if(pfEdit){const v=(($('#pfin')||{}).value||'').trim();if(v){S.name=v.slice(0,14);try{save();}catch(e){}try{$('#clsn').textContent=S.name;}catch(e){}}pfEdit=false;profOpen();}else{pfEdit=true;profOpen();const i=$('#pfin');if(i)i.focus();}}
   else pfGo(a);};}
 /* v1016: Görünüm ekranında karakter boydan (idle karesi) gösterilir */
+/* v1020: Profil > Karakter: seçili sınıfın giydiği kostümle boydan görseli */
+function pfFig(){let k;try{k=narStageKey();}catch(e){return '';}let src=null,xbl=true;
+ if(k==='sw2'&&NEVART.sw2)src=NEVART.sw2.idle;
+ else if(k==='xb2'&&NEVART.xb2)src=NEVART.xb2.idle;
+ else if(k==='arc2'&&NEVART.arc2&&NEVART.arc2.idle){src=cosRC(NEVART.arc2.idle,S.cos==null?-1:S.cos);xbl=false;}
+ if(!src)return '';const sz=150,bs=xbl?'background-size:'+sz*7.627+'px auto;background-position:'+sz*.024+'px 0':'background-size:'+sz*11.08+'px auto;background-position:'+sz*-.19+'px '+sz*-.475+'px';
+ return `<div style="width:${sz}px;height:${sz*.91}px;margin:${sz*.09}px auto 0;background:url('${src}') no-repeat;${bs};filter:drop-shadow(0 4px 3px #0005)"></div>`;}
 function costFull(sel,XB){let sz=190,k=sel?sel.k:-1;let src=null,xbl=true;
  if(S.nCls==='xbow'&&window.xbCos){const c=k>=100?window.xbCos.list[k-100]:null;src=c&&c.P?c.P.idle:window.xbCos.O.idle;}
  else if(S.nCls==='war'&&NEVART.sw2){src=NEVART.sw2.idle;}
