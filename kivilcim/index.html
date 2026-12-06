@@ -4697,7 +4697,7 @@ function damage(d,crit,skill,label,col){
  if(E.hp<=0)killEnemy();
 }
 function heal(v,show){const before=hero.hp;hero.hp=Math.min(C.hp,hero.hp+v);if(show&&hero.hp>before)nums.push({x:heroX(),y:groundY()-HH()*.42,txt:'+'+fmt(hero.hp-before),col:'#6dff9e',size:16,t:0});}
-function heroDie(){if(dun&&dun.mode==='st'){hero.dead=hero.dm=1.2;hero.hp=0;dunEnd(false,'Kahraman düştü');return;}hero.dead=hero.dm=3.4;Q=[];hero.hp=0;if(tab==='adv')uiDirty=true;S.auto=false;S.lost=1;S.stats.deaths++;S.dStreak=(S.dStreak||0)+1;smartArm();if(S.wave>1)S.wave--;S.kills=0;E=null;
+function heroDie(){if(dun&&dun.mode==='st'){hero.dead=hero.dm=1.2;hero.hp=0;dunEnd(false,'Kahraman düştü');return;}hero.dead=hero.dm=2.7;Q=[];hero.hp=0;if(tab==='adv')uiDirty=true;S.auto=false;S.lost=1;S.stats.deaths++;S.dStreak=(S.dStreak||0)+1;smartArm();if(S.wave>1)S.wave--;S.kills=0;E=null;
  if(S.dStreak>=3&&S.dStreak%3===0){const h=deathHint();setTimeout(()=>toast(`💡 ${S.dStreak} kez üst üste yenildin. ${h}`,'#ffe08a'),900);}
  toast(S.smart!==false?'💀 Yenildin! Önceki dalgada güçleniyorsun — gücün %25 artınca boss otomatik tekrar denenecek.':'💀 Yenildin! Bir dalga geri çekildin. Güçlen ve "🔄 Tekrar dene" butonuna bas.','#ff9aa6');sfx('die');uiDirty=true;burstAt(heroX(),groundY()-HH()*.15,30,'#ff6b7a',150);}
 /* Üst üste ölümde en işe yarar güçlenme yolunu söyler */
@@ -6543,7 +6543,7 @@ function narLootDraw(f,p,k){const T=f.t,land=.55;let x,y;const fl=Math.min(T,lan
  ctx.restore();}
 function drawNar(t){const k=KH(),walking=!!(runT>0||(E&&E.state==='enter'));let anim='idle',q=0,dx=0;
  const al=hero.dead>0?Math.max(.35,Math.min(1,hero.dead-.3)):1;
- if(hero.dead>0){anim='die';q=Math.min(1,((hero.dm||2.2)-hero.dead)/1.8);}
+ if(hero.dead>0){anim='die';q=Math.min(1,((hero.dm||2.2)-hero.dead)/1.2);}
  else if(hero.revT0&&performance.now()-hero.revT0<900)anim='rev';
  else if(NAR&&NRUSH.t>=0){anim='atk';q=Math.min(.95,NRUSH.t*1.35);}
  else if(hero.swing>=0&&E&&E.state==='fight'){anim='atk';q=hero.swing;}
