@@ -7726,7 +7726,7 @@ var CLSD={
  CLSD.arc.br={sn:'Nişancı',wd:'Rüzgâr Okçusu'};})();
 function narClsOn(){return !!(S&&S.nCls&&S.level>=30&&CLSD&&CLSD[S.nCls]);}
 function narArcOn(){return S&&(S.nCls==='arc'||S.nCls==='xbow')&&S.level>=30;}
-function narPass(){const o={cc:0,cd:0,combo:0,evade:0,spd:0,atk:0,hp:0,counter:0,stun:0,ls:0,blk:0,sav:0,pen:0};if(!narClsOn())return o;const D=CLSD[S.nCls],L=S.level,list=(D.ps.base||[]).concat(S.nBr&&D.ps[S.nBr]?D.ps[S.nBr]:[]);for(const p of list)if(L>=p.lv)for(const k in p.s)o[k]=(o[k]||0)+p.s[k];return o;}
+function narPass(){const o={cc:0,cd:0,combo:0,evade:0,spd:0,atk:0,hp:0,counter:0,stun:0,ls:0,blk:0,sav:0,pen:0};const nc=(NAR&&S&&S.level>=30&&CLSD['arc'])?'arc':(narClsOn()?S.nCls:null);if(!nc)return o;const D=CLSD[nc],L=S.level,list=(D.ps.base||[]).concat(nc===S.nCls&&S.nBr&&D.ps[S.nBr]?D.ps[S.nBr]:[]);for(const p of list)if(L>=p.lv)for(const k in p.s)o[k]=(o[k]||0)+p.s[k];return o;}
 let ciSel=null,ciTree=false;
 const ciBr=()=>Object.keys(CLSD[S.nCls].br||{});
 function ciCur(){const L=S.level,b=S.nBr;if(b&&L>=50)return b+(L>=100?100:L>=70?70:50);return 'c30';}
