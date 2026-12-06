@@ -8505,7 +8505,7 @@ const BKV={
   const L=[...document.querySelectorAll('#techv,#statv,#towv,#manv,#qv,#rwv,#gldv,#arenav,#farmv,#minev')].filter(e=>vis(e)&&e.id!=='farmv'&&e.id!=='minev');if(!L.length)return null;
   L.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0));const t=L[0];
   return t.querySelector('.clbk')||t.querySelector('.mxclose')||t.querySelector('[data-act$=close],.back,[data-act=clbk]');};
- setInterval(()=>{const t=target();b.style.display=t?'flex':'none';b._t=t;document.body.classList.toggle('thx',!!t);},250);
+ setInterval(()=>{const t=((typeof farmOpen!=='undefined'&&farmOpen)||(typeof mineOpen!=='undefined'&&mineOpen))?null:target();b.style.display=t?'flex':'none';b._t=t;document.body.classList.toggle('thx',!!t);},250);
  b.addEventListener('click',e=>{e.stopPropagation();const t=b._t||target();if(t){t.click();}});})();
 
 (function(){const B=document.getElementById('boot');if(!B)return;const LK='kv_acc';let A=null;try{A=JSON.parse(localStorage.getItem(LK)||'null');}catch(e){}
