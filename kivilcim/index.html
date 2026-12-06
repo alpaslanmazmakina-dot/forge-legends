@@ -3974,7 +3974,8 @@ const skLvSum=()=>Object.values(S.skills||{}).reduce((a,o)=>a+o.lv,0);
 const talLv=k=>(S.tal&&S.tal[k])||0;
 const slotN=()=>SLOTLV.filter(l=>S.maxLv>=l).length;
 const eqSkills=()=>((S.sets&&S.sets[S.setI])||[]).filter(k=>S.skills[k]&&skOK(k)).slice(0,slotN());
-function rollStat(mult){const st=pick(RSTAT);const q=Math.pow(Math.random(),1.6);const v=Math.round((st.r[0]+(st.r[1]-st.r[0])*q)*mult*10)/10;return{k:st.k,v,t:q>.92?4:q>.75?3:q>.5?2:q>.25?1:0};}
+const MAIN3={arc:['cc','combo','evade']};function pickStatW(){const m=NAR?(MAIN3[S.nCls]||MAIN3.arc):[],w=RSTAT.map(x=>m.includes(x.k)?2:1);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<RSTAT.length;i++){r-=w[i];if(r<0)return RSTAT[i];}return RSTAT[0];}
+function rollStat(mult){const st=pickStatW();const q=Math.pow(Math.random(),1.6);const v=Math.round((st.r[0]+(st.r[1]-st.r[0])*q)*mult*10)/10;return{k:st.k,v,t:q>.92?4:q>.75?3:q>.5?2:q>.25?1:0};}
 const pct=v=>(+v).toFixed(2).replace(/\.?0+$/,'');
 const statTxt=o=>`<span style="color:${['#8f98a8','#2f86e8','#a052f0','#f08c00','#e83a4a'][o.t]};font-weight:800">+%${o.v} ${RSN[o.k]}</span>`;
 var FTAGS=[{k:'pw',n:'Güçlendirme Düz A',c:'#a052f0',b:{atkP:12},d:'Saldırı +%12'},{k:'rage',n:'Öfke Bonusu',c:'#a052f0',b:{cdP:60},d:'Kritik hasar +%60'},
@@ -7362,7 +7363,7 @@ const SODDS=[null,[50,30,15,5,0,0,0,0],[45,30,17,7,1,0,0,0],[40,30,19,9,2,0,0,0]
 function statOdds(L){L=Math.max(1,L||1);if(L<=10)return SODDS[L];const A=SODDS[10],B=[5,12,18,22,18,14,8,3],t=Math.min(1,(L-10)/10);return A.map((a,i)=>Math.round((a+(B[i]-a)*t)*10)/10);}
 function openSOdds(){const L=S.statLv||1,rows=[];for(let l=Math.max(1,L-2);l<=Math.max(L+5,8)&&l<=20;l++)rows.push(l);showModal(`<h3>📊 Heykel Not Oranları</h3><div class="note" style="margin-bottom:6px">Dua ettikçe heykel seviye atlar, yüksek notlar açılır. <b>S</b> Sv.4'te, <b>SS</b> Sv.7'de, <b>SSS</b> Sv.10'da açılır.</div><table class="sotb"><tr><th>Sv</th>${GRD.map((g,i)=>`<th><i class="pa" style="--x:${i%4};--y:${i>>2}"><s class="g${g.n.length}">${g.n}</s></i></th>`).join('')}</tr>${rows.map(l=>`<tr class="${l===L?'cur':''}"><td>${l}</td>${statOdds(l).map(v=>`<td>${v?v+'%':'—'}</td>`).join('')}</tr>`).join('')}</table><div class="note" style="margin-top:6px">Sonraki seviye: ${S.statXp||0}/${statNeed(L)} dua</div>`);}
 function gradeRoll(){const w=statOdds(S.statLv||1);const tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i;}return 0;}
-function rollStat2(){const st=pick(RSTAT),g=gradeRoll(),q=Math.random();const v=Math.round((st.r[0]+(st.r[1]-st.r[0])*q)*GRD[g].m*10)/10;return{k:st.k,v,g,q:Math.round(q*100),t:Math.min(4,Math.floor(g/1.6))};}
+function rollStat2(){const st=pickStatW(),g=gradeRoll(),q=Math.random();const v=Math.round((st.r[0]+(st.r[1]-st.r[0])*q)*GRD[g].m*10)/10;return{k:st.k,v,g,q:Math.round(q*100),t:Math.min(4,Math.floor(g/1.6))};}
 const statCost=()=>10*(1+S.statLock.filter(Boolean).length);
 // ===== Kutsal set: 4 satır aynı özellik, hepsi S+ =====
 function sgi(o){return o?(o.g!=null?o.g:Math.min(7,o.t*2)):-1;}
