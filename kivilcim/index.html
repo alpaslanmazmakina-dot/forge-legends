@@ -6437,7 +6437,7 @@ function nskTick(dt){nfkTick(dt);for(const k in NSK.cd)if(NSK.cd[k]>0)NSK.cd[k]-
  for(const r of NSK.rain){r.t+=dt;if(!r.hit&&r.t>=.55){r.hit=true;if(fight){damage(C.atk*1.2*(C.skM||1)*rnd(.9,1.1),false,true,null,'#ff8fa6');E.flash=Math.max(E.flash||0,.1);}}}
  NSK.rain=NSK.rain.filter(r=>r.t<.8);
  if(NSK.gt>=0){const p0=NSK.gt;NSK.gt+=dt/.9;if(p0<.55&&NSK.gt>=.55&&fight){damage(C.atk*12*(C.skM||1)*rnd(.95,1.05),false,true,null,'#ffb020');const n=nums[nums.length-1];if(n)n.size=22;E.flash=.25;E.kb=1;camShake=Math.max(camShake||0,.4);burstAt(enemyX(),groundY()-HH()*.12,26,'#ff3a4a',200);}if(NSK.gt>=1)NSK.gt=-1;}
- if(!fight||NSK.gap>0||NRUSH.t>=0||(arcA()&&arcA().ska))return;
+ if(!fight||NSK.gap>0||NRUSH.t>=0||(arcA()&&arcA().ska)||narSwA())return;
  for(let i=1;i<NSKL.length;i++){const L=NSKL[i];if(!nskOpen(i)||(NSK.cd[L.k]||0)>0)continue;const want=NSK.req[L.k]||((L.k!=='juice'||hero.hp<C.hp*.85)&&(L.k!=='shield'||!NSK.sh));if(want){NSK.req[L.k]=false;nskCast(L.k);break;}}}
 
 /* v904: Okçu yetenek efektleri (GPT atlas fx2) */
@@ -8310,7 +8310,7 @@ function bskCast(k){const x=SKS.find(q=>q.k===k);if(!x||!E||E.state!=='fight')re
  if(e.rage)rage=Math.max(rage||0,e.rage);if(e.crit5)hasteT=Math.max(hasteT||0,e.crit5);if(e.shield)shieldT=Math.max(shieldT||0,e.shield);
  if(e.vamp)vampT=Math.max(vampT||0,e.vamp);if(e.wsh){wShield=Math.max(wShield||0,C.hp*.5);NSK.sh=e.wsh;}
  nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col:SKC[x.r],size:13,t:0});return true;}
-let BSKG=0,BKPRE=0;function bskTick(dt){bkEnsure();if(!BKPRE){BKPRE=1;['fire','ice','bolt','toxic','slash','rune','leaf','blood','water','holy'].forEach(n=>bt(n));Object.keys(BFN).forEach(n=>img('a/fx/f_'+n+'.webp'));SKS.forEach(x=>img('a/i/bk_'+x.k+'.webp'));}if(BSKG>0)BSKG-=dt;const fight=E&&E.state==='fight'&&hero.dead<=0;
+let BSKG=0,BKPRE=0;function bskTick(dt){bkEnsure();if(narSwA())return;if(!BKPRE){BKPRE=1;['fire','ice','bolt','toxic','slash','rune','leaf','blood','water','holy'].forEach(n=>bt(n));Object.keys(BFN).forEach(n=>img('a/fx/f_'+n+'.webp'));SKS.forEach(x=>img('a/i/bk_'+x.k+'.webp'));}if(BSKG>0)BSKG-=dt;const fight=E&&E.state==='fight'&&hero.dead<=0;
  for(const k of eqSkills()){const x=SKS.find(q=>q.k===k);if(!x)continue;if(skT[k]==null)skT[k]=1+Math.random()*2;if(skT[k]>0){skT[k]-=dt;continue;}
   if(S.autoSk===false&&!skReq[k])continue;if(!fight||BSKG>0||NRUSH.t>=0)continue;skReq[k]=false;if(bskCast(k)){skT[k]=x.cd*(C.cdM||1);BSKG=.4;}}}
 const bkTile=(x,o,on)=>{const can=o&&o.lv<SKMAX&&o.copies>=bkNeed(o);const pct=o?(o.lv>=SKMAX?100:Math.min(100,o.copies/bkNeed(o)*100)):0;
