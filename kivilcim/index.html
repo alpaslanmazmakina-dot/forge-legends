@@ -3513,7 +3513,7 @@ const FXM={w_hit:[140,134,12],w_crit:[170,76,11],c_hit:[140,134,12],c_crit:[170,
 const CFX={war:'b',axe:'w',arc:'g',dag:'a',mag:'m',sum:'s'};const cfx=c=>c?(CFX[c]||'w'):'c';
 function drawSfx(key,x,y,size,p,flip,alpha){const M=FXM[key];if(!M||p<0||p>=1)return;const im=img('a/fx/'+key+'.webp');if(!im)return;const fr=Math.min(M[2]-1,Math.floor(p*M[2])),sc=size/Math.max(M[0],M[1]),w=M[0]*sc,h=M[1]*sc;
  ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.globalAlpha=(alpha==null?1:alpha)*(p>.8?(1-p)/.2:1);ctx.drawImage(im,fr*M[0],0,M[0],M[1],-w/2,-h/2,w,h);ctx.restore();}
-function sfxAt(key,tgt,o){o=o||{};fx.push({type:'spr',key,tgt,t:o.d?-o.d:0,dur:o.dur||.45,sz:o.sz||34,ox:o.ox||0,oy:o.oy||0,flip:!!o.flip});}
+function sfxAt(key,tgt,o){return;o=o||{};fx.push({type:'spr',key,tgt,t:o.d?-o.d:0,dur:o.dur||.45,sz:o.sz||34,ox:o.ox||0,oy:o.oy||0,flip:!!o.flip});}
 const SKMAX=30;
 const EVOT={
  axe:{t2:[{k:'cleave',n:'Yarma Ustası',b:{cc:6,counter:8},d:'Kritik şansı +%6 · Karşı saldırı +%8'},{k:'brute',n:'Dev Kıran',b:{counter:12,cc:4},d:'Karşı saldırı +%12 · Kritik şansı +%4'}],t3:{cleave:{n:'Kemik Kıran',b:{cc:9,counter:12},d:'Kritik şansı +%9 · Karşı saldırı +%12'},brute:{n:'Dağ Yaran',b:{counter:18,cc:6},d:'Karşı saldırı +%18 · Kritik şansı +%6'}}},
@@ -6753,7 +6753,7 @@ function drawFX(t){
  const k=KH();
  for(const f of fx){if(f.t<0)continue;const p=clamp(f.t/f.dur,0,1);
   if(f.type==='bfx'){if(f.dur>1.5&&f.en&&(f.en!==E||f.en.hp<=0||(E&&E.state!=='fight'))){f.t=f.dur;continue;}bfxDraw(f,p,k);continue;}
-  if(f.type==='bhit')continue;
+  if(f.type==='bhit'||f.type==='spr')continue;
   if(f.type==='fire'&&f.meteor){const x=enemyX()+(1-p)*k*30,y=lerp(-20,groundY()-HH()*.12,p);glow(x,y,k*16,'255,120,40',.85);ctx.fillStyle='#fff3c0';ctx.beginPath();ctx.arc(x,y,k*4,0,7);ctx.fill();parts.push({x,y,vx:rnd(-20,20),vy:-40,life:.35,max:.35,r:rnd(2,5),col:'#ff8a3d',g:0});}
   else if(f.type==='cact'){const q=f.t/f.dur;ctx.save();ctx.globalAlpha=q<.15?q/.15:q>.75?(1-q)/.25:1;ctx.font=`900 ${Math.round(H*.075)}px system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#3a1c00';const y=(document.body.classList.contains('dmode')?Math.max(H*.3,170):H*.22)-q*10;ctx.strokeText(CT(f.n),W/2,y);ctx.fillStyle=f.col;ctx.fillText(CT(f.n),W/2,y);ctx.restore();}
   else if(f.type==='bossin'){const q=f.t/f.dur;ctx.save();ctx.fillStyle=`rgba(200,20,20,${.25*(1-q)*(Math.sin(f.t*20)>0?1:.4)})`;ctx.fillRect(0,0,W,H);ctx.globalAlpha=q<.2?q/.2:q>.7?(1-q)/.3:1;ctx.font=`900 ${Math.round(H*.16)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=8;ctx.strokeStyle='#3a0000';const sc=1+.15*Math.sin(f.t*10);ctx.translate(W/2,H*.42);ctx.scale(sc,sc);ctx.strokeText('BOSS!',0,0);ctx.fillStyle='#ff4a4a';ctx.fillText('BOSS!',0,0);ctx.restore();}
