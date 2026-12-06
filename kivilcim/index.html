@@ -7726,8 +7726,8 @@ var CLSD={
  CLSD.arc.br={sn:'Nişancı',wd:'Rüzgâr Okçusu'};})();
 function narClsOn(){return !!(S&&S.nCls&&S.level>=30&&CLSD&&CLSD[S.nCls]);}
 function narArcOn(){return S&&(S.nCls==='arc'||S.nCls==='xbow')&&S.level>=30;}
-function narPass(){const o={cc:0,cd:0,combo:0,evade:0,spd:0,atk:0,hp:0,counter:0,stun:0,ls:0,blk:0,sav:0,pen:0};const nc=(NAR&&S&&S.level>=30&&CLSD['arc'])?'arc':(narClsOn()?S.nCls:null);if(!nc)return o;const D=CLSD[nc],L=S.level,list=(D.ps.base||[]).concat(nc===S.nCls&&S.nBr&&D.ps[S.nBr]?D.ps[S.nBr]:[]);for(const p of list)if(L>=p.lv)for(const k in p.s)o[k]=(o[k]||0)+p.s[k];return o;}
-let ciSel=null,ciTree=false;
+function narPass(){const o={cc:0,cd:0,combo:0,evade:0,spd:0,atk:0,hp:0,counter:0,stun:0,ls:0,blk:0,sav:0,pen:0};const nc=(NAR&&S&&S.level>=30&&typeof CLSD!=='undefined'&&CLSD&&CLSD['arc'])?'arc':(narClsOn()?S.nCls:null);if(!nc)return o;const D=CLSD[nc],L=S.level,list=(D.ps.base||[]).concat(nc===S.nCls&&S.nBr&&D.ps[S.nBr]?D.ps[S.nBr]:[]);for(const p of list)if(L>=p.lv)for(const k in p.s)o[k]=(o[k]||0)+p.s[k];return o;}
+let ciSel=null,ciTree=false;try{recalc();uiDirty=true;}catch(e){}
 const ciBr=()=>Object.keys(CLSD[S.nCls].br||{});
 function ciCur(){const L=S.level,b=S.nBr;if(b&&L>=50)return b+(L>=100?100:L>=70?70:50);return 'c30';}
 function ciPass(key){const D=CLSD[S.nCls],st=D.st[key]||D.st.c30,br=key==='c30'?(S.nBr||null):key.slice(0,2),own=key==='c30'||br===S.nBr;let list=(D.ps.base||[]).concat(br&&D.ps[br]?D.ps[br]:[50,70,100].map(l=>({ic:'?',n:'Yol pasifi',d:'Bir yol seçince açılır',lv:l,s:{}})));return list.map(p=>({...p,open:own&&S.level>=p.lv&&p.lv<=Math.max(st.lv,30)&&p.ic!=='?'}));}
