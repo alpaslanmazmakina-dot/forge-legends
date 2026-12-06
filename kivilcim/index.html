@@ -3402,7 +3402,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1138</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1139</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7257,7 +7257,7 @@ function manInfo(k){if(k==='farm'){if(!unl('farm'))return['🔒 Sv.'+FEAT.farm,1
  if(k==='arena'){if(!unl('arena'))return['🔒 Sv.'+FEAT.arena,1];return[leagueOf(S.arena.pts).n,0];}
  if(k==='guild'){if(!unl('guild'))return['🔒 Sv.'+FEAT.guild,1];return[S.guild?S.guild.n:'Katıl',0];}
  if(k==='s4'){if(!unl('fish'))return['🔒 Sv.'+FEAT.fish,1];fishDay();return[`🎣 ${S.fish.bait} hak`,0];}
- if(k==='mys'){if(!unl('relic'))return['🔒 Sv.'+FEAT.relic,1];return['',0];}
+ if(k==='mys')return['Yakında',2];
  if(k==='park'){if(!unl('mount'))return['🔒 Sv.'+FEAT.mount,1];const g=parkGain();return[g.g>0?'💰 topla':'',0];}
  if(k==='trial'){if(!unl('trial'))return['🔒 Sv.'+FEAT.trial,1];return[`${S.trial.floor}. kat`,0];}
  return['Yakında',2];}
@@ -7265,6 +7265,7 @@ function manAlert(k){try{if(k==='farm'){if(!unl('farm'))return 0;return S.farm.p
  if(k==='mine'){if(!unl('mine'))return 0;return S.mine.pick>=pickCap()?'Kazmalar dolu!':0;}
  if(k==='tech'){if(!unl('mine'))return 0;if(S.tech.res&&S.tech.res.end&&Date.now()>=S.tech.res.end)return 'Araştırma bitti!';return S.tech.res?0:'Araştırma boşta';}
  if(k==='s4'){fishDay();return S.fish.bait>=10?'Yem dolu':0;}
+ if(k==='mys')return 0;
  if(k==='mys'){return ((unl('relic')&&(S.runeSt>0||S.runes.some((r,i)=>S.relicSlots[i]&&r.some(x=>!x))))||(unl('trial')&&SOULS.some(so=>S.essence>=soulCost(S.spirits[so.k]||0))))?'Yükseltme var':0;}}catch(e){}return 0;}
 const MARR=`<svg viewBox="0 0 60 72" width="34" height="41"><defs><linearGradient id="mag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c47a10"/></linearGradient><linearGradient id="mag2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a8a"/><stop offset="1" stop-color="#b0102a"/></linearGradient></defs><path d="M18 4h24a4 4 0 0 1 4 4v24h10a3 3 0 0 1 2.2 5L32.2 66a3 3 0 0 1-4.4 0L1.8 37A3 3 0 0 1 4 32h10V8a4 4 0 0 1 4-4z" fill="url(#mag)" stroke="#5a3010" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 9h9v26h-9z" fill="#fff8d0" opacity=".55"/><path d="M30 40l7 7-7 9-7-9z" fill="url(#mag2)" stroke="#5a1010" stroke-width="2"/><path d="M28.5 44l2-2 2 2-2 3z" fill="#fff" opacity=".8"/></svg>`;
 const MFL=[[0.85,5.08,11.05,7.18],[0.21,12.26,6.59,4.96],[86.61,5.68,13.39,7.95],[94.05,17.34,5.95,5.26],[43.04,1.20,24.97,10.77],[0.53,83.13,12.43,10.29],[91.92,85.05,8.08,4.78],[89.05,91.39,10.95,6.82]];
@@ -8234,7 +8235,7 @@ document.addEventListener('click',e=>{
   case 'potgold':potGold();break;
   case 'mfeed':mountFeed(el.dataset.k);break;case 'aspeed':artSpeed();break;
   case 'gjoin':guildJoin(+el.dataset.k);break;case 'hclaim':hClaim(+el.dataset.i);break;case 'gdon':gDonate(el.dataset.k);break;case 'gboss':gBoss();break;case 'gbuy':gBuy(el.dataset.k);break;case 'xfight':crossFight(+el.dataset.k);break;
-  case 'gotab':if(el.dataset.k==='mys'){closeModal();openRw('mys','🔮 Gizem');break;}if(el.dataset.k==='man'){openMan();break;}if(el.dataset.k==='guild'){openGld();break;}{if(SOLO)closeRw();tab=el.dataset.k;sel=null;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab||TGRP[tab]===x.dataset.tab));closeModal();renderPanel();$('#panel').scrollTop=0;break;}
+  case 'gotab':if(el.dataset.k==='mys'){toast('🏗️ Gizem yakında açılacak','#ffe08a');break;}if(el.dataset.k==='man'){openMan();break;}if(el.dataset.k==='guild'){openGld();break;}{if(SOLO)closeRw();tab=el.dataset.k;sel=null;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab||TGRP[tab]===x.dataset.tab));closeModal();renderPanel();$('#panel').scrollTop=0;break;}
   case 'qclaimh':{const qi=S.quests.findIndex(x=>x.t===el.dataset.k);if(qi>=0)claimQuest(qi);break;}
   case 'palall':palUpAll();break;case 'skall':skUpAll();break;case 'skquick':{const MY=SKS.filter(x=>skOK(x.k)&&S.skills[x.k]).sort((a,b)=>b.r-a.r||S.skills[b.k].lv-S.skills[a.k].lv);S.sets[S.setI]=MY.slice(0,slotN()).map(x=>x.k);sfx('equip');toast('✓ En güçlü yetenekler takıldı','#7fdc6a');uiDirty=true;}break;case 'msel':{const v=el.dataset.k,n=MOUNTS.length,cur=S.mSel==null?Math.max(0,MOUNTS.findIndex(x=>x.k===S.mount)):S.mSel;S.mSel=v[0]==='='?+v.slice(1):(cur+(+v)+n)%n;uiDirty=true;}break;case 'asel':{const v=el.dataset.k,n=ARTS.length;S.aSel=v[0]==='='?+v.slice(1):((S.aSel||0)+(+v)+n)%n;uiDirty=true;}break;case 'palquick':{const MY=PALS.filter(p=>S.pals[p.k]).sort((a,b)=>b.r-a.r||S.pals[b.k].lv-S.pals[a.k].lv);S.palSlots=MY.slice(0,palSlotN()).map(p=>p.k);recalc();sfx('equip');toast('✓ En güçlü yoldaşlar takıldı','#7fdc6a');uiDirty=true;}break;case 'awaken':awaken();break;case 'exps':expSend(+el.dataset.i,el.dataset.k);break;case 'expc':expClaim(+el.dataset.i);break;case 'expsp':expSpeed(+el.dataset.i);break;case 'rushc':rushClaim();break;
   case 'nrcast':{if(S.autoSk!==false){toast('Kan Hücumu: canavara atılıp 6 kat hasar vurur · OTO açık','#ffe08a');break;}if(NRUSH.cdT<=0&&NRUSH.t<0){NRUSH.req=true;}else toast('Kan Hücumu hazır değil','#ff9aa6');break;}
