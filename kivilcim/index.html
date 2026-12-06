@@ -6432,7 +6432,7 @@ function nhitDraw(t){if(!NHT.length)return;const S=bdS(),gy=groundY(),now=perfor
 const bdMs=()=>NFK.k==='ar_giant'?NFK.t*1000:-1;
 const bdS=()=>KH()*NARH*HSZ/.7/147;
 function bdFrame(ms){return ms<400?Math.min(2,Math.floor(ms/133.4)):ms<2200?3:ms<2400?5:ms<2600?6:7;}
-function bdLift(ms){const S=bdS(),e=x=>x*x*(3-2*x);let a=ms<400?0:ms<700?e((ms-400)/300):ms<1600?1:ms<2400?1-e((ms-1600)/800):0;return 36*S*a;}
+function bdLift(ms){const S=bdS(),e=x=>x*x*(3-2*x);let a=ms<400?0:ms<700?e((ms-400)/300):ms<1600?1:ms<2400?1-e((ms-1600)/800):0;return 62*S*a;}
 function bdPts(){const o=[{x:enemyX(),s:E&&E.boss?1.5:1}];if(!dun&&Q.length&&!(runT>0)){const gap=W*.085;for(let i=0;i<Q.length;i++)o.push({x:W*.72+(i+1)*gap,s:.8});}return o;}
 function bdHit(){if(!E||E.state!=='fight'||hero.dead>0)return;damage(C.atk*16*(C.skM||1)*rnd(.95,1.05),false,true,null,'#ff3a4a');const n=nums[nums.length-1];if(n)n.size=24;E.flash=.3;E.kb=1;camShake=Math.max(camShake||0,.55);burstAt(enemyX(),groundY()-HH()*.12,30,'#ff3a4a',220);const dq=C.atk*16*(C.skM||1)*rnd(.95,1.05);for(const f of Q){f.hp=Math.max(1,f.hp-dq);f.fl=.4;}}
 const BDOFF=false; /* v1069: yetenek geçici kapalı, ikon yuvada duruyor */
