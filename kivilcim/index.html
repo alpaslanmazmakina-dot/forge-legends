@@ -6893,6 +6893,14 @@ function profOpen(){const A=$('#app').getBoundingClientRect();let o=document.get
   else if(a==='gen'){S.gender=S.gender==='m'?'f':'m';try{save();}catch(e){}profOpen();}else if(a==='mbti'){if(pfEditM){const v=($('#pfmb')||{}).value;S.mbti=(v&&v!=='Belirtilmemiş')?v:null;try{save();}catch(e){}pfEditM=false;profOpen();}else{pfEditM=true;profOpen();}}else if(a==='srv'){toast('🌍 Şu an tek sunucu var: Server-1','#ffd27a');}else if(a==='acc'){pfClose();openCode();}
   else if(a==='edit'){if(pfEdit){const v=(($('#pfin')||{}).value||'').trim();if(v){S.name=v.slice(0,14);try{save();}catch(e){}try{$('#clsn').textContent=S.name;}catch(e){}}pfEdit=false;profOpen();}else{pfEdit=true;profOpen();const i=$('#pfin');if(i)i.focus();}}
   else pfGo(a);};}
+/* v1016: Görünüm ekranında karakter boydan (idle karesi) gösterilir */
+function costFull(sel,XB){let sz=190,k=sel?sel.k:-1;let src=null,xbl=true;
+ if(S.nCls==='xbow'&&window.xbCos){const c=k>=100?window.xbCos.list[k-100]:null;src=c&&c.P?c.P.idle:window.xbCos.O.idle;}
+ else if(S.nCls==='war'&&NEVART.sw2){src=NEVART.sw2.idle;}
+ else if(NEVART.arc2&&NEVART.arc2.idle){src=cosRC(NEVART.arc2.idle,k);xbl=false;}
+ if(!src)return '';if(xbl)sz=235;
+ const bs=xbl?'background-size:'+sz*7.627+'px auto;background-position:'+sz*.024+'px 0':'background-size:'+sz*11.08+'px auto;background-position:'+sz*-.19+'px '+sz*-.475+'px';
+ return `<div style="width:${sz}px;height:${sz*.91}px;margin:${xbl?-(sz*.91-173):0}px auto 0;background:url('${src}') no-repeat;${bs};filter:drop-shadow(0 8px 5px #0007)"></div>`;}
 function costOpen(){const A=$('#app').getBoundingClientRect();let o=document.getElementById('costov');if(!o){o=document.createElement('div');o.id='costov';document.body.appendChild(o);}
  o.style.cssText=`left:${A.left}px;width:${A.width}px;display:block`;S.cosOwn=S.cosOwn||{};
  const cats=[['gor','Görünüm'],['sil','Silah'],['aks','Aksesuar'],['kis','Kişilik'],['dig','Diğer']];
@@ -6900,7 +6908,7 @@ function costOpen(){const A=$('#app').getBoundingClientRect();let o=document.get
  if(!items.find(x=>x.k===cosSel))cosSel=on;
  const sel=items.find(x=>x.k===cosSel)||items[0],ok=!sel||sel.k<0||cosOk(sel),eq=sel&&on===sel.k;
  const cell=i=>{const x=items[i];if(!x)return `<div class="csc lk"><i>🔒</i></div>`;return `<div class="csc ${x.k===cosSel?'sel':''} ${(x.k<0||cosOk(x))?'':'lk'}" data-k="${x.k}">${x.k<0?`<img src="${XB?window.xbCos.O.pt:NARPT}" alt="">`:x.k>=100?`<img src="${(window.xbCos&&window.xbCos.ports[x.k-100])||NARPT}" alt="">`:`<img src="${cosRC(NARPT,x.k)}" alt="">`}${on===x.k?'<img class="csk" src="a/i/chk.png" alt="">':''}</div>`;};
- o.innerHTML=`<div class="ctbg"></div><button class="ctx" data-a="x"><img src="a/ui/mail_x_btn.webp" alt=""></button><div class="ctst"><div class="ctpd"><img src="${sel&&sel.k>=100?((window.xbCos&&window.xbCos.ports[sel.k-100])||NARPT):(XB?window.xbCos.O.pt:cosRC(NARPT,sel&&sel.k))}" alt=""></div><div class="ctnm">✦ ${sel?(sel.k<0?'Varsayılan Giyim':sel.n):'—'} ✦</div></div>
+ o.innerHTML=`<div class="ctbg"></div><button class="ctx" data-a="x"><img src="a/ui/mail_x_btn.webp" alt=""></button><div class="ctst"><div class="ctpd" style="width:190px;height:175px">${costFull(sel,XB)||`<img src="${sel&&sel.k>=100?((window.xbCos&&window.xbCos.ports[sel.k-100])||NARPT):(XB?window.xbCos.O.pt:cosRC(NARPT,sel&&sel.k))}" alt="">`}</div><div class="ctnm">✦ ${sel?(sel.k<0?'Varsayılan Giyim':sel.n):'—'} ✦</div></div>
  <div class="ctbox"><div class="ctgrid">${Array.from({length:15},(_,i)=>cell(i)).join('')}</div></div>
  ${cosCat==='gor'&&sel?`<button class="ctgo ${eq?'on':''}" data-a="wear" ${ok?'':'disabled'}>${eq?'Giyildi':ok?'Giy':'Sv.'+sel.need+' gerekli'}</button>`:`<div class="ctlk">Açık Değil</div>`}
  <div class="ctcats">${cats.map(([k,n])=>`<button class="${cosCat===k?'on':''}" data-a="cat" data-k="${k}">${n}</button>`).join('')}</div>`;
