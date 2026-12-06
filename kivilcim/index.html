@@ -7608,8 +7608,8 @@ if(P.arc&&P.ska&&NFK.k&&P.ska[NFK.k]&&anim!=='die'&&anim!=='hurt'&&NRUSH.t<0){co
 window.narAddArt=(key,def)=>{NEVART[key]=def;};
 
 const NFK={k:null,t:0,dur:1,hits:[]};
-function nfkPlay(k,dur,hits){NFK.ex=null;NFK.k=k;NFK.t=0;NFK.dur=dur;NFK.hits=(hits||[]).map(x=>({p:x[0],f:x[1],d:false}));}
-function nfkTick(dt){if(!NFK.k)return;NFK.t+=dt;const p=NFK.t/NFK.dur;for(const h of NFK.hits){if(!h.d&&p>=h.p){h.d=true;try{h.f();}catch(e){}}}if(NFK.t>=NFK.dur)NFK.k=null;}
+function nfkPlay(k,dur,hits){NFK.en=E;NFK.ex=null;NFK.k=k;NFK.t=0;NFK.dur=dur;NFK.hits=(hits||[]).map(x=>({p:x[0],f:x[1],d:false}));}
+function nfkTick(dt){if(!NFK.k)return;if(NFK.en&&NFK.hits.some(h=>!h.d)&&(E!==NFK.en||!E||E.hp<=0||E.state!=='fight'||hero.dead>0)){NFK.k=null;return;}NFK.t+=dt;const p=NFK.t/NFK.dur;for(const h of NFK.hits){if(!h.d&&p>=h.p){h.d=true;try{h.f();}catch(e){}}}if(NFK.t>=NFK.dur)NFK.k=null;}
 
 
 
