@@ -6241,10 +6241,10 @@ function wFix(W){const key=W.r.join(',');if(WFIX[key])return WFIX[key];const [rx
    if(wn>wp){vx=-vx;vy=-vy;const T=t0;t0=-t1;t1=-T;}/* v: sap→uç (ağır uç) yönü */
    const len=t1-t0,gx=mx+vx*(t0+len*.13),gy=my+vy*(t0+len*.13);const wid=u1-u0,round=len/Math.max(1,wid)<1.6;o={ang:-Math.PI/2-Math.atan2(vy,vx),len,gx:round?mx+vx*(t0+len*.05):gx,gy:round?my+vy*(t0+len*.05):gy,round};}}catch(e){}
  if(!o)o={ang:0,len:Math.max(rw,rh),gx:rw/2,gy:rh*.9};WFIX[key]=o;return o;}
-function narFist(w,h,t,anim,q,front){if(!NAR_EQ)return;const W0=narWpn();if(!W0)return;if(anim==='die'||(anim==='atk'&&q>=.06&&q<.6))return;const F=wFix(W0),RND=!!F.round||(W0.r[2]/W0.r[3]>.7&&W0.r[2]/W0.r[3]<1.45),RV0=window.__RV||[.62,.26,.5,1];if(!!front!==!!(RND&&RV0[3]))return;const sw=anim==='walk'?Math.sin(hero.walk*1.15)*.07:Math.sin(t*3.4)*.035;
+function narFist(w,h,t,anim,q,front){return;if(!NAR_EQ)return;const W0=narWpn();if(!W0)return;if(anim==='die'||(anim==='atk'&&q>=.06&&q<.6))return;const F=wFix(W0),RND=!!F.round||(W0.r[2]/W0.r[3]>.7&&W0.r[2]/W0.r[3]<1.45),RV0=window.__RV||[.62,.26,.5,1];if(!!front!==!!(RND&&RV0[3]))return;const sw=anim==='walk'?Math.sin(hero.walk*1.15)*.07:Math.sin(t*3.4)*.035;
  ctx.save();const RV=window.__RV||[.62,.24,.5];ctx.translate(w*(RND?RV[0]:.42),-h*(RND?RV[1]:.22));ctx.rotate(.22+sw);const sc=(RND?h*RV[2]:h*1.0)/F.len;ctx.save();ctx.scale(sc,sc);ctx.rotate(F.ang);ctx.drawImage(W0.im,W0.r[0],W0.r[1],W0.r[2],W0.r[3],-F.gx,-F.gy,W0.r[2],W0.r[3]);ctx.restore();
  /* v640b: ayrı el çizilmez (kullanıcı istemedi) */ctx.restore();}
-function narHand(w,h,t,anim){if(!NAR_EQ)return;if(narWpn())return;const W0=null,sw=anim==='walk'?Math.sin(hero.walk*1.15)*.08:Math.sin(t*3.4)*.04;ctx.save();ctx.translate(w*.38,-h*.4);ctx.rotate(.42+sw);
+function narHand(w,h,t,anim){return;if(!NAR_EQ)return;if(narWpn())return;const W0=null,sw=anim==='walk'?Math.sin(hero.walk*1.15)*.08:Math.sin(t*3.4)*.04;ctx.save();ctx.translate(w*.38,-h*.4);ctx.rotate(.42+sw);
  if(W0){const r=W0.r,L=h*.8,f=L/Math.max(r[2],r[3]),dw=r[2]*f,dh=r[3]*f;ctx.drawImage(W0.im,r[0],r[1],r[2],r[3],-dw/2,-dh*.86,dw,dh);}
  else{const R=h*.11;ctx.translate(0,-R*1.1);ctx.beginPath();ctx.moveTo(0,-R*1.35);ctx.bezierCurveTo(R*1.15,-R*.55,R*1.05,R*.95,0,R*1.05);ctx.bezierCurveTo(-R*1.05,R*.95,-R*1.15,-R*.55,0,-R*1.35);ctx.closePath();const g=ctx.createLinearGradient(-R,-R,R,R);g.addColorStop(0,'#ff5a6e');g.addColorStop(1,'#a3102a');ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(1,R*.15);ctx.strokeStyle='#4a0d16';ctx.stroke();ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(-R*.35,-R*.35,R*.28,R*.18,-.6,0,7);ctx.fill();}
  ctx.restore();}
@@ -6343,10 +6343,10 @@ function maskSpan(x,sz){sz=sz||20;const r=x.r,f=sz/Math.max(r[2],r[3]);return `<
 const CS=()=>{const c=S.cosm||(S.cosm={h:'eq',m:'eq',w:'eq'});if(!c.v2){c.v2=1;if(c.m==='none')c.m='eq';}return c;};
 const grOk=(t,k)=>{const x=GRL[t].find(q=>q.k===k);return !!(x&&x.u());};
 function grPic(t,k){const x=GRL[t].find(q=>q.k===k),im=x&&img(GRS[t]);return im?{im,r:x.r,f:x.f}:null;}
-function narWpn(){const c=CS().w;if(c==='nar')return null;if(c!=='eq'&&grOk('w',c))return grPic('w',c);const it=S.eq&&S.eq.weapon,x=it&&grItemOf(it);return x?grPic('w',x.k):null;}
+function narWpn(){return null;const c=CS().w;if(c==='nar')return null;if(c!=='eq'&&grOk('w',c))return grPic('w',c);const it=S.eq&&S.eq.weapon,x=it&&grItemOf(it);return x?grPic('w',x.k):null;}
 function narHatK(){const c=CS();if(c.h==='eq'){const it=S.eq&&S.eq.helmet,x=it&&grItemOf(it);return x?x.k:null;}return c.h!=='none'&&grOk('h',c.h)?c.h:null;}
-function narHatOn(){const k=narHatK();return !!(k&&grPic('h',k));}
-function narCosDraw(w,h){const c=CS();
+function narHatOn(){return false;const k=narHatK();return !!(k&&grPic('h',k));}
+function narCosDraw(w,h){return;const c=CS();
  {const mk=c.m==='eq'?(S.eq&&S.eq.mask&&maskOf(S.eq.mask)):(c.m!=='none'&&grOk('m',c.m)?GRL.m.find(q=>q.k===c.m):null);const P=mk&&grPic('m',mk.k),F=P&&P.f;if(P&&F){const ww=w*F[2],hh=ww*P.r[3]/P.r[2];ctx.drawImage(P.im,P.r[0],P.r[1],P.r[2],P.r[3],-w*.5+w*F[0]-ww/2,-h+h*F[1]-hh/2,ww,hh);}}
  {const hk=narHatK();const P=hk&&grPic('h',hk),F=P&&P.f;if(P&&F){const ww=w*F[2],hh=ww*P.r[3]/P.r[2];ctx.save();ctx.translate(-w*.5+w*F[0],-h+h*F[1]);ctx.rotate((F[3]||0)+NARWOB);ctx.drawImage(P.im,P.r[0],P.r[1],P.r[2],P.r[3],-ww/2,-hh,ww,hh);ctx.restore();}}}
 let grTab='w';
