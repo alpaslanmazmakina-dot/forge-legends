@@ -3418,6 +3418,12 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
 <div id="pvRes"></div></div><div id="arenav" class="fv"></div>
 <div id="modal"><div class="box" id="mbox"></div><button id="mx" data-act="mclose" aria-label="Kapat">✕</button></div>
 <script>
+/* v1136: sunucu saati — cihaz saati değiştirilerek süre/çevrimdışı hilesi yapılmasın. Aynı sunucudan HTTP Date başlığı alınır, Date.now() düzeltilir. Ağ yoksa cihaz saati kullanılır. */
+(function(){const dn=Date.now.bind(Date);let off=0;Date.now=function(){return dn()+off;};window.__tOff=()=>off;
+async function sync(){if(!/^https?:$/.test(location.protocol))return false;try{const t0=dn();const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});const t1=dn();const d=r.headers.get('date');if(!d||t1-t0>4000)return false;const sm=Date.parse(d);if(!sm)return false;const age=parseInt(r.headers.get('age')||'0',10)||0;const o=sm+500+age*1000-(t0+t1)/2;if(Math.abs(o)>30*86400000)return false;off=Math.abs(o)>3000?o:0;return true;}catch(e){return false;}}
+window.__tReady=Promise.race([sync(),new Promise(r=>setTimeout(r,1500))]);setInterval(sync,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});})();
+</script>
+<script>
 let ADMT=0;try{ADMT=+(localStorage.getItem('kv_admt')||0)||0;}catch(e){}const GOFF=5*3600000;const gT=()=>Date.now()+GOFF+ADMT;const gameDay=()=>'D'+Math.floor(gT()/86400000);const nextReset=()=>(Math.floor(gT()/86400000)+1)*86400000-GOFF;
 
 (()=>{
@@ -8377,10 +8383,10 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 fit();
-const away=(Date.now()-S.last)/1000;
+(window.__tReady||Promise.resolve()).then(()=>{const away=(Date.now()-S.last)/1000;
 renderPanel();updateUI();
 if(S.stats.kills>0)offline(away,true);
-else showModal(`<h3>⚔️ Kıvılcım: Şahmaran Yolu</h3><p class="note">Kahramanın kendi kendine savaşır. Altın topla, güçlen, <b>Örs</b>'e vurup eşya kazan, yoldaş çağır.<br><br>Her 10. dalgada bir <b>boss</b> seni bekliyor. Karakterini seç, yola çık!</p><button class="btn" data-act="closem">Maceraya başla</button><div style="text-align:center;margin-top:8px"><button class="btn sm ghost" data-act="credits" style="font-size:11px;padding:2px 10px">📜 Künye</button></div>`);
+else showModal(`<h3>⚔️ Kıvılcım: Şahmaran Yolu</h3><p class="note">Kahramanın kendi kendine savaşır. Altın topla, güçlen, <b>Örs</b>'e vurup eşya kazan, yoldaş çağır.<br><br>Her 10. dalgada bir <b>boss</b> seni bekliyor. Karakterini seç, yola çık!</p><button class="btn" data-act="closem">Maceraya başla</button><div style="text-align:center;margin-top:8px"><button class="btn sm ghost" data-act="credits" style="font-size:11px;padding:2px 10px">📜 Künye</button></div>`);});
 setTimeout(()=>{const E2=ev();toast(`${E2.i} Haftanın etkinliği: ${E2.n}! ${E2.d}`,'#ffe08a');},1500);
 /* v648: sayfa açıkken yan sütunlar kendiliğinden kapanır, savaşa dönünce eski hâline döner (__sdTmp: sayfadayken elle açılan) */
 function sdSync(){const o0=S.sdShut||{},pg=document.body.classList.contains('panx'),T=window.__sdTmp||{},o={L:!!o0.L||(pg&&!T.L),R:!!o0.R||(pg&&!T.R)};for(const k of ['L','R']){const el=document.querySelector('.sidecol.'+k);if(!el)continue;el.classList.toggle('shut',!!o[k]);const b=el.querySelector('.sdtog');if(!b)continue;b.textContent=o[k]?'▲':'▼';/* v606: açıkken liste aşağı sarkar ▼, kapalıyken ▲ */b.title=o[k]?'Aç':'Kapat';
@@ -8496,7 +8502,7 @@ const BKV={
  const vis=e=>e&&getComputedStyle(e).display!=='none'&&e.offsetParent!==null||(e&&getComputedStyle(e).position==='fixed'&&getComputedStyle(e).display!=='none');
  const target=()=>{const m=document.getElementById('modal');if(m&&m.style.display==='flex'){/* v594: pencerelerin kendi ✕ düğmesi var, büyük Kapat mükerrer */return null;}
   const pv=document.getElementById('pvpv');if(pv&&vis(pv)){const r=document.getElementById('pvRes');if(r&&r.style.display==='flex')return r.querySelector('[data-act=pvclose]');return null;}
-  const L=[...document.querySelectorAll('#techv,#statv,#towv,#manv,#qv,#rwv,#gldv,#arenav,#farmv,#minev')].filter(vis);if(!L.length)return null;
+  const L=[...document.querySelectorAll('#techv,#statv,#towv,#manv,#qv,#rwv,#gldv,#arenav,#farmv,#minev')].filter(e=>vis(e)&&e.id!=='farmv'&&e.id!=='minev');if(!L.length)return null;
   L.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0));const t=L[0];
   return t.querySelector('.clbk')||t.querySelector('.mxclose')||t.querySelector('[data-act$=close],.back,[data-act=clbk]');};
  setInterval(()=>{const t=target();b.style.display=t?'flex':'none';b._t=t;document.body.classList.toggle('thx',!!t);},250);
