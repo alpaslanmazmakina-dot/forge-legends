@@ -6368,7 +6368,7 @@ function narWardrobe(){const c=CS(),T={w:'Silah',h:'Başlık',m:'Maske'},cur=c[g
 /* v622 — LoM animasyonları: Kan Bombası (7 vuruşta bir dev nar, patlama + nar suyu bulutu), saçılan ganimet, beyaz parlama, büyük hasar sayıları */
 const NBOMB={c:0,need:7,ready:false,cloud:0,ct:0};
 /* v623: LoM yetenek şeridi — 1. yuva Kan Hücumu (kan kırmızı izle canavara atılıp güçlü vurur), 2-6 kilitli. Eski SKS yetenekleri kodda duruyor (NAR=false ile geri gelir) */
-const NOSK=true; /* v1060: yetenekler geçici kapalı */
+const NOSK=false; /* v1060: yetenekler geçici kapalı */
 const NRUSH={t:-1,cd:9,cdT:2.5,hit:false,req:false};
 function narRushCast(){if(NOSK){NRUSH.req=false;NRUSH.cdT=9;return;}NRUSH.t=0;NRUSH.hit=false;NRUSH.hit2=false;NRUSH.cdT=NRUSH.cd*(C.cdM||1);hero.skGlow=.4;try{sfx('skill');}catch(e){}}
 function narXHop(t){return t<.1?0:t<.3?Math.sin(Math.PI/2*(t-.1)/.2):t<.84?1:t<.92?Math.cos(Math.PI/2*(t-.84)/.08):0;}
