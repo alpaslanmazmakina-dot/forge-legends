@@ -3703,7 +3703,7 @@ function npRigDraw(R,x0,gy,s,t,walking,a,i){const im=img(R.at?NPRA:R.src);if(!im
  else if(walking){const ph=t*13+i*1.7;rot=.035*Math.sin(ph);dy=-Math.abs(Math.sin(ph))*h*(R.feet?.035:.07);const c=Math.max(0,1-Math.abs(Math.sin(ph))*4);sy=1-.035*c;sx=1+.03*c;}
  else{const b=Math.sin(t*3.4+i);sy=1+.03*b;sx=1-.022*b;}
  ctx.save();ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x0+dx*.6,gy,w*.36,h*.045,0,0,7);ctx.fill();
- ctx.translate(x0+dx,gy+dy);ctx.rotate(rot);ctx.scale(sx,sy);
+ ctx.translate(x0+dx,gy+dy);ctx.rotate(rot);ctx.scale(1,1);
  /* ayaklar: Nar gibi sırayla adım */
  const X=f=>-w*.5+w*f,Y=f=>-h+h*f,ph=t*13+i*1.7;
  if(R.feet)for(let f=0;f<2;f++){const [fx,fy]=R.feet[f],sn=walking&&!atk?Math.sin(ph+f*Math.PI):0,ddy=sn>0?sn*h*.03:sn*h*.045,ddx=walking&&!atk?Math.cos(ph+f*Math.PI)*w*.05:0;
@@ -3770,7 +3770,7 @@ let NPLT=0,NPDT=0;function npDraw(t,front){if(!NAR)return;if(!front){NPDT=Math.m
   ctx.save();ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.globalAlpha=fl?.55:1;ctx.ellipse(x0+dx,gy,s*.42*(fl?.7:1+dy/(k*30)),s*.1*(fl?.7:1),0,0,7);ctx.fill();ctx.globalAlpha=1;
   if(walking){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineCap='round';for(let m=0;m<3;m++){const yy=gy-lift-s*(.25+m*.22),ln=k*(8+((i+m)*7)%6)*(0.6+.4*Math.abs(Math.sin(t*7+m+i)));ctx.lineWidth=k*(m===1?1.1:.7);ctx.beginPath();ctx.moveTo(x0-s*.55-ln,yy);ctx.lineTo(x0-s*.5,yy);ctx.stroke();}}
   if(NPRIG[key]){ctx.restore();ctx.save();if(npRigDraw(NPRIG[key],x0,gy-lift,s,t,walking,q.hop>0?1-q.hop/.35:-1,i)){ctx.restore();return;}}
-  ctx.translate(x0+dx,gy+dy);ctx.rotate(rot);ctx.scale(sx,sy);ctx.drawImage(im,(p.i%6)*128,Math.floor(p.i/6)*128,128,128,-s/2,-s,s,s);
+  ctx.translate(x0+dx,gy+dy);ctx.rotate(rot);ctx.scale(1,1);ctx.drawImage(im,(p.i%6)*128,Math.floor(p.i/6)*128,128,128,-s/2,-s,s,s);
   if(q.hop>0){const a=1-q.hop/.35;if(a>.35&&a<.7){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35*Math.sin((a-.35)/.35*Math.PI);ctx.drawImage(im,(p.i%6)*128,Math.floor(p.i/6)*128,128,128,-s/2,-s,s,s);}}
   ctx.restore();});
  if(!front&&NPDUST.length){ctx.save();for(const d of NPDUST){d.t+=1/60;const a=1-d.t/.45;if(a<=0)continue;ctx.globalAlpha=a*.6;ctx.fillStyle='#e8d8b0';ctx.beginPath();ctx.arc(d.x-d.t*k*14,d.y-d.t*k*6,d.r*(1+d.t*2),0,7);ctx.fill();}ctx.restore();NPDUST=NPDUST.filter(d=>d.t<.45);}}
