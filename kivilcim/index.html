@@ -4602,6 +4602,7 @@ function featIntro(f){S.ftut=S.ftut||{};if(S.ftut[f])return;S.ftut[f]=1;try{levS
   npcSay(L,()=>{if(FGUIDE[f])guideStart(f);});};setTimeout(go,900);}
 let bossIn=0,bossInE=null;const BIN=1.9;
 function spawnEnemy(){
+ if(NAR&&NFK.k==='ar_giant'&&hero.dead<=0){E=null;return;}
  if(dHold()){E=null;return;}
  if(dun&&dun.mode==='st'&&dun.done){dunEnd(true);return;}
  if(dun&&dun.mode==='st'){const D=DUNG.find(x=>x.k===dun.k),boss=dun.st>=DSTG-1,B=biome(),T=dunStats(dun.lv,boss);E={hp:T.hp,max:T.hp,atk:T.atk,spd:boss?.65:.8,atkT:boss?.5:.85,state:'enter',et:0,type:boss?(D.bt||(DZ2[D.k]!=null?'DZ_'+D.k:ymBoss(DUNG.indexOf(D)+1))):dzSmall(D.k,dun.st),boss,flash:0,lunge:-1,ph:Math.random()*6,name:'',col:D.col,stun:0,dungeon:false,dz:true,reach:dun.k==='guard'?(boss?16:9):0,reach0:boss?16:9};E.name=String(E.type).startsWith('DZ_')?DZBN[dun.k]:String(E.type).startsWith('DZS_')?DZSN[String(E.type).slice(4)]:ymName(E.type);hero.hpz=null;BV=[];if(boss){E.sp=DSP[dun.k]||null;if(E.sp)setTimeout(()=>toast('⚠️ Boss özelliği: '+DSPN[E.sp],'#ffb35c'),900);sfx('boss');bossIn=BIN;bossInE=E;}return;}
@@ -7609,7 +7610,7 @@ window.narAddArt=(key,def)=>{NEVART[key]=def;};
 
 const NFK={k:null,t:0,dur:1,hits:[]};
 function nfkPlay(k,dur,hits){NFK.en=E;NFK.ex=null;NFK.k=k;NFK.t=0;NFK.dur=dur;NFK.hits=(hits||[]).map(x=>({p:x[0],f:x[1],d:false}));}
-function nfkTick(dt){if(!NFK.k)return;if(NFK.en&&NFK.hits.some(h=>!h.d)&&(E!==NFK.en||!E||E.hp<=0||E.state!=='fight'||hero.dead>0)){NFK.k=null;return;}NFK.t+=dt;const p=NFK.t/NFK.dur;for(const h of NFK.hits){if(!h.d&&p>=h.p){h.d=true;try{h.f();}catch(e){}}}if(NFK.t>=NFK.dur)NFK.k=null;}
+function nfkTick(dt){if(!NFK.k)return;NFK.t+=dt;const p=NFK.t/NFK.dur;for(const h of NFK.hits){if(!h.d&&p>=h.p){h.d=true;try{h.f();}catch(e){}}}if(NFK.t>=NFK.dur)NFK.k=null;}
 
 
 
