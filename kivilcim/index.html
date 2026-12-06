@@ -819,7 +819,7 @@ body:not(.dmode) #panel:not(.homep){padding-top:10px}
 #btimer div{position:relative;width:140px;height:13px;border-radius:8px;background:#0009;border:1.5px solid #fff3d6;overflow:hidden}
 #btimer i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#7fe0ff,#2a9ad8);transition:width .25s}#btimer i.low{background:linear-gradient(#ff8a7a,#d8342a)}
 #btimer b{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:11px;font-weight:900;color:#fff;text-shadow:0 1px 1px #000}
-.hsub{grid-template-columns:repeat(4,1fr)!important}.hsub span{font-size:9px!important;padding:3px 3px!important;white-space:nowrap;gap:2px;overflow:hidden}.hsub span b{flex:none}@media(max-width:400px){.hsub{grid-template-columns:repeat(3,1fr)!important}}
+.hsub{grid-template-columns:repeat(4,1fr)!important}.hsub span{font-size:9px!important;padding:3px 3px!important;white-space:nowrap;gap:2px;overflow:hidden}.hsub span b{flex:none}.hsub span[data-hsrc]{cursor:pointer}@media(max-width:400px){.hsub{grid-template-columns:repeat(3,1fr)!important}}
 #evRush,#evExp{display:none!important}
 #ocChest{left:auto!important;right:6px!important;bottom:auto!important;top:calc(var(--toph,90px) + 50px)!important}
 /* 408: yan sütunlar daha yukarıda ve açılır/kapanır */
@@ -7728,6 +7728,21 @@ function narClsOn(){return !!(S&&S.nCls&&S.level>=30&&CLSD&&CLSD[S.nCls]);}
 function narArcOn(){return S&&(S.nCls==='arc'||S.nCls==='xbow')&&S.level>=30;}
 function narPass(){const o={cc:0,cd:0,combo:0,evade:0,spd:0,atk:0,hp:0,counter:0,stun:0,ls:0,blk:0,sav:0,pen:0};const nc=(NAR&&S&&S.level>=30&&typeof CLSD!=='undefined'&&CLSD&&CLSD['arc'])?'arc':(narClsOn()?S.nCls:null);if(!nc)return o;const D=CLSD[nc],L=S.level,list=(D.ps.base||[]).concat(nc===S.nCls&&S.nBr&&D.ps[S.nBr]?D.ps[S.nBr]:[]);for(const p of list)if(L>=p.lv)for(const k in p.s)o[k]=(o[k]||0)+p.s[k];return o;}
 let ciSel=null,ciTree=false;try{recalc();uiDirty=true;}catch(e){}
+const HSRCN={cc:'Kritik şansı',combo:'Kombo saldırı',counter:'Karşı saldırı',evade:'Kaçınma',stun:'Sersemletme',regen:'Can yenileme',skc:'Yetenek kritiği'};
+function hsrcOpen(k){const nm=HSRCN[k];if(!nm)return;const u=k==='regen'?.1:1,tot=(C[k]||0)*u,L=[];const add=(n,v)=>{v=(v||0)*u;if(Math.abs(v)>=.05)L.push([n,v]);};
+ add('Taban',k==='cc'?5:0);add('Sınıf pasifleri (Sv.'+S.level+')',(NAR?narPass()[k]:0)+((S.cls&&CPASS[S.cls])?CPASS[S.cls].reduce((a,pz)=>a+(S.level>=pz.lv?(pz.b[k]||0):0),0):0));
+ try{add('Eşyalar',gearSum(S.eq)[k]);}catch(e){}
+ add('Rünler',(S.runes||[]).reduce((a,row)=>a+row.reduce((b,r)=>b+(r&&r.k===k?r.v:0),0),0));add('Heykel',(S.statue||[]).reduce((a,r)=>a+(r&&r.k===k?r.v:0),0));
+ add('Ruhlar',SOULS.reduce((a,so)=>a+(so.s===k?so.per*((S.spirits&&S.spirits[so.k])||0)*(1+((S.spTier&&S.spTier[so.k])||0)):0),0));
+ try{const w=S.wing&&S.wings[S.wing]?WINGS.find(x=>x.k===S.wing):null;if(w&&w.x[k])add('Kanat',w.x[k]*wingMul(w,S.wings[S.wing].lv));}catch(e){}
+ try{add('Kalıntılar',(S.relicSlots||[]).reduce((a,rk)=>{const Rl=RELICS.find(x=>x.k===rk),r=S.relics[rk];if(!Rl||!r)return a;const f=1+.5*(r.lv-1);return a+(Rl.b[k]||0)*f+((Rl.sf&&Rl.sf()&&Rl.sb&&Rl.sb[k])||0)*f;},0));}catch(e){}
+ try{add('Evrim',evoDefs().reduce((a,d)=>a+(d.b[k]||0),0));}catch(e){}
+ try{if(NAR)add('Yetenek ağacı',npBonus()[k]);}catch(e){}
+ const sum=L.reduce((a,x)=>a+x[0].length*0+x[1],0),rest=tot-sum;const fm=v=>(v<0?'':'+')+(k==='regen'?v.toFixed(1):v%1?v.toFixed(1):v);
+ if(Math.abs(rest)>=.05)L.push([rest<0?'Sınır (üst sınır uygulandı)':'Diğer (yoldaş, set, çiftlik vb.)',rest]);
+ showModal(`<h3>${nm}: %${k==='regen'?tot.toFixed(1):Math.round(tot*10)/10}</h3><div class="note" style="margin:6px 0 10px">Bu değerin kaynakları:</div>${L.map(([n,v])=>`<div style="display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px solid #0001"><span>${n}</span><b>${fm(v)}</b></div>`).join('')||'<div class="note">Kaynak yok</div>'}<div class="note" style="margin-top:8px;font-size:11px">Eşya satırında ana özellik ×1,5 dahil.</div>`);}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hsrc]');if(!t)return;e.stopPropagation();hsrcOpen(t.dataset.hsrc);},true);
+
 const ciBr=()=>Object.keys(CLSD[S.nCls].br||{});
 function ciCur(){const L=S.level,b=S.nBr;if(b&&L>=50)return b+(L>=100?100:L>=70?70:50);return 'c30';}
 function ciPass(key){const D=CLSD[S.nCls],st=D.st[key]||D.st.c30,br=key==='c30'?(S.nBr||null):key.slice(0,2),own=key==='c30'||br===S.nBr;let list=(D.ps.base||[]).concat(br&&D.ps[br]?D.ps[br]:[50,70,100].map(l=>({ic:'?',n:'Yol pasifi',d:'Bir yol seçince açılır',lv:l,s:{}})));return list.map(p=>({...p,open:own&&S.level>=p.lv&&p.lv<=Math.max(st.lv,30)&&p.ic!=='?'}));}
@@ -7965,7 +7980,7 @@ function renderPanel(){bagSync();
   <div class="hfig"><div class="hglow"></div>${fig}</div>
   <div class="hcol">${['shield','amulet','ring','shoulder','charm'].map(sl).join('')}</div></div>
   <div class="hmid">${''}<div class="hmain"><span><img class="icn" src="a/i/u_atk.png" alt="">Saldırı <b>${fmt(C.atk)}</b></span><span><img class="icn" src="a/i/u_hp.png" alt="">Can <b>${fmt(C.hp)}</b></span><span>🛡️ Savunma <b>${fmt(C.def||0)}</b></span><span>⚡ Hız <b>${C.spd.toFixed(2)}</b></span></div></div>
-  <div class="hsub">${[['Kritik','%'+Math.round(C.cc)],['Kombo','%'+Math.round(C.combo)],['Karşı saldırı','%'+Math.round(C.counter)],['Kaçınma','%'+Math.round(C.evade)],['Sersem.','%'+Math.round(C.stun)],['Yenileme','%'+(C.regen/10).toFixed(1)],['Yet. kritiği','%'+Math.round(C.skc)],['Yet. hasarı','×'+C.skM.toFixed(2)]].map(([a,b])=>`<span>${sic(a)}${a}<b>${b}</b></span>`).join('')}</div></div>`;
+  <div class="hsub">${[['Kritik','%'+Math.round(C.cc),'cc'],['Kombo','%'+Math.round(C.combo),'combo'],['Karşı saldırı','%'+Math.round(C.counter),'counter'],['Kaçınma','%'+Math.round(C.evade),'evade'],['Sersem.','%'+Math.round(C.stun),'stun'],['Yenileme','%'+(C.regen/10).toFixed(1),'regen'],['Yet. kritiği','%'+Math.round(C.skc),'skc'],['Yet. hasarı','×'+C.skM.toFixed(2),'']].map(([a,b,k])=>`<span${k?` data-hsrc="${k}"`:''}>${sic(a)}${a}<b>${b}</b></span>`).join('')}</div></div>`;
   if(sel&&sel.eq&&S.eq[sel.k])h+=itemCard(S.eq[sel.k],'eq');
  }else if(tab==='pal'&&NAR&&!SOLO){h+=npPanel();
  }else if(tab==='pal'){
