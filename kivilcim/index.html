@@ -3426,7 +3426,7 @@ const $=s=>document.querySelector(s);
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const UNITS=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
-const lampN=n=>{n=Math.floor(n||0);return n<10000?String(n):fmt(n);};
+const lampN=n=>{n=Math.floor(n||0);if(n<1000)return String(n);if(n<10000)return (Math.floor(n/100)/10).toString().replace(/\.0$/,'')+'K';return fmt(n).replace(/\.0+([A-Za-z]+)$/,'$1');};
 function fmt(n){if(n!==n)return '0';if(!isFinite(n))return n>0?'>1e308':'-∞';if(n<0)return '-'+fmt(-n);if(n<1000)return (n<10&&n%1)?n.toFixed(1):Math.floor(n).toString();
  let i=Math.floor(Math.log10(n)/3);if(i>=UNITS.length)return n.toExponential(2).replace('+','');let v=n/Math.pow(1000,i);if(v>=999.5){i++;v/=1000;if(i>=UNITS.length)return n.toExponential(2).replace('+','');}
  return (v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v))+UNITS[i];}
