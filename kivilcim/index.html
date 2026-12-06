@@ -4188,8 +4188,7 @@ const ADMTABS=[
   
   <div class="admsec">Seviye <span>Lv.${S.level}</span></div><div class="admbar">${[1,14,15,30,50,70,100].map(n=>`<button class="btn sm" data-act="admt" data-k="nevo_l${n}">Lv.${n}</button>`).join('')}</div>
   
-  <div class="admsec">Görünüm</div><div class="admbar">${[['c3','Macera']].map(([k,n])=>`<button class="btn sm ${S.look===k?'gold':''}" data-act="admt" data-k="look_${k}">${n}</button>`).join('')}<button class="btn sm" data-act="form">🧩 Diziliş</button></div>
-  <div class="admsec">Yetenek ağacı ve ruhlar</div><div class="admbar"><button class="btn sm" data-act="admt" data-k="sp50">+50 yetenek puanı</button><button class="btn sm" data-act="admt" data-k="souls">Ruh taşları Sv.10</button><button class="btn sm" data-act="admt" data-k="soulsmax">Ruh taşları Sv.30</button></div>`},
+  `},
  {k:'bin',n:'🐎 Binek/Kanat',h:()=>admColRows(ADMCOL[0])+admColRows(ADMCOL[1])+admColRows(ADMCOL[2])+`<div class="admbar"><button class="btn sm" data-act="wingtest">🪽 Kanat deneme penceresi</button><button class="btn sm" data-act="admt" data-k="mountoff">Binekten in</button></div>`},
  {k:'kol',n:'📦 Koleksiyon',h:()=>`<div class="admbar"><button class="btn sm gold" data-act="admt" data-k="allcol">Her şeyi aç</button><button class="btn sm" data-act="admt" data-k="allmax">Her şeyi Maks</button></div>`+ADMCOL.slice(3).map(admColRows).join('')},
  {k:'esy',n:'⚔️ Eşya',h:()=>`<div class="admsec">Eşya ver (daha iyiyse kuşanılır, değilse satılır) <span>aşama ${stage()}</span></div><div class="admbar">${RAR.map((R,i)=>`<button class="btn sm" style="background:${R.c};color:#fff" data-act="admt" data-k="item_${i}">${R.n} ×${SLOTK.length}</button>`).join('')}</div>
