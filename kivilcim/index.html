@@ -819,7 +819,7 @@ body:not(.dmode) #panel:not(.homep){padding-top:10px}
 #btimer div{position:relative;width:140px;height:13px;border-radius:8px;background:#0009;border:1.5px solid #fff3d6;overflow:hidden}
 #btimer i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#7fe0ff,#2a9ad8);transition:width .25s}#btimer i.low{background:linear-gradient(#ff8a7a,#d8342a)}
 #btimer b{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:11px;font-weight:900;color:#fff;text-shadow:0 1px 1px #000}
-.hsub{grid-template-columns:repeat(4,1fr)!important}.hsub span{font-size:9px!important;padding:3px 3px!important;white-space:nowrap;gap:2px;overflow:hidden}.hsub span b{flex:none}
+.hsub{grid-template-columns:repeat(4,1fr)!important}.hsub span{font-size:9px!important;padding:3px 3px!important;white-space:nowrap;gap:2px;overflow:hidden}.hsub span b{flex:none}@media(max-width:400px){.hsub{grid-template-columns:repeat(3,1fr)!important}}
 #evRush,#evExp{display:none!important}
 #ocChest{left:auto!important;right:6px!important;bottom:auto!important;top:calc(var(--toph,90px) + 50px)!important}
 /* 408: yan sütunlar daha yukarıda ve açılır/kapanır */
@@ -7965,7 +7965,7 @@ function renderPanel(){bagSync();
   <div class="hfig"><div class="hglow"></div>${fig}</div>
   <div class="hcol">${['shield','amulet','ring','shoulder','charm'].map(sl).join('')}</div></div>
   <div class="hmid">${''}<div class="hmain"><span><img class="icn" src="a/i/u_atk.png" alt="">Saldırı <b>${fmt(C.atk)}</b></span><span><img class="icn" src="a/i/u_hp.png" alt="">Can <b>${fmt(C.hp)}</b></span><span>🛡️ Savunma <b>${fmt(C.def||0)}</b></span><span>⚡ Hız <b>${C.spd.toFixed(2)}</b></span></div></div>
-  <div class="hsub">${[['Kritik','%'+Math.round(C.cc)],['Kombo','%'+Math.round(C.combo)],['Karşı','%'+Math.round(C.counter)],['Kaçınma','%'+Math.round(C.evade)],['Sersem.','%'+Math.round(C.stun)],['Yenileme','%'+(C.regen/10).toFixed(1)],['Yet. kritiği','%'+Math.round(C.skc)],['Yet. hasarı','×'+C.skM.toFixed(2)]].map(([a,b])=>`<span>${sic(a)}${a}<b>${b}</b></span>`).join('')}</div></div>`;
+  <div class="hsub">${[['Kritik','%'+Math.round(C.cc)],['Kombo','%'+Math.round(C.combo)],['Karşı saldırı','%'+Math.round(C.counter)],['Kaçınma','%'+Math.round(C.evade)],['Sersem.','%'+Math.round(C.stun)],['Yenileme','%'+(C.regen/10).toFixed(1)],['Yet. kritiği','%'+Math.round(C.skc)],['Yet. hasarı','×'+C.skM.toFixed(2)]].map(([a,b])=>`<span>${sic(a)}${a}<b>${b}</b></span>`).join('')}</div></div>`;
   if(sel&&sel.eq&&S.eq[sel.k])h+=itemCard(S.eq[sel.k],'eq');
  }else if(tab==='pal'&&NAR&&!SOLO){h+=npPanel();
  }else if(tab==='pal'){
