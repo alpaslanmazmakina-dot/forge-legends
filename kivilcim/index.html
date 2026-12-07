@@ -2501,26 +2501,6 @@ body:not(.dmode) #panel.homep .biglamp .lgem.lgemc::before{content:'Sv';font-siz
 body:not(.dmode) #panel.homep .biglamp .lgem.lgemc b{transform:none!important;color:#4a2400!important;font-size:14px!important;line-height:1!important;text-shadow:0 1px 0 #fff6d0!important}
 /* v593 çekiç geri geldi; vuruşta yalnız çekiç + kıvılcım (fk) + kor (fe), halka/yıldız/parlama/sütun yok */
 .biglamp .forge .fflash{display:none!important}
-/* v1191 BÜYÜ KİTABI: örs yerine kürsü üstünde kitap; vuruşta kitap zıplar, küre nadirlik renginde parlar */
-.biglamp .forge .ham{display:none!important}
-.biglamp .forge::before{left:50%!important;top:25%!important;background:radial-gradient(#ffd06a99,#ff9a2a33 42%,transparent 70%)!important}
-.biglamp .forge .fanv{aspect-ratio:280/319;animation:fbob 2.4s ease-in-out infinite;position:absolute}
-@keyframes fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-/* v1195 sayfa çevirme: 9 karelik şerit (sağdan sola); nadirlik renginde kuyruklu yay + parlama */
-.biglamp .forge .fb0,.biglamp .forge .fbk{position:absolute;inset:0;display:block;background:url(a/ref/kitap_sayfa.webp?v=2) 0 0/900% 100% no-repeat}
-.biglamp .forge .fbk{opacity:0}
-.biglamp .forge.hit .fbk{animation:fbk .9s steps(1,end) var(--fd,0s) both,fbo2 .9s linear var(--fd,0s) both}
-@keyframes fbk{0%{background-position:0 0}6%{background-position:12.5% 0}14%{background-position:25% 0}22%{background-position:37.5% 0}32%{background-position:50% 0}42%{background-position:62.5% 0}52%{background-position:75% 0}60%{background-position:87.5% 0}68%,100%{background-position:100% 0}}
-@keyframes fbo2{0%{opacity:1}84%{opacity:1}100%{opacity:0}}
-.biglamp .forge .farc{position:absolute;left:7%;top:6%;width:86%;height:auto;aspect-ratio:1;overflow:visible;pointer-events:none;z-index:3}
-.biglamp .forge .farc path{fill:none;stroke-linecap:round;stroke-dasharray:42 200;stroke-dashoffset:42;opacity:0}
-.biglamp .forge .fa1{stroke:color-mix(in srgb,#fff 22%,var(--rc));stroke-width:11;filter:blur(1px) drop-shadow(0 0 7px var(--rc)) drop-shadow(0 0 3px #fff8)}
-.biglamp .forge .fa2{stroke:#fff;stroke-width:3.4}
-.biglamp .forge.hit .farc path{animation:farc .62s ease-in-out calc(var(--fd,0s) + .1s) both}
-@keyframes farc{0%{stroke-dashoffset:42;opacity:0}12%{opacity:1}82%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
-.biglamp .forge .fgl{position:absolute;left:50%;top:27%;width:70%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);background:radial-gradient(#fff 0,var(--rc) 30%,transparent 68%);opacity:0;pointer-events:none;z-index:2}
-.biglamp .forge.hit .fgl{animation:fgl2 .9s ease-out var(--fd,0s) both}
-@keyframes fgl2{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(.3)}46%{opacity:.85;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
 /* v594 LoM düzeni: sık eşya ızgarası (sol 4x3 + sağ 2x3), örs kendi bandında büyük, küçük yan düğmeler, Tekrar Dene üst ortada */
 html body:not(.dmode) #panel.homep .ggrid{padding:7px calc(var(--u)*.042) 7px!important;align-items:start!important}
 html body:not(.dmode) #panel.homep .ggrid .gl,html body:not(.dmode) #panel.homep .ggrid .gr{align-content:start!important;row-gap:calc(var(--u)*.022)!important}
@@ -3423,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1196</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1197</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4920,11 +4900,15 @@ let pend=null;
 function autoFly(it,eq,bag){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;const r=L.getBoundingClientRect(),d=document.createElement('div');d.className='afly';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.35)+'px';d.style.setProperty('--rc',RAR[it.r].c);
  d.innerHTML=`${itemImg(it,30)}<i>${eq?'Kuşanıldı':bag==='ask'?'Daha iyi!':'+'+fmt(sellVal(it))+'<img class="gcn" src="a/i/gold.png" alt=""> +'+fmt(sellXp(it))+' TP'}</i>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 /* v585 ÖRS: örs yerine örs + çekiç. Vuruş .42 sn; panel yeniden çizilse de sürsün diye --fd (negatif gecikme). Kıvılcım/parlama rengi = eşyanın nadirlik rengi */
-let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<div class="fanv"><i class="fb0"></i><i class="fbk"></i></div><svg class="farc" viewBox="0 0 100 100"><path class="fa1" pathLength="100" d="M86 46Q50 -24 14 46"/><path class="fa2" pathLength="100" d="M86 46Q50 -24 14 46"/></svg><i class="fgl"></i>';
-function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.95;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
+let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<img class="fanv" src="a/ref/ors.webp?v=2" alt="">';
+function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
 const FORGE_STAR='<svg viewBox="-50 -50 100 100"><path d="M0-50L7-12 36-36 12-7 50 0 12 7 36 36 7 12 0 50-7 12-36 36-12 7-50 0-12-7-36-36-7-12z" fill="currentColor"/><path d="M0-30L5-8 22-22 8-5 30 0 8 5 22 22 5 8 0 30-5 8-22 22-8 5-30 0-8-5-22-22-5-8z" fill="#fff"/></svg>';
 function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');
- }catch(e){}}
+ const r=F.getBoundingClientRect(),d=document.createElement('div'),D=.27;d.className='fsp';d.style.left=(r.left+r.width*.55)+'px';d.style.top=(r.top+r.height*.19)+'px';const rr=it?it.r:0;d.style.setProperty('--rc',rr?forgeC:'#ffc24a');d.style.setProperty('--D',D+'s');const sc=(1+rr*.1).toFixed(2),rnd=Math.random;
+ let h='';
+ const KC=k=>rr>=2&&k%3===0?`--kc:${forgeC};`:'';const N=Math.min(40,18+rr*3);for(let k=0;k<N;k++){const a=-(4+172*(k+rnd())/N),R=50+rnd()*(60+rr*10);h+=`<i class="fk" style="${KC(k)}--a:${a.toFixed(0)}deg;--d:${R.toFixed(0)}px;--l:${(14+rnd()*20).toFixed(0)}px;--t:${rnd()<.35?3.5:2.2}px;animation-delay:${(D+rnd()*.04).toFixed(2)}s"></i>`;}
+ const M=Math.min(26,10+rr*2);for(let k=0;k<M;k++){const a=-Math.PI*(.06+.88*rnd()),R=30+rnd()*(46+rr*8);h+=`<i class="fe" style="${KC(k+1)}--s:${(3.5+rnd()*3.5).toFixed(1)}px;--dx:${(Math.cos(a)*R).toFixed(0)}px;--dy:${(Math.sin(a)*R).toFixed(0)}px;--fy:${(26+rnd()*34).toFixed(0)}px;animation-delay:${(D+.01+rnd()*.06).toFixed(2)}s"></i>`;}
+ d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1300);}catch(e){}}
 function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,d=document.createElement('div');d.className='lsmk'+(it.r>=5?' hi':'');d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.28)+'px';const cc=c;d.style.setProperty('--rc',cc);d.style.setProperty('--rg',R.g||c);
  d.innerHTML=`<svg class="ltail" viewBox="0 0 120 120"><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".75"/><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="lswirl"></div><div class="lcloud"><i></i><i></i><i></i><i></i></div><div class="lstr"></div><div class="litem">${itemImg(it,58)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
 let spT=0,spAcc=[0,0];
