@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1143</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1144</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5749,7 +5749,7 @@ function tutTarget(){if(S.tut>=TUT.length)return null;const q=x=>document.queryS
   case 2:return mo&&q('#mbox [data-act=pendeq]')?[q('#mbox [data-act=pendeq]'),'Kuşan']:null;
   case 4:if(mo)return null;return tab==='skl'?[q('[data-act=skshop]'),'Çek']:[q('#tabs .tab[data-tab=skl]'),'Yetenek'];
   case 5:if(mo)return null;if(tab==='shop'){if((S.shopTab||'draw')!=='draw')return[q('[data-act=shtab][data-k=draw]'),'Çekiliş'];if(S.machSel!=='pal')return[q('[data-act=machsel][data-k=pal]'),'Yoldaş'];return[q('#clawm .cbtn'),'Çağır'];}return[q('#tabs .tab[data-tab=shop]'),'Mağaza'];
-  case 6:if(mo)return null;if(tab!=='home')return[q('#tabs .tab[data-tab=home]'),'Savaş'];{const c=q('.qcard');return c?[c,c.classList.contains('ok')?'Ödülü al!':'Görevi yap']:null;}
+  case 6:if(mo)return null;if(tab!=='home')return[q('#tabs .tab[data-tab=home]'),'Savaş'];{const c=q('.lamparea .qcard');return c?[c,c.classList.contains('ok')?'Ödülü al!':'Görevi yap']:null;}
   case 7:if(mo||tab!=='home')return null;{const b=q('#bossCh');return b&&b.offsetParent?[b,'Mücadeleye dokun']:null;}
  }return null;}
 const TUTSVG=`<svg viewBox='0 0 46 72' width='32' height='50'><g stroke='#7a4a1c' stroke-width='2.6' stroke-linejoin='round' fill='#fffaf0'><rect x='24' y='28' width='11' height='20' rx='5.5'/><rect x='32' y='31' width='11' height='20' rx='5.5'/><rect x='8' y='2' width='13' height='36' rx='6.5'/><rect x='4' y='32' width='37' height='28' rx='11'/><ellipse cx='6' cy='46' rx='5.5' ry='9'/></g><g fill='none' stroke='#e2cba0' stroke-width='2' stroke-linecap='round'><path d='M23 36v12'/><path d='M31 40v8'/></g><path d='M9 6v14' stroke='#fff' stroke-width='3' stroke-linecap='round' opacity='.9'/><rect x='9' y='58' width='28' height='12' rx='4' fill='#ffc93a' stroke='#7a4a1c' stroke-width='2.6'/></svg>`;
@@ -8131,7 +8131,7 @@ function renderPanel(){bagSync();
   const G2=(t,L)=>`<div class="hsg"><div class="hsgt">${t}</div>${L.map(([a,b])=>`<div class="hsr"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
   h+=`<div class="stban">${PTI(VC()||'start',VE())}<div><b>${clsName()}</b><small>Seviye ${S.level}${S.cls?' · '+CLASSES[S.cls].n:' · Çırak'}</small><span>Güç ${fmt(pwr())}</span></div></div>${heroStatsHTML()}<div class="hsbox" style="margin-top:8px">${G2('📈 Oyun istatistikleri',[['Altın / sn (ortalama)',fmt(S.rate)],['En uzak dalga',S.best],['Öldürülen düşman',fmt(S.stats.kills)],['Yenilen boss',S.stats.bosses],['Örs vuruşu',fmt(S.stats.rubs)],['Efsanevi+ eşya',S.stats.legend],['Yenilgi',S.stats.deaths],['Yeniden doğuş',S.stats.prestiges],['Oyun süresi',fmtTime(S.stats.play)]])}</div>`;
  }
- p.innerHTML=gemify(h);try{const qc=p.querySelector('.lamparea .qcard:not(.tut)'),gl=p.querySelector('.ggrid .gl');if(qc&&gl&&NAR){qc.classList.add('qinG');gl.appendChild(qc);}}catch(e){}if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
+ p.innerHTML=gemify(h);if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
 }
 let wipeC=0,lastStage='',advSig='';
 function updateUI(){
@@ -8562,18 +8562,6 @@ html body #tutHand:not(.up) b{top:calc(var(--hh,30px) + 56px)!important;left:0!i
 .bkpa{display:flex;gap:5px}.bkpi{position:relative;flex:1;aspect-ratio:1;background:#d8c08a;border:2px solid #a8743c;border-radius:8px;display:flex;align-items:center;justify-content:center}.bkpi .nski{width:80%;height:80%}.bkpi.lk{filter:grayscale(.8);opacity:.7}.bkpi u{position:absolute;right:0;top:-2px;font-size:11px;text-decoration:none}
 .bkevn{margin:8px 0 2px;font-size:10.5px;color:#7a4a26;font-weight:700;text-align:center}.bkbtn.red{background:linear-gradient(#ff7b6a,#c9302a)}
 .bkwt{background:#fff8e6;border-radius:8px;padding:8px;font-size:12px;line-height:1.35;max-height:42vh;overflow-y:auto;color:#4a2c12;margin-top:6px}
-
-.ggrid .gl .qcard.qinG{grid-column:3 / span 2!important;grid-row:3!important;margin:0!important;width:auto!important;height:var(--gsz)!important;min-height:0!important;box-sizing:border-box;padding:3px 6px!important;border-radius:10px!important;border:2px solid #7d5b40!important;background:linear-gradient(#3a2a20f2,#2a1c14f2)!important;box-shadow:inset 0 0 0 1px #fff2!important;display:flex!important;flex-direction:column;justify-content:center;gap:1px;position:relative!important;overflow:hidden;cursor:pointer}
-.ggrid .gl .qcard.qinG::before,.ggrid .gl .qcard.qinG::after{display:none!important}
-.ggrid .gl .qcard.qinG b{font-size:11px!important;font-weight:800!important;color:#fff!important;line-height:1.15;white-space:nowrap}
-.ggrid .gl .qcard.qinG .qbar{display:none!important}
-.ggrid .gl .qcard.qinG>span:not(.qrw){background:none!important;padding:0!important;color:#ff5a4a!important;font-weight:900;font-size:11px;position:static!important;line-height:1.1}
-.ggrid .gl .qcard.qinG .qrw{position:static!important;display:flex!important;align-items:center;gap:3px;background:#0006;border-radius:7px;padding:0 5px;font-size:11px!important;color:#fff!important;width:max-content}
-.ggrid .gl .qcard.qinG .qrw img{width:12px;height:12px}
-.ggrid .gl .qcard.qinG span.qcic{width:16px!important;height:16px!important;vertical-align:-4px;margin-right:2px}
-.ggrid .gl .qcard.qinG.ok{border-color:#7fdc6a!important;background:linear-gradient(#2f8a2a,#1f5f1c)!important}
-.ggrid .gl .qcard.qinG em{font-style:normal;font-size:10px;color:#ffe9a0;font-weight:900}
-html body:not(.dmode) #panel.homep .lamparea>.biglamp{grid-column:2!important;grid-row:1!important}html body:not(.dmode) #panel.homep .lamparea>.lround{grid-column:3!important;grid-row:1!important}
 </style>
 
 </body>
