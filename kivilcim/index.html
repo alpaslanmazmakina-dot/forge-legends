@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1162</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1163</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7985,7 +7985,7 @@ function renderPanel(){bagSync();
  }else if(tab==='eq'){
   const sl=k=>{const it=S.eq[k];return `<div class="hsl ${sel&&sel.eq&&sel.k===k?'on':''}" data-act="seleq" data-k="${k}" style="--rc:${it?RAR[it.r].c:'#8a6a44'};${it?'background:'+RBG(it.r):''}">${it?itemImg(it,34):k==='mask'?maskGhost(26):`<img class="icn ghost" src="a/i/${slotIcon(k)}.png" alt="" style="width:30px;height:30px">`}${it?`<i>${it.lv}</i>`:`<u>${SLOTS[k].n}</u>`}</div>`;};
   const pk={war:'knight',arc:'archer',mag:'mage',sum:'cleric'}[S.cls]||'guard';
-  const fig=NAR?`<div class="hturn" style="background-position:${htPos()}"></div>`:S.skin==='elf'?`<canvas data-elf="${S.cls||''}" data-mount="${MOUNT_ON&&S.mount&&S.mounts[S.mount]?S.mount:''}" data-wing="${S.wing&&S.wings[S.wing]?S.wing:''}" width="260" height="280" style="width:150px;height:162px"></canvas>`:S.skin==='draw'?`<canvas data-wing="${S.wing||''}" width="240" height="260" style="width:160px;height:174px"></canvas>`:`${S.wing?`<canvas class="hwg" data-wing="${S.wing}" width="200" height="220"></canvas>`:''}<div class="hpx" style="background-image:url(a/h/${pk}.png)"></div>`;
+  const fig=S.skin==='elf'?`<canvas data-elf="${S.cls||''}" data-mount="${MOUNT_ON&&S.mount&&S.mounts[S.mount]?S.mount:''}" data-wing="${S.wing&&S.wings[S.wing]?S.wing:''}" width="260" height="280" style="width:150px;height:162px"></canvas>`:S.skin==='draw'?`<canvas data-wing="${S.wing||''}" width="240" height="260" style="width:160px;height:174px"></canvas>`:`${S.wing?`<canvas class="hwg" data-wing="${S.wing}" width="200" height="220"></canvas>`:''}<div class="hpx" style="background-image:url(a/h/${pk}.png)"></div>`;
   h+=`<div class="hcard"><div class="htop"><div><b>${clsName()}</b><small>Seviye ${S.level}</small></div>${NAR&&NSKL[5]?`<button class="hcls" data-act="kcast" title="${NSKL[5].n}">${kdI(NSKL[5],'width:34px;height:34px')}<span>Sınıf<br>Yeteneği</span></button>`:''}<div class="hpw"><img class="icn" src="a/i/u_atk.png" alt="">Güç<b>${fmt(pwr())}</b></div></div>
   <div class="hdoll"><div class="hcol">${['weapon','helmet','mask','boots','armor'].map(sl).join('')}</div>
   <div class="hfig"><div class="hglow"></div>${fig}</div>
@@ -8539,18 +8539,6 @@ const BKV={
 
 
 
-
-/* Kahraman 360° döndürme + bakış takibi */
-const HT={a:0,drag:0,x0:0,a0:0,look:0,lt:0};
-function htIdx(){const a=((HT.a%360)+360)%360;return Math.round(a/45)%8;}
-function htPos(){return (htIdx()*100/7).toFixed(3)+'% 0';}
-try{img('a/ui/turn.webp?v=1');}catch(e){}
-document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.hturn');if(!t)return;HT.drag=1;HT.x0=e.clientX;HT.a0=HT.a;HT.lt=Date.now();t.classList.add('dr');try{t.setPointerCapture(e.pointerId);}catch(_){}});
-document.addEventListener('pointermove',e=>{const t=document.querySelector('.hturn');if(!t)return;if(HT.drag){HT.a=HT.a0-(e.clientX-HT.x0)*1.1;HT.lt=Date.now();}else{const r=t.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/Math.max(120,innerWidth*.3);HT.look=dx>.5?45:dx<-.5?-45:0;HT.lt=Date.now();}});
-const htUp=()=>{HT.drag=0;HT.lt=Date.now();const t=document.querySelector('.hturn');if(t)t.classList.remove('dr');HT.a=Math.round(HT.a/45)*45;};
-document.addEventListener('pointerup',htUp);document.addEventListener('pointercancel',htUp);
-setInterval(()=>{const t=document.querySelector('.hturn');if(!t)return;if(!HT.drag){const idle=Date.now()-HT.lt>2500;if(idle){HT.look=0;const a=((HT.a%360)+360)%360;HT.a=a>180?a-360:a;HT.a*=.6;if(Math.abs(HT.a)<2)HT.a=0;}else if(HT.look&&Math.abs(((HT.a%360)+540)%360-180)<1){}}
- const base=(!HT.drag&&Math.abs(HT.a)<50)?HT.look:0;const p=(HT.drag?htPos():((base&&Math.abs(HT.a)<1)?((((base/45)+8)%8)*100/7).toFixed(3)+'% 0':htPos()));if(t.style.backgroundPosition!==p)t.style.backgroundPosition=p;},60);
 </script>
 <style>/* v864: para kutuları sahneye uyumlu yarı saydam cam */html body #curr .res{border-radius:999px!important;overflow:hidden;background:rgba(255,248,225,.16)!important;border:1px solid rgba(255,236,170,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 5px #0005,inset 0 1px 0 #fff6!important;text-shadow:0 1px 2px #000c,0 0 3px #000a}html body #curr .res.g{color:#ffe27a!important}html body #curr .res.w span{color:#fff!important}html body .pw .pwi{width:22px!important;height:22px!important;filter:drop-shadow(0 1px 1px #0008)}html body #curr{overflow:visible!important;gap:10px!important}html body #curr .res{overflow:visible!important;padding-right:15px!important;margin-right:2px}html body #curr .rplus{display:block!important;left:auto!important;right:-7px!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);width:17px;height:17px;line-height:15px;font-size:14px;z-index:2}</style><style>/* v867 rehber işareti: el yerine zıplayan altın ok + yumuşak parıltı (kutu/halka yok) */
 html body #tutHand::before{left:calc(var(--gs,110px)/-2)!important;top:calc(var(--gs,110px)/-2)!important;width:var(--gs,110px)!important;height:var(--gs,110px)!important;border:none!important;border-radius:50%!important;box-shadow:none!important;background:radial-gradient(circle,rgba(255,236,150,.6) 0,rgba(255,210,90,.28) 42%,transparent 70%)!important;animation:thGlow 1.4s ease-in-out infinite!important}
@@ -8603,7 +8591,6 @@ html body #ava{overflow:visible!important}
 html body #ava .dot{top:-5px!important;right:-5px!important}
 
 html body:not(.dmode) #panel.homep .ggrid .gl .gs.gref.eswide{grid-column:3 / span 2!important;grid-row:3!important;width:calc(var(--gsz)*2 + var(--gcg))!important;height:var(--gsz)!important;background-size:auto 78%!important;background-repeat:no-repeat!important;background-position:center!important}
-.hturn{position:relative;z-index:1;width:min(100%,170px);height:212px;margin:8px auto 40px;background:url(a/ui/turn.webp?v=1) 0 0/800% 100% no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 6px 5px #0006)}.hturn.dr{cursor:grabbing}
 </style>
 
 </body>
