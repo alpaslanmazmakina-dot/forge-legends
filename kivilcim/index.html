@@ -3407,7 +3407,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1210</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1211</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5852,14 +5852,16 @@ function loadSounds(){if(sndLoaded||!AC)return;sndLoaded=true;for(const n of SND
 function playS(n,v){const b=SND[n];if(!b)return false;const src=AC.createBufferSource(),g=AC.createGain();src.buffer=b;src.playbackRate.value=.92+Math.random()*.16;g.gain.value=v||.5;src.connect(g);g.connect(AC.destination);src.start();return true;}
 function initAudio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();loadSounds();}catch(e){}}
 function tone(f,d,type,v,slide,delay){if(!AC||!S.sound)return;const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03);}
+/* v1211 ses: gürültü patlaması (vuruş "tok" sesi) ve parlak jeton/zafer tınıları — sentezlenir, dosya yok */
+function nzb(d,v,f0,f1,delay){if(!AC||!S.sound)return;const t=AC.currentTime+(delay||0),n=Math.max(1,Math.floor(AC.sampleRate*d)),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=AC.createBufferSource();src.buffer=b;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(60,f1),t+d);fl.Q.value=.9;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);src.connect(fl);fl.connect(g);g.connect(AC.destination);src.start(t);src.stop(t+d+.02);}
 let lastHitSnd=0;
 function sfx(n){if(!AC||!S.sound)return;const now=AC.currentTime;
  if(n==='hit'||n==='crit'){if(now-lastHitSnd<.07)return;lastHitSnd=now;}if(n==='kill'||n==='hurt'){window.__sl=window.__sl||{};if(now-(window.__sl[n]||0)<.12)return;window.__sl[n]=now;}
  if(SND[n]&&playS(n,n==='hit'?.35:n==='coin'?.4:.55))return;
- switch(n){case 'hit':tone(180,.08,'square',.025,-80);break;case 'crit':tone(320,.12,'square',.04,-200);tone(900,.1,'sine',.03,-300);break;
- case 'coin':tone(1318,.08,'sine',.035);tone(1760,.12,'sine',.03,0,.05);break;case 'level':[523,659,784,1046].forEach((f,i)=>tone(f,.25,'sine',.06,0,i*.08));break;
+ switch(n){case 'hit':nzb(.1,.09,2400,500);tone(150,.1,'sine',.07,-90);break;case 'crit':nzb(.16,.14,3200,400);tone(110,.18,'sine',.1,-70);tone(900,.12,'triangle',.04,-400,.02);tone(1350,.14,'sine',.025,-500,.04);break;
+ case 'coin':tone(1568,.07,'triangle',.04);tone(2093,.1,'sine',.035,0,.045);tone(2637,.14,'sine',.025,0,.09);break;case 'level':[523,659,784,1046].forEach((f,i)=>tone(f,.25,'sine',.06,0,i*.08));break;
  case 'rare':[784,988,1318].forEach((f,i)=>tone(f,.3,'triangle',.06,0,i*.07));break;case 'boss':tone(110,.8,'sawtooth',.06,-40);tone(116,.8,'sawtooth',.05,-40);break;
- case 'win':[523,659,784,1046,1318].forEach((f,i)=>tone(f,.4,'sine',.07,0,i*.1));break;case 'die':tone(300,.6,'sawtooth',.06,-250);break;
+ case 'win':[523,659,784,1046,1318].forEach((f,i)=>{tone(f,.45,'triangle',.07,0,i*.1);tone(f*2,.3,'sine',.025,0,i*.1+.02);});nzb(.5,.05,5000,1500,.45);break;case 'die':tone(300,.6,'sawtooth',.06,-250);break;
  case 'fire':tone(200,.35,'sawtooth',.05,400);break;case 'bolt':tone(1200,.25,'square',.05,-1000);break;case 'skill':tone(660,.3,'sine',.06,300);break;
  case 'buy':tone(880,.07,'triangle',.05);break;case 'equip':tone(440,.12,'triangle',.06,220);break;
  case 'shield':tone(520,.18,'triangle',.06,260);tone(1040,.3,'sine',.04,-300,.08);break;case 'poison':tone(220,.35,'sawtooth',.04,-120);tone(330,.3,'sine',.03,-200,.06);break;case 'heal':[523,659,880].forEach((f,i)=>tone(f,.28,'sine',.05,0,i*.07));break;case 'rage':tone(90,.5,'sawtooth',.07,-30);tone(180,.4,'square',.04,120,.05);break;case 'kill':tone(300,.09,'triangle',.03,-160);break;case 'hurt':tone(150,.1,'sawtooth',.03,-70);break;case 'claim':[659,880,1175].forEach((f,i)=>tone(f,.22,'triangle',.06,0,i*.06));break;
