@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1164</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1165</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4894,7 +4894,7 @@ let pend=null;
 function autoFly(it,eq,bag){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;const r=L.getBoundingClientRect(),d=document.createElement('div');d.className='afly';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.35)+'px';d.style.setProperty('--rc',RAR[it.r].c);
  d.innerHTML=`${itemImg(it,30)}<i>${eq?'Kuşanıldı':bag==='ask'?'Daha iyi!':'+'+fmt(sellVal(it))+'<img class="gcn" src="a/i/gold.png" alt=""> +'+fmt(sellXp(it))+' TP'}</i>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 /* v585 ÖRS: örs yerine örs + çekiç. Vuruş .42 sn; panel yeniden çizilse de sürsün diye --fd (negatif gecikme). Kıvılcım/parlama rengi = eşyanın nadirlik rengi */
-let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<div class="fanv kzn"></div>';try{img('a/ref/kazan.webp?v=1');}catch(e){}
+let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<img class="fanv" src="a/ref/ors.webp?v=2" alt="">';
 function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
 const FORGE_STAR='<svg viewBox="-50 -50 100 100"><path d="M0-50L7-12 36-36 12-7 50 0 12 7 36 36 7 12 0 50-7 12-36 36-12 7-50 0-12-7-36-36-7-12z" fill="currentColor"/><path d="M0-30L5-8 22-22 8-5 30 0 8 5 22 22 5 8 0 30-5 8-22 22-8 5-30 0-8-5-22-22-5-8z" fill="#fff"/></svg>';
 function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');
@@ -8591,11 +8591,6 @@ html body #ava{overflow:visible!important}
 html body #ava .dot{top:-5px!important;right:-5px!important}
 
 html body:not(.dmode) #panel.homep .ggrid .gl .gs.gref.eswide{grid-column:3 / span 2!important;grid-row:3!important;width:calc(var(--gsz)*2 + var(--gcg))!important;height:var(--gsz)!important;background-size:auto 78%!important;background-repeat:no-repeat!important;background-position:center!important}
-.biglamp .forge .fanv.kzn{left:-2%!important;top:-24%!important;width:104%!important;height:104%!important;background:url(a/ref/kazan.webp?v=1) 0 0/300% 300% no-repeat;image-rendering:auto;animation:kzidle 1.6s steps(1) infinite;transform-origin:50% 100%}
-@keyframes kzidle{0%{background-position:0% 0%}30%{background-position:50% 0%}60%{background-position:100% 0%}85%{background-position:100% 100%}}
-.biglamp .forge.hit .fanv.kzn{animation:kzhit .62s steps(1) var(--fd,0s) 1 both}
-@keyframes kzhit{0%{background-position:0% 50%}16%{background-position:50% 50%}32%{background-position:100% 50%}48%{background-position:0% 100%}64%{background-position:50% 100%}82%{background-position:100% 100%}}
-.biglamp .forge .ham,.biglamp .forge::before{display:none!important}
 </style>
 
 </body>
