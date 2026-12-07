@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1179</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1180</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -6625,9 +6625,9 @@ const ymSmall=(z,r)=>'Y_'+YS[(((z-1)*2+(r==null?Math.floor(Math.random()*3):r))%
 /* v577 bölgeye göre canavar (BIOMES sırası: Orman, Çöl, Buzul, Volkan, Gölge) + sürü dalgaları */
 const ZMON=[['s01','s02','s03','s04','s05','s14','s15'],['s09','s10','s11','s07','s05'],['s12','s13','s18','s04'],['s16','s17','s19','s08'],['s20','s18','s06','s08','s07']],ZBOS=[['b01','b02'],['b04','b03'],['b05','b06'],['b07','b09'],['b08','b10']];
 /* v1177 gercek kareli canavarlar (Z_): 4x3 atlas = idle(4) / saldiri(4) / hasar+olum(4) */
-const ZM={Z_gob:{f:'a/mon/z_gob.webp?v=1',n:'Goblin',cx:128,ft:232,bd:170},Z_mush:{f:'a/mon/z_mush.webp?v=1',n:'Kızgın Mantar',cx:128,ft:232,bd:170},Z_imp:{f:'a/mon/z_imp.webp?v=1',n:'Ateş Cini',cx:124,ft:235,bd:195},Z_golem:{f:'a/mon/z_golem.webp?v=1',n:'Lav Golemi',cx:126,ft:230,bd:185},Z_demon:{f:'a/mon/z_demon.webp?v=1',n:'Kızıl İblis Lordu',cx:124,ft:231,bd:216,rows:4,dr:3,sz:70},Z_slime:{f:'a/mon/z_slime.webp?v=1',n:'Şeytan Balçık',cx:127,ft:221,bd:176,rows:4,dr:3,sz:66}};
-const ZBW={1:'Z_slime',2:'Z_demon'};
-const ZWORLD={1:['Z_gob','Z_mush'],2:['Z_imp','Z_golem']},zwd=z=>Math.floor((z-1)/10)+1;
+const ZM={Z_gob:{f:'a/mon/z_gob.webp?v=1',n:'Goblin',cx:128,ft:232,bd:170},Z_mush:{f:'a/mon/z_mush.webp?v=1',n:'Kızgın Mantar',cx:128,ft:232,bd:170},Z_imp:{f:'a/mon/z_imp.webp?v=1',n:'Ateş Cini',cx:124,ft:235,bd:195},Z_golem:{f:'a/mon/z_golem.webp?v=1',n:'Lav Golemi',cx:126,ft:230,bd:185},Z_demon:{f:'a/mon/z_demon.webp?v=1',n:'Kızıl İblis Lordu',cx:124,ft:231,bd:216,rows:4,dr:3,sz:70},Z_yeti:{f:'a/mon/z_yeti.webp?v=1',n:'Kar Yeti Yavrusu',cx:125,ft:229,bd:190},Z_sprite:{f:'a/mon/z_sprite.webp?v=1',n:'Buz Perisi',cx:116,ft:220,bd:195},Z_wolf:{f:'a/mon/z_wolf.webp?v=1',n:'Buz Kurt Kralı',cx:124,ft:222,bd:200,rows:4,dr:3,sz:70},Z_slime:{f:'a/mon/z_slime.webp?v=1',n:'Şeytan Balçık',cx:127,ft:221,bd:176,rows:4,dr:3,sz:66}};
+const ZBW={1:'Z_slime',2:'Z_demon',3:'Z_wolf'};
+const ZWORLD={1:['Z_gob','Z_mush'],2:['Z_imp','Z_golem'],3:['Z_yeti','Z_sprite']},zwd=z=>Math.floor((z-1)/10)+1;
 function drawZ(id,anim,p,x,fy,ih,t,ph){const M=ZM[id],im=M&&img(M.f);if(!im)return false;const cw=im.naturalWidth/4,ch=im.naturalHeight/(M.rows||3),sc=ih/M.bd,dr=M.dr||2;let c=0,r=0;
  if(anim==='atk'){r=1;c=Math.min(3,Math.floor(p*4));}else if(anim==='hurt'){r=dr;c=0;}else if(anim==='die'){r=dr;c=1+Math.min(2,Math.floor(p*3));}else if(anim==='walk'){c=Math.floor(t*8+ph)%4;}else c=Math.floor(t*4.5+ph)%4;
  ctx.save();if(anim==='hurt')ctx.filter='brightness(1.6)';ctx.drawImage(im,c*cw,r*ch,cw,ch,x-M.cx*sc,fy-M.ft*sc,cw*sc,ch*sc);ctx.restore();return true;}
@@ -7473,7 +7473,7 @@ function renderTow(){const N=S.trial.floor,T=trialStats(N),ttk=T.hp/C.dps,surv=C
  <div class="mtools"><button class="back" data-act="tclose2"><span>⮐</span>Geri</button></div>`;}
 
 // ===== Savaş alanı: zorluk/bölüm, boss meydan okuma, çevrimiçi sandık =====
-const DIFFS=[{n:'Normal',c:'#5fd35a'},{n:'Cehennem',c:'#ff7a3d'},{n:'Uçurum',c:'#ff5a5a'},{n:'Boşluk',c:'#b07aff'},{n:'Kıyamet',c:'#ffd700'}];
+const DIFFS=[{n:'Normal',c:'#5fd35a'},{n:'Cehennem',c:'#ff7a3d'},{n:'Buz Diyarı',c:'#7fd8ff'},{n:'Boşluk',c:'#b07aff'},{n:'Kıyamet',c:'#ffd700'}];
 const diffOf=z=>DIFFS[Math.min(DIFFS.length-1,Math.floor((z-1)/10))];
 const chapOf=z=>((z-1)%10)+1;
 const stageLbl=()=>`${diffOf(S.zone).n} ${chapOf(S.zone)}-${S.wave}`;
