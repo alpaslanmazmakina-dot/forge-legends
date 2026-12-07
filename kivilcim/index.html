@@ -3407,7 +3407,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1208</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1209</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -6740,6 +6740,13 @@ function drawBub(t){if(!E||E.state!=='fight'||dun||document.body.classList.conta
  for(let i=BUB.list.length-1;i>=0;i--){const b=BUB.list[i];b.t+=dt;if(b.t>=b.dur){BUB.list.splice(i,1);continue;}
   const q=b.t/b.dur,a=q<.1?q/.1:q>.8?(1-q)/.2:1,pop=q<.12?.7+.3*(q/.12):1,k=KH();ctx.save();ctx.globalAlpha=a;ctx.font='800 '+Math.round(Math.max(11,k*5.6))+'px Lambda,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const tw=ctx.measureText(b.txt).width,pw=tw+k*7,ph=k*10.5,hx=heroX(),ex=enemyX();let bx=b.who==='h'?hx+k*8:ex-k*4;bx=Math.min(Math.max(bx,pw/2+4),W-pw/2-4);const by=groundY()*.57-(b.who==='e'?k*2:0)-Math.sin(b.t*2)*1.2;
   ctx.translate(bx,by);ctx.scale(pop,pop);ctx.fillStyle='#fff6e0';ctx.strokeStyle='#6c5345';ctx.lineWidth=Math.max(1.6,k*.55);ctx.beginPath();ctx.roundRect(-pw/2,-ph/2,pw,ph,ph*.3);ctx.fill();ctx.stroke();ctx.beginPath();const tx=b.who==='h'?-pw*.22:pw*.22;ctx.moveTo(tx-k*1.6,ph/2-1);ctx.lineTo(tx+(b.who==='h'?-k*1:k*1),ph/2+k*3);ctx.lineTo(tx+k*1.6,ph/2-1);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff6e0';ctx.fillRect(tx-k*1.4,ph/2-ctx.lineWidth-.5,k*2.8,ctx.lineWidth+1.5);ctx.fillStyle='#4a3224';ctx.fillText(b.txt,0,1);ctx.restore();}}
+/* v1209 koşma hissi: savaş yokken (düşman yürüyerek gelirken) zemindeki ot/taşlar sola kayar; savaşta yavaşlayıp durur */
+const RUN={x:0,v:0,last:0};
+function drawRun(t){if(dun||document.body.classList.contains('dmode'))return;const now=performance.now()/1000;if(!RUN.last)RUN.last=now;const dt=Math.min(.1,now-RUN.last);RUN.last=now;const moving=!E||E.state!=='fight';RUN.v+=((moving?150:0)-RUN.v)*Math.min(1,dt*(moving?3:6));RUN.x+=RUN.v*dt;if(RUN.v<4)return;const k=KH(),gy=groundY(),sp=64,n=Math.ceil(W/sp)+2,a=Math.min(1,RUN.v/80);ctx.save();ctx.globalAlpha=a*.9;ctx.lineCap='round';
+ for(let i=0;i<n;i++){const idx=Math.floor(RUN.x/sp)+i,off=-(RUN.x%sp),x=off+i*sp+((idx*37)%23),r=((idx*7919)%97)/97,y=gy+k*(3+r*13);
+  if(idx%3===0){ctx.fillStyle='#d8c9a0';ctx.strokeStyle='#8f7d60';ctx.lineWidth=Math.max(1,k*.4);ctx.beginPath();ctx.ellipse(x,y,k*(2.2+r*2),k*(1.1+r*.8),0,0,7);ctx.fill();ctx.stroke();}
+  else{ctx.strokeStyle=idx%2?'#5fae34':'#7cc84a';ctx.lineWidth=Math.max(1.4,k*.7);const h=k*(3+r*3);ctx.beginPath();ctx.moveTo(x-k*1.4,y);ctx.lineTo(x-k*2,y-h);ctx.moveTo(x,y);ctx.lineTo(x,y-h*1.25);ctx.moveTo(x+k*1.4,y);ctx.lineTo(x+k*2,y-h);ctx.stroke();}}
+ ctx.restore();}
 function drawEnemy(t){
  if(!E)return;const x=enemyX(),y=groundY();let k=KH();const sc=E.boss?2.4:1.4;
  if(E.kb>0)E.kb=Math.max(0,E.kb-1/60*5);const kbq=E.kb||0;ctx.save();ctx.translate(x+kbq*KH()*7*(E.boss?2.4:1.3),y-(E.boss?Math.sin(Math.min(1,kbq)*Math.PI)*KH()*12:0));if(E.boss&&kbq>0)ctx.rotate(kbq*.13);
@@ -6886,7 +6893,7 @@ function render(t,dt){
  for(const p of parts){p.life-=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}parts=parts.filter(p=>p.life>0);if(parts.length>400)parts.splice(0,parts.length-400);
  for(const b of BV)b.t+=dt;BV=BV.filter(b=>b.t<b.dur);
  for(const n of nums)n.t+=dt;nums=nums.filter(n=>n.t<1);if(nums.length>40)nums.splice(0,nums.length-40);
- drawBG(t);if(NAR&&document.body.classList.contains('panfs')){parts.length=0;return;}/* v636: sayfa açıkken karakter/dost/canavar çizilmez */drawCrowd(t);drawEnemy(t);try{drawBub(t);}catch(e){}narCloudDrawX(t);
+ drawBG(t);if(NAR&&document.body.classList.contains('panfs')){parts.length=0;return;}/* v636: sayfa açıkken karakter/dost/canavar çizilmez */try{drawRun(t);}catch(e){}drawCrowd(t);drawEnemy(t);try{drawBub(t);}catch(e){}narCloudDrawX(t);
  const k=KH(),palDP=(pk,i,sz)=>{const p=palPos(i),A=palAn[pk];if(!A||!E)return p;const q=Math.min(1,A.t/A.dur);/* 406: dost yerinden vurur (zıplamaz), sadece öne eğilir */let x=p[0]+Math.sin(Math.PI*q)*k*3,y=p[1];if(A.cr&&q<.5)glow(x,y,sz*1.7,hexRgb(A.col),.55+.3*Math.sin(t*30));return [x,y];};const FG=formGet(),hR=FG.h>>1;
  if(!NAR&&S.bird&&S.birds[S.bird])drawBird(S.bird,heroX0()+k*12,groundY()-k*70+slotDY(FG.h),k*7.5,t);
  for(let r=0;r<3;r++){S.palSlots.forEach((pk,i)=>{if(NAR||(FG.ps[i]>>1)!==r)return;const sz=k*(r===0?6.6:7.1),p=palDP(pk,i,sz);drawPal(pk,p[0],p[1],sz,t);});if(r===hR){drawAllies(t);const dy=slotDY(FG.h);ctx.save();ctx.translate(0,dy);drawHero(t);ctx.restore();}}
