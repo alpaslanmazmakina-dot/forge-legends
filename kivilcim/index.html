@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1176</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1178</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4632,7 +4632,7 @@ function spawnEnemy(){
  const mhp=Math.ceil(10*eHP(s)*(boss?7:1));
  if(boss)Q=[];else{const need=Math.max(0,killsNeeded()-S.kills-1);while(Q.length>need)Q.pop();while(Q.length<Math.min(4,need))Q.push({type:zSmall(S.zone),hp:mhp,max:mhp,ph:Math.random()*6,col:B.ec});}
  const bi=(S.zone-1)%5,cyc=Math.floor((S.zone-1)/5);if(S.look!=='elf'&&!boss&&Q.length===0){} let type,hp=mhp;type=boss?zBoss(S.zone):zSmall(S.zone);if(!boss&&Q.length&&killsNeeded()-S.kills>1){const f=Q.shift();type=f.type;hp=Math.max(1,f.hp);}
- E={hp,max:mhp,atk:1.6*eAT(s)*(boss?2.2:1),spd:boss?.65:.8,atkT:boss?.5:.82+Math.random()*.12,state:'enter',et:0,type,boss,flash:0,lunge:-1,ph:Math.random()*6,name:String(type).startsWith('Y_')?ymName(type):(XN[String(type).slice(2)]||(boss?B.boss:ENAMES[type])),col:B.ec,stun:0};
+ E={hp,max:mhp,atk:1.6*eAT(s)*(boss?2.2:1),spd:boss?.65:.8,atkT:boss?.5:.82+Math.random()*.12,state:'enter',et:0,type,boss,flash:0,lunge:-1,ph:Math.random()*6,name:ZM[type]?ZM[type].n:String(type).startsWith('Y_')?ymName(type):(XN[String(type).slice(2)]||(boss?B.boss:ENAMES[type])),col:B.ec,stun:0};
  if(!boss&&String(type).startsWith('Y_')&&stage()>3&&Math.random()<.22){E.swarm=3+(Math.random()<.35?1:0);E.name=ymName(type)+' Sürüsü';E.atkT*=.7;E.atk*=.75;}
  {const A=S.adm||{};if(boss){E.hp*=A.bossHp||1;E.max*=A.bossHp||1;}E.atk*=(A.eAtk||1)*HPK;}
  if(boss){bossT=30;sfx('boss');bossIn=BIN;bossInE=E;}
@@ -6624,7 +6624,14 @@ const DZSM={gold:['N_scorp','N_genie'],seed:['N_mush','N_fox'],lamp:['N_knight',
 const ymSmall=(z,r)=>'Y_'+YS[(((z-1)*2+(r==null?Math.floor(Math.random()*3):r))%20+20)%20],ymBoss=n=>'Y_'+YB[((n-1)%10+10)%10];
 /* v577 bölgeye göre canavar (BIOMES sırası: Orman, Çöl, Buzul, Volkan, Gölge) + sürü dalgaları */
 const ZMON=[['s01','s02','s03','s04','s05','s14','s15'],['s09','s10','s11','s07','s05'],['s12','s13','s18','s04'],['s16','s17','s19','s08'],['s20','s18','s06','s08','s07']],ZBOS=[['b01','b02'],['b04','b03'],['b05','b06'],['b07','b09'],['b08','b10']];
-const zSmall=z=>{const P=ZMON[((z-1)%5+5)%5],c=Math.floor((z-1)/5),n=Math.min(4,P.length);return 'Y_'+P[(c*2+Math.floor(Math.random()*n))%P.length];},zBoss=z=>{const P=ZBOS[((z-1)%5+5)%5];return 'Y_'+P[Math.floor((z-1)/5)%P.length];};
+/* v1177 gercek kareli canavarlar (Z_): 4x3 atlas = idle(4) / saldiri(4) / hasar+olum(4) */
+const ZM={Z_gob:{f:'a/mon/z_gob.webp?v=1',n:'Goblin',cx:128,ft:232,bd:170},Z_mush:{f:'a/mon/z_mush.webp?v=1',n:'Kızgın Mantar',cx:128,ft:232,bd:170},Z_slime:{f:'a/mon/z_slime.webp?v=1',n:'Şeytan Balçık',cx:127,ft:221,bd:176,rows:4,dr:3,sz:66}};
+const ZBW={1:'Z_slime'};
+const ZWORLD={1:['Z_gob','Z_mush']};
+function drawZ(id,anim,p,x,fy,ih,t,ph){const M=ZM[id],im=M&&img(M.f);if(!im)return false;const cw=im.naturalWidth/4,ch=im.naturalHeight/(M.rows||3),sc=ih/M.bd,dr=M.dr||2;let c=0,r=0;
+ if(anim==='atk'){r=1;c=Math.min(3,Math.floor(p*4));}else if(anim==='hurt'){r=dr;c=0;}else if(anim==='die'){r=dr;c=1+Math.min(2,Math.floor(p*3));}else if(anim==='walk'){c=Math.floor(t*8+ph)%4;}else c=Math.floor(t*4.5+ph)%4;
+ ctx.save();if(anim==='hurt')ctx.filter='brightness(1.6)';ctx.drawImage(im,c*cw,r*ch,cw,ch,x-M.cx*sc,fy-M.ft*sc,cw*sc,ch*sc);ctx.restore();return true;}
+const zSmall=z=>{if(ZWORLD[z]){const a=ZWORLD[z];return a[Math.floor(Math.random()*a.length)];}const P=ZMON[((z-1)%5+5)%5],c=Math.floor((z-1)/5),n=Math.min(4,P.length);return 'Y_'+P[(c*2+Math.floor(Math.random()*n))%P.length];},zBoss=z=>{if(ZBW[z])return ZBW[z];const P=ZBOS[((z-1)%5+5)%5];return 'Y_'+P[Math.floor((z-1)/5)%P.length];};
 /* v578 LoM ölçüleri: normal canavar kahramanın ~%75'i (yol haritasında 27, zindanda eski 38), dost ~%65 */
 const YSM=()=>dun?38:30;
 /* v580 uzun telefonlarda savaş alanı yüksek olunca (H büyük) hasar yazıları/efektler bölüm adının üstüne çıkıyordu: yükseklik ofsetleri HH() ile karakter boyuna bağlandı */
@@ -6642,6 +6649,7 @@ const XNF=['n06','b02','b08','e09','e10','b04'];
 function drawEnemyShape(e,k,t){if(e.swarm&&!e._sw&&String(e.type).startsWith('Y_')){const n=e.swarm,al=e.state==='dead'?1:Math.max(1,Math.min(n,Math.ceil(n*Math.max(0,e.hp)/(e.max||1))));
   if(e._al!=null&&al<e._al&&e.state!=='dead'){try{burstAt(enemyX()+k*SWOF[al][0],groundY()-k*10,10,'#ffffff',90);sfx('hit');}catch(_){}}e._al=al;
   const ord=[3,2,1,0];for(const i of ord){if(i>=al)continue;ctx.save();ctx.translate(k*SWOF[i][0],k*SWOF[i][1]);drawEnemyShape({...e,_sw:1,swarm:0,ph:(e.ph||0)+i*1.7,lunge:e.lunge>=0?Math.max(0,Math.min(1,e.lunge*1.25-i*.08)):-1},k*.7,t);ctx.restore();}return;}
+ if(ZM[e.type]&&drawZ(e.type,e.state==='dead'?'die':e.lunge>=0?'atk':e.flash>0?'hurt':e.state==='enter'?'walk':'idle',e.state==='dead'?Math.min(1,(e.et||0)/.45):e.lunge>=0?e.lunge:0,0,0,k*(e.boss?(ZM[e.type].sz||82)*.41:26),t,e.ph||0))return;
  if(String(e.type).startsWith('Y_')&&drawYAt(String(e.type).slice(2),e.state==='dead'?'die':e.lunge>=0?'atk':e.flash>0?'hurt':e.state==='enter'?'walk':'idle',e.state==='dead'?Math.min(1,(e.et||0)/.45):e.lunge>=0?e.lunge:0,0,0,k*(String(e.type)[2]==='b'?34:26),false,false))return;
  if(LM[e.type]){const im=img('a/m/'+LM[e.type]+'.png');if(im){const ph=e.ph||0;let fi;if(e.lunge>=0)fi=12+Math.min(3,Math.floor(e.lunge*4));else if(e.state==='enter')fi=4+Math.floor(ph*10)%8;else fi=Math.floor(ph*5)%4;
   const H2=k*(LMH[e.type]||40),lift=e.type==='L_cave_bat'?k*10:e.type==='L_ghost_wisp'?k*6+Math.sin(ph*3)*k:0;const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;ctx.save();ctx.scale(-1,1);ctx.drawImage(im,(fi%4)*64,Math.floor(fi/4)*64,64,64,-H2/2,-H2-lift+k*2,H2,H2);ctx.restore();ctx.imageSmoothingEnabled=sm;return;}}
@@ -6708,6 +6716,8 @@ function drawEnemy(t){
  if(E.kb>0)E.kb=Math.max(0,E.kb-1/60*5);ctx.save();ctx.translate(x+(E.kb||0)*KH()*7,y);
  if(E.type==='DRG'){const im=img('a/mn/b16.webp?v=2');if(im&&im.complete&&im.naturalWidth){const cw=im.naturalWidth/4,ch=im.naturalWidth*402/825/2,cyc=t%3.2,atk=cyc>2.3,fi=atk?Math.min(3,Math.floor((cyc-2.3)/.9*4)):Math.floor(t*5)%4,hh=k*156,ww=hh*cw/ch;ctx.translate(Math.min(ww*.2,W-x-ww*.36),0);glow(0,-hh*.45,hh*.6,'120,200,255',.08+.04*Math.sin(t*3));ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,0,ww*.4,k*5,0,0,7);ctx.fill();if(E.flash>0)ctx.filter='brightness(1.2)';ctx.drawImage(im,fi*cw,(atk?1:0)*ch,cw,ch,-ww*.5,-hh*(197/201),ww,hh);ctx.filter='none';ctx.restore();return;}}
  if(String(E.type).startsWith('DZ_')||String(E.type).startsWith('DZS_')){const sm=String(E.type).startsWith('DZS_'),zi=sm?['a/atl/dzs.webp?v=5',DZS_ROW[String(E.type).slice(4)]||0,11,.9]:DZI(String(E.type).slice(3)),im=img(zi[0]);if(im&&im.complete&&im.naturalWidth){const r=zi[1],cw=im.naturalWidth/5,ch=im.naturalHeight/zi[2];let fi=0;if(E.lunge>=0){if(E._lf==null){E._ln=(E._ln||0)+1;E._lf=2+E._ln%2;}fi=E.lunge<.35?2:E.lunge<.72?3:1;}else{E._lf=null;fi=Math.sin(t*2.2+(E.ph||0))>0?1:0;}if(E.flash>0&&E.lunge<0&&E.state!=='dead')fi=4;const ww=k*84*307/256*(sm?.62:E.type==='DZ_lamp'?1.28:1),hh=ww*ch/cw,bob=E.state==='dead'?0:Math.sin(t*3+(E.ph||0))*k*1.2;ctx.translate(Math.min(0,W-x-ww*.42),0);glow(0,-hh*.4,hh*.55,E.rage?'255,60,40':hexRgb(E.col),(E.rage?.38:.2)+.08*Math.sin(t*4));ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,0,ww*.3,k*4,0,0,7);ctx.fill();if(E.state==='dead')ctx.globalAlpha=Math.max(0,1-(E.et||0)/.45);if(E.flash>0)ctx.filter=fi===4?'brightness(1.25)':NAR?'brightness(2.6) saturate(.25)':'brightness(1.5)';if(E.rage&&E.flash<=0)ctx.filter='saturate(1.5) sepia(.35) hue-rotate(-25deg) brightness('+(1+.12*Math.sin(t*10))+')';ctx.scale(-1,1);ctx.drawImage(im,fi*cw,r*ch,cw,ch,-ww*.5+(E.rage&&E.state!=='dead'?Math.sin(t*40)*k*.5:0),-hh*zi[3]+bob,ww,hh);ctx.filter='none';ctx.restore();return;}}
+ if(ZM[E.type]&&img(ZM[E.type].f)){const ih=k*(E.boss?(ZM[E.type].sz||82):YSM());if(E.boss)glow(0,-ih*.45,ih*.7,'255,60,80',.22+.08*Math.sin(t*4));ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,0,ih*.36,ih*.065,0,0,7);ctx.fill();if(E.state==='dead')ctx.globalAlpha=Math.max(0,1-Math.max(0,E.et/.45-.8)*4);
+  drawZ(E.type,E.state==='dead'?'die':E.lunge>=0?'atk':E.flash>0?'hurt':E.state==='enter'?'walk':'idle',E.state==='dead'?Math.min(1,E.et/.45):E.lunge>=0?E.lunge:0,0,0,ih,t,E.ph||0);ctx.restore();return;}
  if(String(E.type).startsWith('Y_')&&YM[String(E.type).slice(2)]&&img('a/atl/ym.webp?v=3')){const id=String(E.type).slice(2),ih=k*(E.boss?82:YSM());if(E.boss)glow(0,-ih*.45,ih*.7,E.dungeon?hexRgb(E.col):'255,60,80',.22+.08*Math.sin(t*4));if(E.swarm&&!E.boss){const n=E.swarm,al=E.state==='dead'?1:Math.max(1,Math.min(n,Math.ceil(n*Math.max(0,E.hp)/(E.max||1)))),sh=ih*.72;
    if(E._al!=null&&al<E._al&&E.state!=='dead'){try{burstAt(x+k*SWOF[al][0],groundY()-k*10,12,'#ffffff',90);}catch(_){}}E._al=al;
    if(E.state==='dead')ctx.globalAlpha=Math.max(0,1-Math.max(0,E.et/.45-.7)*3);
