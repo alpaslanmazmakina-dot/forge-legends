@@ -2503,6 +2503,10 @@ body:not(.dmode) #panel.homep .biglamp .lgem.lgemc b{transform:none!important;co
 .biglamp .forge .fflash{display:none!important}
 /* v1191 BÜYÜ KİTABI: örs yerine kürsü üstünde kitap; vuruşta kitap zıplar, küre nadirlik renginde parlar */
 .biglamp .forge .ham{display:none!important}
+/* v1192 sayfa çevirme: her basışta sağ sayfa kitap sırtından sola devrilir */
+.biglamp .forge .pg{position:absolute;left:51%;top:27%;width:32%;height:31%;transform-origin:0 50%;transform:perspective(160px) rotate(-7deg) rotateY(0);opacity:0;border-radius:2px 8px 8px 2px;background:radial-gradient(circle at 50% 50%,#fff3b0 0 18%,transparent 19%),linear-gradient(100deg,#e9c46a,#fff1b8 40%,#f6d57a);box-shadow:0 0 0 1.5px #b9852a inset,0 2px 4px #0005;z-index:3;backface-visibility:visible}
+.biglamp .forge.hit .pg{animation:fpg .5s ease-in-out var(--fd,0s)}
+@keyframes fpg{0%{opacity:1;transform:perspective(160px) rotate(-7deg) rotateY(0);filter:brightness(1)}50%{opacity:1;transform:perspective(160px) rotate(-7deg) rotateY(-90deg);filter:brightness(1.25) drop-shadow(0 0 6px var(--rc))}100%{opacity:1;transform:perspective(160px) rotate(-7deg) rotateY(-178deg);filter:brightness(.9)}99.9%{opacity:1}100.01%{opacity:0}}
 .biglamp .forge::before{left:50%!important;top:25%!important;background:radial-gradient(#ffd06a99,#ff9a2a33 42%,transparent 70%)!important}
 .biglamp .forge.hit .fanv{animation:fanb .62s var(--fd,0s)!important}
 @keyframes fanb{0%{transform:none}14%{transform:translateY(2px) scale(1.03,.96)}40%{transform:translateY(-7px) scale(.98,1.05)}47%{transform:translateY(-3px) scale(1.07);filter:drop-shadow(0 3px 0 #0004) drop-shadow(0 0 12px var(--rc)) brightness(1.3)}64%{transform:none;filter:drop-shadow(0 3px 0 #0004)}100%{transform:none}}
@@ -3410,7 +3414,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1191</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1192</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4908,14 +4912,10 @@ function autoFly(it,eq,bag){if(tab!=='home'||ovOpen())return;const L=$('.biglamp
  d.innerHTML=`${itemImg(it,30)}<i>${eq?'Kuşanıldı':bag==='ask'?'Daha iyi!':'+'+fmt(sellVal(it))+'<img class="gcn" src="a/i/gold.png" alt=""> +'+fmt(sellXp(it))+' TP'}</i>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 /* v585 ÖRS: örs yerine örs + çekiç. Vuruş .42 sn; panel yeniden çizilse de sürsün diye --fd (negatif gecikme). Kıvılcım/parlama rengi = eşyanın nadirlik rengi */
 let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<img class="fanv" src="a/ref/kitap.webp?v=1" alt="">';
-function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
+function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="pg"></div><div class="fflash"></div></div>`;}
 const FORGE_STAR='<svg viewBox="-50 -50 100 100"><path d="M0-50L7-12 36-36 12-7 50 0 12 7 36 36 7 12 0 50-7 12-36 36-12 7-50 0-12-7-36-36-7-12z" fill="currentColor"/><path d="M0-30L5-8 22-22 8-5 30 0 8 5 22 22 5 8 0 30-5 8-22 22-8 5-30 0-8-5-22-22-5-8z" fill="#fff"/></svg>';
 function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');
- const r=F.getBoundingClientRect(),d=document.createElement('div'),D=.27;d.className='fsp';d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.25)+'px';const rr=it?it.r:0;d.style.setProperty('--rc',rr?forgeC:'#ffc24a');d.style.setProperty('--D',D+'s');const sc=(1+rr*.1).toFixed(2),rnd=Math.random;
- let h='';
- const KC=k=>rr>=2&&k%3===0?`--kc:${forgeC};`:'';const N=Math.min(40,18+rr*3);for(let k=0;k<N;k++){const a=-(4+172*(k+rnd())/N),R=50+rnd()*(60+rr*10);h+=`<i class="fk" style="${KC(k)}--a:${a.toFixed(0)}deg;--d:${R.toFixed(0)}px;--l:${(14+rnd()*20).toFixed(0)}px;--t:${rnd()<.35?3.5:2.2}px;animation-delay:${(D+rnd()*.04).toFixed(2)}s"></i>`;}
- const M=Math.min(26,10+rr*2);for(let k=0;k<M;k++){const a=-Math.PI*(.06+.88*rnd()),R=30+rnd()*(46+rr*8);h+=`<i class="fe" style="${KC(k+1)}--s:${(3.5+rnd()*3.5).toFixed(1)}px;--dx:${(Math.cos(a)*R).toFixed(0)}px;--dy:${(Math.sin(a)*R).toFixed(0)}px;--fy:${(26+rnd()*34).toFixed(0)}px;animation-delay:${(D+.01+rnd()*.06).toFixed(2)}s"></i>`;}
- d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1300);}catch(e){}}
+ }catch(e){}}
 function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,d=document.createElement('div');d.className='lsmk'+(it.r>=5?' hi':'');d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.28)+'px';const cc=c;d.style.setProperty('--rc',cc);d.style.setProperty('--rg',R.g||c);
  d.innerHTML=`<svg class="ltail" viewBox="0 0 120 120"><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".75"/><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="lswirl"></div><div class="lcloud"><i></i><i></i><i></i><i></i></div><div class="lstr"></div><div class="litem">${itemImg(it,58)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
 let spT=0,spAcc=[0,0];
