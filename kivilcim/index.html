@@ -1523,7 +1523,7 @@ body:not(.dmode) #panel:not(.homep){padding-top:10px}
 .arrv{margin-top:4px;padding:3px 10px;border-radius:8px;border:2px solid #7a1a10;background:linear-gradient(#ff7a5a,#d03a2a);color:#fff;font-weight:900;font-size:11px;font-family:inherit;cursor:pointer;box-shadow:0 2px 0 #7a1a10}
 .arrv:disabled{filter:grayscale(.8);opacity:.6}
 
-#techv .mtools{display:none!important}
+#techv .mtools{display:none!important}#statv .mtools{visibility:hidden!important}
 body:has(#farmv[style*="flex"]) #thumbX,body:has(#minev[style*="flex"]) #thumbX{display:none!important}
 #thumbX{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;border:3px solid #ffe08a;background:radial-gradient(#e85a4a,#9a1a14);color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #5a0a0a,0 6px 14px #0008;touch-action:manipulation}
 #thumbX span{font-size:24px;font-weight:900;line-height:1;text-shadow:0 2px 0 #5a0a0a}#thumbX small{font-size:9.5px;font-weight:900}
@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1140</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1141</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7411,7 +7411,7 @@ function renderStat(){const L=S.statLv||1,c=statCost();
  <div class="slines">${[0,1,2,3].map(i=>{const o=S.statue[i];const gi=o?(o.g!=null?o.g:Math.min(7,o.t*2)):0,g=o?GRD[gi]:null;return `<div class="sline ${S.statLock[i]?'lkd':''} ${o&&gi>=4?'hi':''}" style="--d:${i*60}ms">${o?`<i class="pa grd2" style="--x:${gi%4};--y:${gi>>2}"><s class="g${g.n.length}">${g.n}</s></i><b>${RSN[o.k]}</b><em>+%${o.v}${o.q!=null?` <small style="opacity:.75">(${o.q}%)</small>`:''}</em>`:'<b class="semp">✦ Boş kutsama — dua et</b>'}<button class="lk ${S.statLock[i]?'on':''}" data-act="slock" data-i="${i}"><i class="pa" style="--x:${S.statLock[i]?0:1};--y:2"></i></button></div>`;}).join('')}</div>
  ${statSetHtml()}<div class="sodds">${GRD.map((g,i)=>`<span style="color:${g.c}">${g.n}</span>`).join(' ')} · Heykel seviyesi arttıkça yüksek notlar daha sık çıkar</div>
  <div style="padding:8px 12px"><button class="btn gold big" data-act="pray2" style="width:100%"><i class="pa phand" style="--x:2;--y:2"></i>Dua et · ${c} <i class="ia adi" style="--n:0"></i> adak</button><div style="display:flex;gap:6px;margin-top:6px"><button class="btn gold" data-act="pray10" style="flex:1" ${(S.offer||0)<c*10?'disabled':''}>Dua ×10 · ${c*10} <i class="ia adi" style="--n:0"></i></button><button id="sabtn" class="btn sabtn ${SAT?'run':''}" data-act="${SAT?'sastop':'saopen'}" style="flex:1">${SAT?'■ Durdur <small>('+satN+' dua)</small>':'⚙️ Oto Dua'}</button></div>${(()=>{const a=saCfg();return `<div class="sainfo">🎯 Arıyor: <b>${a.ks.length?a.ks.map(k=>RSN[k]).join(', '):'Herhangi'}</b> · en az <b>${GRD[a.g].n}</b> · ${a.set?'💠 set (4 satır)':a.n+' satır'}${a.lock?' · 🔒':''}</div>`})()}<div class="sofr"><span><i class="ia adi" style="--n:0"></i> Adak <b>${fmt(S.offer||0)}</b></span><span>🌾 Çiftlikte hasat ederek biriktir</span></div></div>
- <div class="mtools"><button data-act="sgofarm"><span><b class="ia" style="--n:2;width:34px;height:34px"></b></span>Çiftlik</button><button class="back" data-act="sclose"><span>⮐</span>Geri</button></div>`;}
+ <div class="mtools"><button class="back" data-act="sclose"><span>⮐</span>Geri</button></div>`;}
 // ===== Ruh Kulesi =====
 let towOpen=false;
 const STIER=[{n:'Mavi',c:'#4a9ad8'},{n:'Sarı',c:'#e8b020'},{n:'Kırmızı',c:'#d83a3a'},{n:'Pembe',c:'#ff6ac8'}];
