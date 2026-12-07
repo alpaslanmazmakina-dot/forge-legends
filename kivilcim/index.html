@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1160</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1161</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -8133,7 +8133,7 @@ function renderPanel(){bagSync();
   const G2=(t,L)=>`<div class="hsg"><div class="hsgt">${t}</div>${L.map(([a,b])=>`<div class="hsr"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
   h+=`<div class="stban">${PTI(VC()||'start',VE())}<div><b>${clsName()}</b><small>Seviye ${S.level}${S.cls?' · '+CLASSES[S.cls].n:' · Çırak'}</small><span>Güç ${fmt(pwr())}</span></div></div>${heroStatsHTML()}<div class="hsbox" style="margin-top:8px">${G2('📈 Oyun istatistikleri',[['Altın / sn (ortalama)',fmt(S.rate)],['En uzak dalga',S.best],['Öldürülen düşman',fmt(S.stats.kills)],['Yenilen boss',S.stats.bosses],['Örs vuruşu',fmt(S.stats.rubs)],['Efsanevi+ eşya',S.stats.legend],['Yenilgi',S.stats.deaths],['Yeniden doğuş',S.stats.prestiges],['Oyun süresi',fmtTime(S.stats.play)]])}</div>`;
  }
- {const oc0=document.getElementById('ocChest');if(oc0&&p.contains(oc0)){oc0.classList.remove('ocLa');(document.querySelector('.sidecol.R')||document.body).prepend(oc0);}}p.innerHTML=gemify(h);try{const gl=p.querySelector('.ggrid .gl');if(gl&&NAR&&tab==='home'){const d=document.createElement('div');d.className='gs glk';d.dataset.act='glk';d.innerHTML='<span>🔒</span>';const oc=document.getElementById('ocChest'),la=p.querySelector('.lamparea');if(oc&&la){oc.classList.add('ocLa');la.appendChild(oc);}gl.appendChild(d);}}catch(e){}if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
+ {const oc0=document.getElementById('ocChest');if(oc0&&p.contains(oc0)){oc0.classList.remove('ocLa');(document.querySelector('.sidecol.R')||document.body).prepend(oc0);}}p.innerHTML=gemify(h);try{const gl=p.querySelector('.ggrid .gl');if(gl&&NAR&&tab==='home'){const d=document.createElement('div');d.className='gs glk';d.dataset.act='glk';d.innerHTML='<span>🔒</span>';const es=p.querySelector('.ggrid .gr [data-k="pal:art"]'),gr0=p.querySelector('.ggrid .gr');if(es&&gr0){es.classList.add('eswide');gl.appendChild(es);d.style.display='none';const e2=document.createElement('div');e2.className='gs glk glk1';e2.dataset.act='glk';e2.innerHTML='<span>🔒</span>';gr0.appendChild(e2);}const oc=document.getElementById('ocChest'),la=p.querySelector('.lamparea');if(oc&&la){oc.classList.add('ocLa');la.appendChild(oc);}gl.appendChild(d);}}catch(e){}if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
 }
 let wipeC=0,lastStage='',advSig='';
 function updateUI(){
@@ -8589,6 +8589,8 @@ html body #ava::before{display:none!important}
 html body #ava img{opacity:1!important;position:absolute;left:-7px;top:-3px;width:60px!important;height:60px!important;border-radius:0!important;image-rendering:auto!important;object-fit:cover!important;clip-path:inset(4px 7px 10px 7px round 11px)}
 html body #ava{overflow:visible!important}
 html body #ava .dot{top:-5px!important;right:-5px!important}
+
+html body:not(.dmode) #panel.homep .ggrid .gl .gs.gref.eswide{grid-column:3 / span 2!important;grid-row:3!important;width:calc(var(--gsz)*2 + var(--gcg))!important;height:var(--gsz)!important;background-size:auto 78%!important;background-repeat:no-repeat!important;background-position:center!important}
 </style>
 
 </body>
