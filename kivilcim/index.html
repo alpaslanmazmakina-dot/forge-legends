@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1149</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1150</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -8131,7 +8131,7 @@ function renderPanel(){bagSync();
   const G2=(t,L)=>`<div class="hsg"><div class="hsgt">${t}</div>${L.map(([a,b])=>`<div class="hsr"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
   h+=`<div class="stban">${PTI(VC()||'start',VE())}<div><b>${clsName()}</b><small>Seviye ${S.level}${S.cls?' · '+CLASSES[S.cls].n:' · Çırak'}</small><span>Güç ${fmt(pwr())}</span></div></div>${heroStatsHTML()}<div class="hsbox" style="margin-top:8px">${G2('📈 Oyun istatistikleri',[['Altın / sn (ortalama)',fmt(S.rate)],['En uzak dalga',S.best],['Öldürülen düşman',fmt(S.stats.kills)],['Yenilen boss',S.stats.bosses],['Örs vuruşu',fmt(S.stats.rubs)],['Efsanevi+ eşya',S.stats.legend],['Yenilgi',S.stats.deaths],['Yeniden doğuş',S.stats.prestiges],['Oyun süresi',fmtTime(S.stats.play)]])}</div>`;
  }
- p.innerHTML=gemify(h);try{const gl=p.querySelector('.ggrid .gl');if(gl&&NAR&&tab==='home'){const d=document.createElement('div');d.className='gs glk';d.dataset.act='glk';d.innerHTML='<span>🔒</span>';gl.appendChild(d);const gr=p.querySelector('.ggrid .gr');if(gr)for(let i=0;i<2;i++){const e=document.createElement('div');e.className='gs glk glk1';e.dataset.act='glk';e.innerHTML='<span>🔒</span>';gr.appendChild(e);}}}catch(e){}if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
+ p.innerHTML=gemify(h);try{const gl=p.querySelector('.ggrid .gl');if(gl&&NAR&&tab==='home'){const d=document.createElement('div');d.className='gs glk';d.dataset.act='glk';d.innerHTML='<span>🔒</span>';gl.appendChild(d);}}catch(e){}if(tab==='man'&&manSec!=='map'){let cur='farm';for(const ch of [...p.children]){const tx=ch.textContent||'';if(ch.matches('.hd')&&tx.includes('Maden'))cur='mine';else if(ch.matches('.sec')&&tx.includes('Teknoloji Parkı'))cur='tech';else if(ch.matches('.row.locked')&&tx.includes('Maden'))cur='mine';if(ch.matches('button[data-k=map]'))continue;if(cur!==manSec)ch.style.display='none';}}previews(p,glob);layoutFit();
 }
 let wipeC=0,lastStage='',advSig='';
 function updateUI(){
@@ -8570,7 +8570,6 @@ html body:not(.dmode) #panel.homep .ggrid{margin-top:14px!important}html body:no
 html body:not(.dmode):has(#panel.homep) #sceneWrap{flex:1 1 0!important;min-height:150px}html body:not(.dmode):has(#panel.homep) #scene{height:100%!important}html body:not(.dmode) #panel.homep{flex:0 0 auto!important}
 
 html body:not(.dmode) #panel.homep .ggrid .gr .gs.glk1{grid-column:auto!important;grid-row:auto!important;width:var(--gsz)!important;height:var(--gsz)!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:8px!important;border:3px solid #8a5528!important;background:linear-gradient(#b8a58a,#9c8868)!important;box-shadow:0 2px 0 #4e2c10,inset 0 0 0 2px #fff4!important;cursor:pointer}
-@media(max-height:800px){html body:not(.dmode) #panel.homep,html body:not(.dmode) #panel.homep .ggrid{--gsz:calc(var(--u)*.098)!important;--gcg:calc(var(--u)*.026)}html body:not(.dmode) #panel.homep .ggrid{padding-top:6px!important;padding-bottom:4px!important}html body:not(.dmode) #panel.homep .ggrid .gl,html body:not(.dmode) #panel.homep .ggrid .gr{row-gap:calc(var(--u)*.012)!important}}
 html body:not(.dmode) #panel.homep .skbar{background:none!important;box-shadow:none!important}html body:not(.dmode) #panel.homep{margin-top:-30px!important}
 </style>
 
