@@ -2419,7 +2419,7 @@ body.advfs:not(.dmode) #scene{height:0!important}
 body:not(.dmode) #panel.homep{justify-content:space-between!important}
 /* v582 ana panel LoM oranları: kutu = genişliğin %11.4'ü, sütun aralığı %3.9 (sol 4 sütun panele yayılır, ortada boşluk kalmaz); örs alanı: tam genişlik koyu raf, örs kaidede, görev kutusu sola yapışık */
 body:not(.dmode) #panel.homep{--u:min(100vw,480px);--gsz:calc(var(--u)*.122)!important;--gcg:calc(var(--u)*.03)}
-body:not(.dmode) #panel.homep .ggrid{--gsz:calc(var(--u)*.122)!important;margin:0 -10px!important;width:calc(100% + 20px)!important;max-width:none!important;padding:10px calc(var(--u)*.042) 26px!important;gap:0!important;justify-content:space-between!important;box-sizing:border-box!important}
+body:not(.dmode) #panel.homep .ggrid{--gsz:calc(var(--u)*.122)!important;margin:0 -10px!important;width:calc(100% + 20px)!important;max-width:none!important;padding:10px calc(var(--u)*.042) 6px!important;gap:0!important;justify-content:space-between!important;box-sizing:border-box!important}
 body:not(.dmode) #panel.homep .ggrid .gl{grid-template-columns:repeat(4,var(--gsz))!important;column-gap:var(--gcg)!important;row-gap:calc(var(--u)*.022)!important}
 body:not(.dmode) #panel.homep .ggrid .gr{grid-template-columns:repeat(2,var(--gsz))!important;column-gap:var(--gcg)!important;row-gap:calc(var(--u)*.025)!important;padding-left:calc(var(--u)*.036)!important}
 body:not(.dmode) #panel.homep .ggrid .gs{width:var(--gsz)!important;height:var(--gsz)!important}
@@ -2433,7 +2433,7 @@ body:not(.dmode) #panel.homep .lamparea .biglamp::before{content:'';position:abs
 body:not(.dmode) #panel.homep .lamparea .biglamp>img{position:relative;z-index:1}
 body:not(.dmode) #panel.homep .lamparea .biglamp>span{z-index:2}
 body:not(.dmode) #panel.homep .lamparea .lround{justify-self:end!important;align-self:end!important;margin-bottom:1px}
-@media(max-height:760px){body:not(.dmode) #panel.homep .ggrid{padding-top:5px!important;padding-bottom:30px!important}body:not(.dmode) #panel.homep .ggrid .gl,body:not(.dmode) #panel.homep .ggrid .gr{row-gap:calc(var(--u)*.012)!important}body:not(.dmode) #panel.homep .lamparea{margin-top:-22px!important}body:not(.dmode) #panel.homep .lamparea .biglamp{width:96px!important;height:92px!important}body:not(.dmode) #panel.homep .lamparea .biglamp img{width:88px!important;height:88px!important;margin-top:-14px!important}}
+@media(max-height:760px){body:not(.dmode) #panel.homep .ggrid{padding-top:5px!important;padding-bottom:8px!important}body:not(.dmode) #panel.homep .ggrid .gl,body:not(.dmode) #panel.homep .ggrid .gr{row-gap:calc(var(--u)*.012)!important}body:not(.dmode) #panel.homep .lamparea{margin-top:-22px!important}body:not(.dmode) #panel.homep .lamparea .biglamp{width:96px!important;height:92px!important}body:not(.dmode) #panel.homep .lamparea .biglamp img{width:88px!important;height:88px!important;margin-top:-14px!important}}
 /* v583 örs yanı: üstte Kanat + Sınıf, altta (rafta) Oto; Dua Heykeli buradan kalktı (Malikâne'de) */
 .lround .loto{grid-column:1/-1;justify-self:center}
 /* v584 Kanat + Sınıf sağ ızgarada Eser'in üstünde kutu olarak (sağ 4 sıra); sol 3 sıra aynı yüksekliğe yayılır; örs yanında yalnız Oto */
@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1145</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1146</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -8566,6 +8566,7 @@ html body #tutHand:not(.up) b{top:calc(var(--hh,30px) + 56px)!important;left:0!i
 
 html body:not(.dmode) #panel.homep .ggrid .gl .gs.glk{grid-column:3 / span 2!important;grid-row:3!important;width:calc(var(--gsz)*2 + var(--gcg))!important;height:var(--gsz)!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:8px!important;border:3px solid #8a5528!important;background:linear-gradient(#b8a58a,#9c8868)!important;box-shadow:0 2px 0 #4e2c10,inset 0 0 0 2px #fff4!important;cursor:pointer}
 .gs.glk span{font-size:calc(var(--gsz)*.5);filter:drop-shadow(0 2px 0 #0006);opacity:.9}
+html body:not(.dmode) #panel.homep .ggrid{margin-top:auto!important}html body:not(.dmode) #panel.homep .lamparea{margin-top:0!important}
 </style>
 
 </body>
