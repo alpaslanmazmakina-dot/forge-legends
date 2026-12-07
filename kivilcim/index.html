@@ -1523,6 +1523,7 @@ body:not(.dmode) #panel:not(.homep){padding-top:10px}
 .arrv{margin-top:4px;padding:3px 10px;border-radius:8px;border:2px solid #7a1a10;background:linear-gradient(#ff7a5a,#d03a2a);color:#fff;font-weight:900;font-size:11px;font-family:inherit;cursor:pointer;box-shadow:0 2px 0 #7a1a10}
 .arrv:disabled{filter:grayscale(.8);opacity:.6}
 
+#techv .mtools{display:none!important}
 body:has(#farmv[style*="flex"]) #thumbX,body:has(#minev[style*="flex"]) #thumbX{display:none!important}
 #thumbX{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;border:3px solid #ffe08a;background:radial-gradient(#e85a4a,#9a1a14);color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #5a0a0a,0 6px 14px #0008;touch-action:manipulation}
 #thumbX span{font-size:24px;font-weight:900;line-height:1;text-shadow:0 2px 0 #5a0a0a}#thumbX small{font-size:9.5px;font-weight:900}
@@ -3402,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1139</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1140</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7358,7 +7359,7 @@ function renderTech(){const r=S.tech.res,rt=r&&TECH.find(x=>x.k===r.k),rem=r?Mat
  <div class="tres">${r?`<div class="trin"><span style="font-size:24px">${rt.i}</span><div style="flex:1"><b>${rt.n} → Sv.${tL(r.k)+1}</b><div class="qbar"><i id="tbar" style="width:${(1-rem*1000/r.dur/1000)*100}%"></i></div><small id="ttxt">${fmtTime(rem)} kaldı</small></div><div style="display:flex;flex-direction:column;gap:3px"><button class="btn gold sm" data-act="tspeed" ${S.coupons<1?'disabled':''}>⏱️ Kupon (${S.coupons})</button><button class="btn sm" data-act="tgem">💎 ${Math.max(1,Math.ceil(rem/60/6))} ile bitir</button></div></div>`:'<div class="trin" style="justify-content:center;color:#e8cfa0">Araştırma yok — bir düğüme dokun</div>'}</div>
  <div class="ttree"><svg class="tlines" id="tlines"></svg>${TTIER.map((row,i)=>`<div class="trow">${row.map(node).join('')}</div>`).join('')}</div>
  <div class="tleg"><span><i style="background:#d8584a"></i> Savaş gücü</span><span><i style="background:#4a8ad8"></i> Maden & araştırma</span></div>
- <div class="mtools"><button data-act="tgomine"><span><img src="a/i/cr_ore.png" style="width:30px;border-radius:6px"></span>Maden</button><button class="back" data-act="tclose"><span>⮐</span>Geri</button></div>`;
+ <div class="mtools"><button class="back" data-act="tclose"><span>⮐</span>Geri</button></div>`;
  requestAnimationFrame(drawTechLines);}
 function drawTechLines(){const sv=$('#tlines');if(!sv)return;const box=sv.parentElement.getBoundingClientRect();let h='';for(const t of TECH){if(!t.req)continue;const a=$('#tn_'+t.req[0]),b=$('#tn_'+t.k);if(!a||!b)continue;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();const x1=A.left+A.width/2-box.left,y1=A.bottom-box.top,x2=B.left+B.width/2-box.left,y2=B.top-box.top;const ok=tL(t.req[0])>=t.req[1];h+=`<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}" stroke="${ok?'#ffd25a':'#7a5a3a'}" stroke-width="3" fill="none" stroke-dasharray="${ok?'0':'5 5'}"/>`;}sv.innerHTML=h;}
 function techInfo(k){const t=TECH.find(x=>x.k===k),l=tL(k),lock=t.req&&tL(t.req[0])<t.req[1],mx=l>=t.max,c=techCost(t,l),rq=t.req&&TECH.find(x=>x.k===t.req[0]);
