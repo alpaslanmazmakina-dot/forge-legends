@@ -2503,16 +2503,24 @@ body:not(.dmode) #panel.homep .biglamp .lgem.lgemc b{transform:none!important;co
 .biglamp .forge .fflash{display:none!important}
 /* v1191 BÜYÜ KİTABI: örs yerine kürsü üstünde kitap; vuruşta kitap zıplar, küre nadirlik renginde parlar */
 .biglamp .forge .ham{display:none!important}
-/* v1193 sayfa çevirme: GPT'nin 4 karelik kitap şeridi; her basışta sayfa değişir */
-.biglamp .forge .fanv{aspect-ratio:300/334}
-.biglamp .forge .fbk{display:block;width:100%;height:100%;background:url(a/ref/kitap_sayfa.webp?v=1) 0 0/400% 100% no-repeat}
-.biglamp .forge.hit .fbk{animation:fbk .62s steps(1,end) var(--fd,0s)}
-@keyframes fbk{0%{background-position:0 0}12%{background-position:33.333% 0}26%{background-position:66.667% 0}40%,88%{background-position:100% 0}89%,100%{background-position:0 0}}
 .biglamp .forge::before{left:50%!important;top:25%!important;background:radial-gradient(#ffd06a99,#ff9a2a33 42%,transparent 70%)!important}
-.biglamp .forge.hit .fanv{animation:fanb .62s var(--fd,0s)!important}
-@keyframes fanb{0%{transform:none}14%{transform:translateY(2px) scale(1.03,.96)}40%{transform:translateY(-7px) scale(.98,1.05)}47%{transform:translateY(-3px) scale(1.07);filter:drop-shadow(0 3px 0 #0004) drop-shadow(0 0 12px var(--rc)) brightness(1.3)}64%{transform:none;filter:drop-shadow(0 3px 0 #0004)}100%{transform:none}}
-.biglamp .forge .fanv{animation:fbob 2.4s ease-in-out infinite}
+.biglamp .forge .fanv{aspect-ratio:280/319;animation:fbob 2.4s ease-in-out infinite;position:absolute}
 @keyframes fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+/* v1195 sayfa çevirme: 9 karelik şerit (sağdan sola); nadirlik renginde kuyruklu yay + parlama */
+.biglamp .forge .fb0,.biglamp .forge .fbk{position:absolute;inset:0;display:block;background:url(a/ref/kitap_sayfa.webp?v=2) 0 0/900% 100% no-repeat}
+.biglamp .forge .fbk{opacity:0}
+.biglamp .forge.hit .fbk{animation:fbk .9s steps(1,end) var(--fd,0s) both,fbo2 .9s linear var(--fd,0s) both}
+@keyframes fbk{0%{background-position:0 0}6%{background-position:12.5% 0}14%{background-position:25% 0}22%{background-position:37.5% 0}32%{background-position:50% 0}42%{background-position:62.5% 0}52%{background-position:75% 0}60%{background-position:87.5% 0}68%,100%{background-position:100% 0}}
+@keyframes fbo2{0%{opacity:1}84%{opacity:1}100%{opacity:0}}
+.biglamp .forge .farc{position:absolute;left:7%;top:6%;width:86%;height:auto;aspect-ratio:1;overflow:visible;pointer-events:none;z-index:3}
+.biglamp .forge .farc path{fill:none;stroke-linecap:round;stroke-dasharray:42 200;stroke-dashoffset:42;opacity:0}
+.biglamp .forge .fa1{stroke:color-mix(in srgb,#fff 22%,var(--rc));stroke-width:11;filter:blur(1px) drop-shadow(0 0 7px var(--rc)) drop-shadow(0 0 3px #fff8)}
+.biglamp .forge .fa2{stroke:#fff;stroke-width:3.4}
+.biglamp .forge.hit .farc path{animation:farc .62s ease-in-out calc(var(--fd,0s) + .1s) both}
+@keyframes farc{0%{stroke-dashoffset:42;opacity:0}12%{opacity:1}82%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+.biglamp .forge .fgl{position:absolute;left:50%;top:27%;width:70%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);background:radial-gradient(#fff 0,var(--rc) 30%,transparent 68%);opacity:0;pointer-events:none;z-index:2}
+.biglamp .forge.hit .fgl{animation:fgl2 .9s ease-out var(--fd,0s) both}
+@keyframes fgl2{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(.3)}46%{opacity:.85;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
 /* v594 LoM düzeni: sık eşya ızgarası (sol 4x3 + sağ 2x3), örs kendi bandında büyük, küçük yan düğmeler, Tekrar Dene üst ortada */
 html body:not(.dmode) #panel.homep .ggrid{padding:7px calc(var(--u)*.042) 7px!important;align-items:start!important}
 html body:not(.dmode) #panel.homep .ggrid .gl,html body:not(.dmode) #panel.homep .ggrid .gr{align-content:start!important;row-gap:calc(var(--u)*.022)!important}
@@ -3415,7 +3423,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1194</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1196</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4912,13 +4920,13 @@ let pend=null;
 function autoFly(it,eq,bag){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;const r=L.getBoundingClientRect(),d=document.createElement('div');d.className='afly';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.35)+'px';d.style.setProperty('--rc',RAR[it.r].c);
  d.innerHTML=`${itemImg(it,30)}<i>${eq?'Kuşanıldı':bag==='ask'?'Daha iyi!':'+'+fmt(sellVal(it))+'<img class="gcn" src="a/i/gold.png" alt=""> +'+fmt(sellXp(it))+' TP'}</i>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 /* v585 ÖRS: örs yerine örs + çekiç. Vuruş .42 sn; panel yeniden çizilse de sürsün diye --fd (negatif gecikme). Kıvılcım/parlama rengi = eşyanın nadirlik rengi */
-let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<div class="fanv"><i class="fbk"></i></div>';
-function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
+let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<div class="fanv"><i class="fb0"></i><i class="fbk"></i></div><svg class="farc" viewBox="0 0 100 100"><path class="fa1" pathLength="100" d="M86 46Q50 -24 14 46"/><path class="fa2" pathLength="100" d="M86 46Q50 -24 14 46"/></svg><i class="fgl"></i>';
+function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.95;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
 const FORGE_STAR='<svg viewBox="-50 -50 100 100"><path d="M0-50L7-12 36-36 12-7 50 0 12 7 36 36 7 12 0 50-7 12-36 36-12 7-50 0-12-7-36-36-7-12z" fill="currentColor"/><path d="M0-30L5-8 22-22 8-5 30 0 8 5 22 22 5 8 0 30-5 8-22 22-8 5-30 0-8-5-22-22-5-8z" fill="#fff"/></svg>';
 function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');
  }catch(e){}}
 function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,d=document.createElement('div');d.className='lsmk'+(it.r>=5?' hi':'');d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.28)+'px';const cc=c;d.style.setProperty('--rc',cc);d.style.setProperty('--rg',R.g||c);
- d.innerHTML=`<svg class="ltail" viewBox="0 0 120 120"><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".75"/><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="lswirl"></div><div class="lcloud"><i></i><i></i><i></i><i></i></div><div class="lstr"></div><div class="lrune"></div>${it.r>=3?'<div class="lrune b"></div>':''}<div class="litem">${itemImg(it,58)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+ d.innerHTML=`<svg class="ltail" viewBox="0 0 120 120"><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".75"/><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="lswirl"></div><div class="lcloud"><i></i><i></i><i></i><i></i></div><div class="lstr"></div><div class="litem">${itemImg(it,58)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
 let spT=0,spAcc=[0,0];
 /* v615: LoM gibi satış patlaması — örsten yeşil toplar + altınlar fışkırır, saçılır, sonra üstteki altın/seviye çubuğuna uçar */
 function sellOrbs(r,G,X){try{const cx=r.left+r.width/2,cy=r.top+r.height*.4,gE=$('#gold'),xE=$('#xpb'),gR=gE&&gE.getBoundingClientRect(),xR=xE&&xE.getBoundingClientRect();
@@ -8629,10 +8637,6 @@ html body .rtl.shn2::after{display:block!important;content:'';position:absolute;
 @keyframes rtsp{0.00%{background-position:0.000% 0%,0.000% 0%}6.25%{background-position:33.333% 0%,33.333% 0%}12.50%{background-position:66.667% 0%,66.667% 0%}18.75%{background-position:100.000% 0%,100.000% 0%}25.00%{background-position:0.000% 100%,0.000% 100%}31.25%{background-position:33.333% 100%,33.333% 100%}37.50%{background-position:66.667% 100%,66.667% 100%}43.75%{background-position:100.000% 100%,100.000% 100%}50.00%{background-position:0.000% 0%,100.000% 100%}56.25%{background-position:33.333% 0%,100.000% 100%}62.50%{background-position:66.667% 0%,100.000% 100%}68.75%{background-position:100.000% 0%,100.000% 100%}75.00%{background-position:0.000% 100%,100.000% 100%}81.25%{background-position:33.333% 100%,100.000% 100%}87.50%{background-position:66.667% 100%,100.000% 100%}93.75%{background-position:100.000% 100%,100.000% 100%}100%{background-position:100.000% 100%,100.000% 100%}}
 html body .rtl::before{animation:none!important;transform:none!important;inset:-4%!important;font-size:0!important;text-shadow:none!important;color:transparent!important}
 html body #panel .ggrid .gs.rtl,html body #panel .gs.rtl,html body #panel .hsl.rtl,html body #panel .inv .it.rtl{border:none!important;box-shadow:none!important;background:none!important}
-.lsmk .lrune{position:absolute;left:-120px;top:-329px;width:240px;height:240px;background:color-mix(in srgb,#fff 20%,var(--rc));-webkit-mask:url(a/fx/rune.webp) center/contain no-repeat;mask:url(a/fx/rune.webp) center/contain no-repeat;opacity:0;transform:scale(.2) rotate(-40deg);animation:lrn 1.35s cubic-bezier(.2,.8,.3,1) .12s forwards;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--rc))}
-.lsmk .lrune.b{animation-name:lrn2;animation-delay:.2s;width:300px;height:300px;left:-150px;top:-359px;opacity:0;filter:drop-shadow(0 0 10px var(--rc)) brightness(1.3)}
-@keyframes lrn{0%{opacity:0;transform:scale(.2) rotate(-40deg)}25%{opacity:1;transform:scale(1.08) rotate(-4deg)}70%{opacity:.95;transform:scale(1) rotate(10deg)}100%{opacity:0;transform:scale(1.25) rotate(24deg)}}
-@keyframes lrn2{0%{opacity:0;transform:scale(.3) rotate(50deg)}30%{opacity:.8;transform:scale(1.05) rotate(10deg)}100%{opacity:0;transform:scale(1.4) rotate(-30deg)}}
 .lsmk .lswirl{display:none!important}
 .lsmk .lstr{position:absolute;left:-150px;top:-300px;width:300px;height:300px;opacity:.95;background:radial-gradient(ellipse at 50% 80%,#fff 0,#fff 6%,var(--rc) 40%,color-mix(in srgb,var(--rc) 70%,#200) 100%);-webkit-mask:url(a/ref/duman.webp?v=1) 0 0/400% 200% no-repeat;mask:url(a/ref/duman.webp?v=1) 0 0/400% 200% no-repeat;animation:lstr 1.1s steps(1) 1 both;filter:drop-shadow(0 0 5px var(--rc))}
 @keyframes lstr{0.0%{-webkit-mask-position:0.000% 0%;mask-position:0.000% 0%}12.5%{-webkit-mask-position:33.333% 0%;mask-position:33.333% 0%}25.0%{-webkit-mask-position:66.667% 0%;mask-position:66.667% 0%}37.5%{-webkit-mask-position:100.000% 0%;mask-position:100.000% 0%}50.0%{-webkit-mask-position:0.000% 100%;mask-position:0.000% 100%}62.5%{-webkit-mask-position:33.333% 100%;mask-position:33.333% 100%}75.0%{-webkit-mask-position:66.667% 100%;mask-position:66.667% 100%}87.5%{-webkit-mask-position:100.000% 100%;mask-position:100.000% 100%}100%{-webkit-mask-position:100.000% 100%;mask-position:100.000% 100%;opacity:0}}
