@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1204</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1205</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4670,7 +4670,7 @@ function killEnemy(){
  if(!dun){const hl=Math.min(C.hp-hero.hp,C.hp*(boss?1:.18));if(hl>C.hp*.01){hero.hp+=hl;nums.push({x:heroX(),y:groundY()-HH()*.36,txt:'+'+fmt(hl)+' ❤️',col:'#6ae86a',size:13,t:0});}}
  if(S.kills>=killsNeeded()){
   S.kills=0;hero.hp=C.hp;if(!dun)runT=boss?1.5:.7;
-  if(boss){S.stats.bosses++;S.zone++;S.wave=1;/* v597 zafer kurdelesi kaldırıldı */{const z0=S.zone;setTimeout(()=>{if(S.zone===z0)fx.push({type:'chap',t:0,dur:2.6,a:`${diffOf(S.zone).n} ${chapOf(S.zone)}`,b:zoneName(),c:diffOf(S.zone).c});},400);}sfx('win');}
+  if(boss){S.stats.bosses++;S.zone++;S.wave=1;/* v1205: zafer kurdelesi geri (LoM tarzı; kapatmak için bu bloğu sil) */try{fx.push({type:'vic',t:0,dur:1.9});}catch(e){}{const z0=S.zone;setTimeout(()=>{if(S.zone===z0)fx.push({type:'chap',t:0,dur:2.6,a:`${diffOf(S.zone).n} ${chapOf(S.zone)}`,b:zoneName(),c:diffOf(S.zone).c});},400);}sfx('win');}
   else if(S.auto)S.wave=Math.min(10,S.wave+1);
   S.runMax=Math.max(S.runMax,stage());S.best=Math.max(S.best,stage());uiDirty=true;
  }
