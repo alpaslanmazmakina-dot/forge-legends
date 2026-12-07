@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1175</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1176</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5961,7 +5961,7 @@ function drawBGOld(t){
  ctx.fillStyle=dun?'#3a2650':B.g2;for(let i=-1;i<W/40+2;i++){const x=i*40-(bgX%40);ctx.fillRect(x,gy+H*.06,22,3);ctx.fillRect(x+18,gy+H*.13,14,3);}}
  ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(0,gy,W,3);
 }
-const RP=r=>(Math.min(10,r|0)*10)+'%';try{img('a/ui/rs.webp?v=1');img('a/ui/rsk.webp?v=1');img('a/ref/duman.webp?v=1');img('a/ui/rsw.webp?v=3');img('a/ui/rsp.webp?v=3');}catch(e){}const RCOL=r=>r==null?null:RAR[r].c;const RBG=r=>RAR[r].g||`linear-gradient(${RAR[r].c},${RAR[r].c})`;
+const RP=r=>(Math.min(10,r|0)*10)+'%';try{img('a/ui/rs.webp?v=2');img('a/ui/rsk.webp?v=1');img('a/ref/duman.webp?v=1');img('a/ui/rsw.webp?v=3');img('a/ui/rsp.webp?v=3');}catch(e){}const RCOL=r=>r==null?null:RAR[r].c;const RBG=r=>RAR[r].g||`linear-gradient(${RAR[r].c},${RAR[r].c})`;
 function drawMount(k,t,m,walking){
  const D=MSAD[m],im=img('a/atl/mw.webp?v=1');if(!D)return{sx:0,sy:-k*14};const r=MWR['m_'+D.c],hh=k*D.h,ww=hh*r[2]/r[3];
  const ph=walking?t*9:0,bob=walking?Math.abs(Math.sin(ph))*k*3.2:Math.sin(t*2)*k*.35,tilt=walking?Math.sin(ph*2)*.075:0,y0=-hh-bob,sq=walking?1-.05*Math.max(0,1-Math.abs(Math.sin(ph))*4):1+.012*Math.sin(t*2);if(walking){ctx.save();for(let n=0;n<4;n++){const q=((t*1.8+n/4)%1);ctx.globalAlpha=(1-q)*.45;ctx.fillStyle='#d8c49a';ctx.beginPath();ctx.arc(-ww*.32-q*k*16,-k*1.5-q*k*5,k*(1.6+q*3),0,7);ctx.fill();}ctx.restore();}
@@ -8602,7 +8602,7 @@ html body #ava .dot{top:-5px!important;right:-5px!important}
 
 html body:not(.dmode) #panel.homep .ggrid .gl .gs.gref.eswide{grid-column:3 / span 2!important;grid-row:3!important;width:calc(var(--gsz)*2 + var(--gcg))!important;height:var(--gsz)!important;background-size:auto 78%!important;background-repeat:no-repeat!important;background-position:center!important}
 html body .rtl{background:none!important;border-color:transparent!important;box-shadow:none!important;position:relative;isolation:isolate;overflow:visible!important}
-html body .rtl::before{content:'';position:absolute;inset:-4%;z-index:-1;background:url(a/ui/rs.webp?v=1) var(--rp,0%) 0/1100% 100% no-repeat;pointer-events:none}
+html body .rtl::before{content:'';position:absolute;inset:-4%;z-index:-1;background:url(a/ui/rs.webp?v=2) var(--rp,0%) 0/1100% 100% no-repeat;pointer-events:none}
 html body .rtl.sel,html body .hsl.rtl.on{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #ffd24a)}
 html body .rtl.shn::after{display:none!important;content:''!important;position:absolute!important;inset:-9%!important;border-radius:0!important;z-index:2;pointer-events:none;background:url(a/ui/rsw.webp?v=3) 0 0/400% 200% no-repeat;animation:rtsw 3.6s steps(1) infinite calc(var(--d,0)*1s)!important}
 html body .rtl.shn2::after{display:block!important;content:'';position:absolute;inset:-4%;z-index:2;pointer-events:none;opacity:.6;background:url(a/ui/rsk.webp?v=1) 0 0/400% 200% no-repeat;animation:rtsk 6.4s steps(1) infinite calc(var(--d,0)*1.7s)}
