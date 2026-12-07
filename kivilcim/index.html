@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1187</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1188</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5337,7 +5337,7 @@ function closeRw(){SOLO=null;document.body.classList.remove('solo');$('#rwv').st
 function openQ(){qOpen=true;renderQ();$('#qv').style.display='flex';}
 function closeQ(){qOpen=false;$('#qv').style.display='none';uiDirty=true;}
 /* ================= PVP ARENA (gerçek zamanlı düello) ================= */
-window.ARENA_BG='a/bg/arena.jpg?v=1';let PV=null;const BGU=k=>'a/bg/'+k+'.jpg'+(k==='col'?'?v=4':'');const BGL=['spring','forestbr','col','bamboo','winter','skybr','avlu','castlebr'].map(x=>BGU(x));const ARBG=['a/bg/arena.jpg?v=1'];const PVBG={tower:ARBG,arena:ARBG,cross:ARBG,gwar:ARBG};
+window.ARENA_BG='a/bg/arena.jpg?v=1';let PV=null;const BGU=k=>'a/bg/'+k+'.jpg'+(k==='col'?'?v=4':/^w\d/.test(k)?'?v=1':'');const BGL=['spring','forestbr','col','bamboo','winter','skybr','avlu','castlebr'].map(x=>BGU(x));const ARBG=['a/bg/arena.jpg?v=1'];const PVBG={tower:ARBG,arena:ARBG,cross:ARBG,gwar:ARBG};
 const PXN={war:'knight',arc:'archer',mag:'mage',sum:'cleric'};
 function pvFighter(side,o){return Object.assign({side,hp:o.max,at:.4+Math.random()*.3,sw:-1,cast:-1,stunT:0,flash:0,dmg:0,b:{haste:0,rage:0,shield:0,vamp:0},bv:{},dots:[],aura:0},o);}
 function pvMe(K){const sk=eqSkills().filter(k=>k!=='rain').map(k=>({k,lv:(S.skills[k]||{lv:1}).lv,t:1.5+Math.random()*2}));
@@ -5916,10 +5916,10 @@ function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r)
 function withCtx(c,fn){const o=ctx;ctx=c;try{fn();}finally{ctx=o;}}
 
 /* v575: bütün yol haritası yeni çayır resmi. Sonra bölüm bölüm farklı sürümler gelecek: resmi a/bg/<ad>.jpg koy, BGV'de yerine yaz, NEWBG'ye ekle (yol resmin %72-82'sinde olmalı). Eski: [['spring','summer','forestbr'],['col','autumn','bamboo'],['winter','skybr','winter'],['autumn','castlebr','col'],['skybr','avlu','castlebr']] */
-const BGV=[['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir']],NEWBG=new Set(['cayir']);
+const BGV=[['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir']],NEWBG=new Set(['cayir','w3a','w3b']),ZWBG={3:['w3a','w3b']};
 const DBG={sea:'winter',gold:'castlebr',seed:'forestbr',lamp:'bamboo',scroll:'avlu',feather:'skybr',ruin:'col',time:'spring',cloud:'skybr',gboss:'winter'};
 let bgCur=null,bgPrev=null,bgFT=-9;
-const bgKey=()=>dun?(DBG[dun.k]||'castlebr'):dHold()?(DBG[dunLastK]||'castlebr'):BGV[(S.zone-1)%5][Math.floor((S.zone-1)/5)%3];
+const bgKey=()=>dun?(DBG[dun.k]||'castlebr'):dHold()?(DBG[dunLastK]||'castlebr'):(ZWBG[zwd(S.zone)]?ZWBG[zwd(S.zone)][Math.floor(((S.zone-1)%10)/5)]:BGV[(S.zone-1)%5][Math.floor((S.zone-1)/5)%3]);
 function drawLay(im,sx,sy,sw,sh,dw,dh,y,pan,a){const P=((pan%(dw*2))+dw*2)%(dw*2);for(let i=-1;i<3;i++){const x=i*dw-P;if(x>W||x+dw<0)continue;if(((i%2)+2)%2){ctx.save();ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(im,sx,sy,sw,sh,0,0,dw,dh);ctx.restore();}else ctx.drawImage(im,sx,sy,sw,sh,x,y,dw,dh);}}
 function drawGY(a,t){const im=img('a/bg/gy.webp');if(!im)return false;ctx.save();ctx.globalAlpha=a;const gy=bgGY();
  const ss=Math.max(H/572,W/1024)*1.05,sw=1024*ss,sh=572*ss;drawLay(im,0,0,1024,572,sw,sh,Math.min(0,gy-sh*.86),bgX*.04+t*3,a);
@@ -5933,7 +5933,7 @@ function drawArt(k,a){if(k==='deadforest'&&img('a/bg/gy.webp'))return drawGY(a,p
  ctx.restore();return true;}
 function drawBG(t){
  if(!bgCur){img('a/ui/skfx2.webp');for(const v of BGV)v.forEach(x=>x!=='deadforest'&&img(BGU(x)));Object.values(DBG).forEach(x=>x!=='deadforest'&&img(BGU(x)));}
- const k=bgKey();if(k!==bgCur){bgPrev=bgCur;bgCur=k;bgFT=t;img(BGU(k));}
+ const k=bgKey();if(k!==bgCur){bgPrev=bgCur;bgCur=k;bgFT=t;img(BGU(k));const zw=ZWBG[zwd(S.zone)];zw&&zw.forEach(x=>img(BGU(x)));}
  const f=Math.min(1,(t-bgFT)/1.2);
  if(bgCur==='deadforest'?img('a/bg/gy.webp'):img(BGU(bgCur))){if(f<1&&bgPrev)drawArt(bgPrev,1);drawArt(bgCur,f<1&&bgPrev?f:1);
   const g=ctx.createLinearGradient(0,0,0,H*.25);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H*.25);
