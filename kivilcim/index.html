@@ -3375,6 +3375,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2{position:relative;isolation:isola
 html body:not(.dmode) #panel.homep>.skbar>.lx2>*{position:relative;z-index:1}
 html body:not(.dmode) #panel.homep>.skbar>.lx2.on{color:#4a1c00!important;text-shadow:0 1px 0 #fff8!important;filter:drop-shadow(0 0 5px #ffb020) drop-shadow(0 0 2px #ffe08a)}
 html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff0a0,#ffb020 60%,#e06a00);z-index:-1}
+.gpop{position:fixed;z-index:70;pointer-events:none;transform:translateX(-50%);font:900 13px Lambda,system-ui,sans-serif;color:#ffe27a;-webkit-text-stroke:3px #5b3a12;paint-order:stroke fill;animation:gpop 1.05s ease-out forwards}@keyframes gpop{0%{opacity:0;margin-top:4px;scale:.7}15%{opacity:1;margin-top:0;scale:1.12}100%{opacity:0;margin-top:-14px;scale:1}}
 </style>
 </head>
 <body>
@@ -3406,7 +3407,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1206</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1207</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4660,7 +4661,7 @@ function killEnemy(){
  const s=stage(),boss=E.boss;
  E.state='dead';E.et=0;deathFx();try{if(E.boss&&window.ARC30)ARC30.play('win');}catch(e){}if(E.boss&&!E.dungeon){S.dStreak=0;S.failN=0;S.farmUntil=0;{const gm=Math.min(6,2+Math.floor(S.zone/5));S.gems+=gm;pvxAt('gem',enemyX(),groundY()-HH()*.5,34,{d:.12});nums.push({x:enemyX(),y:groundY()-HH()*.42,txt:'+'+gm+' 💎',col:'#7df3e1',size:15,t:0});}if(MOUNT_ON&&Math.random()<.35){S.fodder++;}if(Math.random()<.25){S.potions++;}if(Math.random()<.2)S.coupons++;}S.stats.kills++;S.qc.kill++;cdxSee(E.type);sxp(E.boss?10:1);
  const g=2*Math.pow(BAL.goldG,s-1)*(boss?12:1)*C.goldM*(rain>0?(2+.2*skLv('rain')):1);
- addGold(g);addXp(1.8*Math.pow(BAL.xpG,s-1)*(boss?8:1)*C.xpM);addCharges(boss?5:1);
+ addGold(g);try{if(NAR)goldPop(g);}catch(e){}addXp(1.8*Math.pow(BAL.xpG,s-1)*(boss?8:1)*C.xpM);addCharges(boss?5:1);
  if(NAR)narLoot(boss);else for(let i=0;i<(boss?16:5);i++)fx.push({type:'coin',t:0,dur:.7+Math.random()*.3,x0:enemyX(),y0:groundY()-HH()*.15,dx:rnd(-40,40)});
  if(!NAR)nums.push({x:enemyX(),y:groundY()-HH()*.42,txt:'+'+fmt(g)+' <img class="gcn" src="a/i/gold.png" alt="">',col:'#ffcc4d',size:14,t:0});
  burstAt(enemyX(),groundY()-HH()*.13,boss?40:16,E.col,boss?200:110);pvxAt('coin',enemyX(),groundY()-HH()*.3,34);
@@ -6581,6 +6582,9 @@ function narCloudDraw(t){if(!(NAR&&NBOMB.cloud>0&&E&&!isArK()))return;const k=KH
  ctx.restore();}
 function narChargeDraw(){if(!NAR||hero.dead>0||isArK())return;const k=KH(),x=heroX()-W*.065-k*5,y=groundY()-KH()*heroBarK()+2,r=k*3.2,f=NBOMB.ready?1:NBOMB.c/NBOMB.need;ctx.save();ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.arc(x,y,r+1.5,0,7);ctx.fill();
  ctx.strokeStyle=NBOMB.ready?`hsl(${(performance.now()/4)%360},90%,65%)`:'#ff5a78';ctx.lineWidth=Math.max(2,k*.9);ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+f*Math.PI*2);ctx.stroke();ctx.fillStyle='#d4143a';ctx.beginPath();ctx.arc(x,y,r*.55,0,7);ctx.fill();ctx.restore();}
+/* v1207 altın sayacında küçük "+N": jetonlar sayaca varınca (≈1.1 sn) birikmiş toplam bir kez belirir */
+const GPOP={sum:0,tm:0};
+function goldPop(g){GPOP.sum+=g;if(GPOP.tm)return;GPOP.tm=setTimeout(()=>{GPOP.tm=0;const n=GPOP.sum;GPOP.sum=0;const el=document.getElementById('gold');if(!el||!n)return;const r=el.getBoundingClientRect();if(!r.width)return;const d=document.createElement('div');d.className='gpop';d.textContent='+'+fmt(n);d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.bottom+2)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100);},1100);}
 function narLoot(boss){/* v1204: LoM tarzı altın jetonlar geri açıldı (kapatmak için bu satıra return; ekle) */const gR=(()=>{try{const g=$('#gold').getBoundingClientRect(),c=cv.getBoundingClientRect();return {x:(g.left+g.width*.2-c.left)*(W/c.width),y:(g.top+g.height/2-c.top)*(H/c.height)};}catch(e){return {x:20,y:-10};}})();
  const n=boss?12:6,m=0;for(let i=0;i<n+m;i++){const coin=i<n;fx.push({type:'loot',coin,t:-i*.025,dur:coin?1.45+Math.random()*.25:1.1+Math.random()*.2,x0:enemyX(),y0:groundY()-HH()*.2,vx:rnd(-95,55)*(KH()/1.7),vy:-rnd(110,170)*(KH()/1.7),gy:groundY()-HH()*.02+rnd(-4,8),tx:gR.x,ty:gR.y,rot:rnd(0,6)});}}
 function narLootDraw(f,p,k){const T=f.t,land=.55;let x,y;const fl=Math.min(T,land);x=f.x0+f.vx*fl;y=f.y0+f.vy*fl+620*(KH()/1.7)*fl*fl;
