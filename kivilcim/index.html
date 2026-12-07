@@ -3403,7 +3403,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1188</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1189</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5916,7 +5916,7 @@ function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r)
 function withCtx(c,fn){const o=ctx;ctx=c;try{fn();}finally{ctx=o;}}
 
 /* v575: bütün yol haritası yeni çayır resmi. Sonra bölüm bölüm farklı sürümler gelecek: resmi a/bg/<ad>.jpg koy, BGV'de yerine yaz, NEWBG'ye ekle (yol resmin %72-82'sinde olmalı). Eski: [['spring','summer','forestbr'],['col','autumn','bamboo'],['winter','skybr','winter'],['autumn','castlebr','col'],['skybr','avlu','castlebr']] */
-const BGV=[['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir']],NEWBG=new Set(['cayir','w3a','w3b']),ZWBG={3:['w3a','w3b']};
+const BGV=[['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir'],['cayir','cayir','cayir']],NEWBG=new Set(['cayir','w1b','w2a','w2b','w3a','w3b','w4a','w4b','w5a','w5b','w6a','w6b','w7a','w7b','w8a','w8b','w9a','w9b','w10a','w10b']),ZWBG={1:['cayir','w1b'],2:['w2a','w2b'],3:['w3a','w3b'],4:['w4a','w4b'],5:['w5a','w5b'],6:['w6a','w6b'],7:['w7a','w7b'],8:['w8a','w8b'],9:['w9a','w9b'],10:['w10a','w10b']};
 const DBG={sea:'winter',gold:'castlebr',seed:'forestbr',lamp:'bamboo',scroll:'avlu',feather:'skybr',ruin:'col',time:'spring',cloud:'skybr',gboss:'winter'};
 let bgCur=null,bgPrev=null,bgFT=-9;
 const bgKey=()=>dun?(DBG[dun.k]||'castlebr'):dHold()?(DBG[dunLastK]||'castlebr'):(ZWBG[zwd(S.zone)]?ZWBG[zwd(S.zone)][Math.floor(((S.zone-1)%10)/5)]:BGV[(S.zone-1)%5][Math.floor((S.zone-1)/5)%3]);
