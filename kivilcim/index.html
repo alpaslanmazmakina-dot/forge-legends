@@ -3407,7 +3407,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1209</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1210</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4641,7 +4641,7 @@ function spawnEnemy(){
  if(dun){const D=dun.k==='gboss'?gbBoss():DUNG.find(x=>x.k===dun.k);E={hp:Infinity,max:Infinity,atk:0,spd:0,atkT:0,state:'enter',et:0,type:D.type,boss:true,flash:0,lunge:-1,ph:0,name:D.bn,col:D.col,stun:0,dungeon:true};return;}
  const s=stage(),boss=isBoss(),B=biome();
  const mhp=Math.ceil(10*eHP(s)*(boss?7:1));
- if(boss)Q=[];else{const need=Math.max(0,killsNeeded()-S.kills-1);while(Q.length>need)Q.pop();while(Q.length<Math.min(4,need))Q.push({type:zSmall(S.zone),hp:mhp,max:mhp,ph:Math.random()*6,col:B.ec});}
+ if(boss)Q=[];else{const need=Math.max(0,killsNeeded()-S.kills-1);while(Q.length>need)Q.pop();while(Q.length<Math.min(5,need))Q.push({type:zSmall(S.zone),hp:mhp,max:mhp,ph:Math.random()*6,col:B.ec});}
  const bi=(S.zone-1)%5,cyc=Math.floor((S.zone-1)/5);if(S.look!=='elf'&&!boss&&Q.length===0){} let type,hp=mhp;type=boss?zBoss(S.zone):zSmall(S.zone);if(!boss&&Q.length&&killsNeeded()-S.kills>1){const f=Q.shift();type=f.type;hp=Math.max(1,f.hp);}
  E={hp,max:mhp,atk:1.6*eAT(s)*(boss?2.2:1),spd:boss?.65:.8,atkT:boss?.5:.82+Math.random()*.12,state:'enter',et:0,type,boss,flash:0,lunge:-1,ph:Math.random()*6,name:ZM[type]?ZM[type].n:String(type).startsWith('Y_')?ymName(type):(XN[String(type).slice(2)]||(boss?B.boss:ENAMES[type])),col:B.ec,stun:0};
  if(!boss&&String(type).startsWith('Y_')&&stage()>3&&Math.random()<.22){E.swarm=3+(Math.random()<.35?1:0);E.name=ymName(type)+' Sürüsü';E.atkT*=.7;E.atk*=.75;}
@@ -6727,9 +6727,9 @@ function drawEnemyShape(e,k,t){if(e.swarm&&!e._sw&&String(e.type).startsWith('Y_
   ctx.fillStyle='#ff3a3a';ctx.beginPath();ctx.arc(-k*11,-k*30,k*.9,0,7);ctx.fill();
   ctx.fillStyle='#6a9ac8';ctx.beginPath();ctx.moveTo(-k*1,-k*18);ctx.lineTo(-k*12,-k*34+fl*k*4);ctx.lineTo(-k*3,-k*26);ctx.lineTo(k*6,-k*18);ctx.closePath();ctx.fill();}
 }
-function drawCrowd(t){if(dun||!Q.length||runT>0)return;const k=KH(),base=W*.72,gap=W*.085;
+function drawCrowd(t){if(dun||!Q.length||runT>0)return;const k=KH(),base=W*.7,gap=W*.072;
  for(let i=Q.length-1;i>=0;i--){const f=Q[i];if(f.fl>0)f.fl-=1/60;const x=base+(i+1)*gap+(E&&E.state==='enter'?0:0),y=groundY()-((i%2)?k*3:0);
-  ctx.save();ctx.translate(x,y);ctx.globalAlpha=.92;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,k*8,k*1.6,0,0,7);ctx.fill();ctx.scale(.8,.8);if(f.fl>0)ctx.filter='brightness(2.4)';
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=.92;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,k*8,k*1.6,0,0,7);ctx.fill();ctx.scale(.92,.92);if(f.fl>0)ctx.filter='brightness(2.4)';
   drawEnemyShape({type:f.type,ph:f.ph+t*.5,col:f.col,state:'idle',lunge:-1,flash:0,stun:0,boss:false},k,t+i*.37);ctx.filter='none';ctx.restore();
   {const w=W*.06,by=y-k*26,r=Math.max(0,f.hp/f.max);ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(x-w/2-1,by-1,w+2,7,3);ctx.fill();ctx.fillStyle='#e8414f';ctx.beginPath();ctx.roundRect(x-w/2,by,w*r,5,2);ctx.fill();}}
  ctx.globalAlpha=1;}
