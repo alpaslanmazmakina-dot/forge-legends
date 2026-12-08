@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1252</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1253</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4931,7 +4931,7 @@ function alignBnk(){try{const es=document.querySelector('.lamparea>.bnkL'),er=do
   er.style.setProperty('height',h+'px','important');es.style.setProperty('height',h+'px','important');es.style.setProperty('width',W+'px','important');
   const e2=R(er),m=R(es);mt+=(e2.bottom+g)-m.top;mr+=m.right-e2.right;if(i===0){mt=(e2.bottom+g)-R(la).top;mr=R(la).right-e2.right;}
   es.style.setProperty('margin',mt+'px '+mr+'px 0 0','important');}
- es.style.setProperty('height',(parseFloat(er.style.height)*.72)+'px','important');
+ {const h2=parseFloat(er.style.height)*.72;er.style.setProperty('height',h2+'px','important');es.style.setProperty('height',h2+'px','important');const m=R(es),e3=R(er);mt+=(e3.bottom+g)-m.top;es.style.setProperty('margin',mt+'px '+mr+'px 0 0','important');}
 }catch(e){}}
 addEventListener('resize',()=>setTimeout(alignBnk,60));
 function gnTap(F,it){try{clearTimeout(F._ht);F._ht=setTimeout(()=>F.classList.remove('hit'),680);const q=F.getBoundingClientRect(),c=it?RAR[it.r].c:'#ffd24a';
