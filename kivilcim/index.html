@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1250</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1251</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4927,7 +4927,7 @@ function alignBnk(){try{const es=document.querySelector('.lamparea>.bnkL'),er=do
  [es,er].forEach(e=>e.style.removeProperty('height'));es.style.removeProperty('width');es.style.removeProperty('margin');
  const t=[...er.parentNode.children].filter(x=>x!==er&&x.offsetHeight&&x.getBoundingClientRect().bottom<=er.getBoundingClientRect().top+2).pop();if(!t)return;
  const R=x=>x.getBoundingClientRect(),g=Math.max(4,R(er).top-R(t).bottom),W=R(er).width;let mt=0,mr=0;
- for(let i=0;i<4;i++){const e=R(er),l=R(la),h=Math.max(30,(l.bottom-e.top-2*g)/2);
+ for(let i=0;i<4;i++){const e=R(er),l=R(la),h=Math.max(30,Math.min((l.bottom-e.top-2*g)/2,R(t).height*1.12));
   er.style.setProperty('height',h+'px','important');es.style.setProperty('height',h+'px','important');es.style.setProperty('width',W+'px','important');
   const e2=R(er),m=R(es);mt+=(e2.bottom+g)-m.top;mr+=m.right-e2.right;if(i===0){mt=(e2.bottom+g)-R(la).top;mr=R(la).right-e2.right;}
   es.style.setProperty('margin',mt+'px '+mr+'px 0 0','important');}
