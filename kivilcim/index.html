@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1236</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1237</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4035,7 +4035,7 @@ function extraBonus(){const o={atkP:0,hpP:0,cc:0,cdP:0,combo:0,counter:0,evade:0
  return o;}
 
 FEAT.farm=22;FEATN.farm='Çiftlik';
-const TUTSAY=[`Kahramanın kendi kendine savaşır ve altın toplar. Hadi onu güçlendirelim! Kahraman → <b>Güç</b> sekmesinden <b>Keskin Kılıç</b>'ı al.`,`Şimdi en sevdiğim kısım! Aşağıdaki <b>büyük örse</b> dokun ve vur. İçinden yeni bir eşya çıkacak!`,`Bak ne çıktı! Eşyayı <b>Kuşan</b> düğmesiyle giy, kahramanın hemen güçlensin.`,`Saldırı tamam, şimdi biraz da dayanıklılık. <b>Güç</b> sekmesinden <b>Demir Beden</b>'i al, canın artsın.`,`Kahramanların yeteneği de olur! <b>Yetenek</b> sekmesinde parşömenle yeni bir yetenek çek.`,`Yalnız savaşmak zor. <b>Mağaza → Çekiliş</b>'te tohumla bir yoldaş çağır, seninle omuz omuza savaşsın.`,`Örsün yanındaki <b>görev kartını</b> görüyor musun? Görevi tamamla ve ödülünü al. Karta dokunursan seni oraya götürürüm.`,`Her 10. dalgada güçlü bir <b>boss</b> çıkar. Hazır olunca ilk boss'u yen, Şahmaran Yolu'nun kapısı açılsın!`],TUTHL=[null, '.biglamp', null, null, null, null, '.lamparea .qcard', null];
+const TUTSAY=[`Kahramanın kendi kendine savaşır ve altın toplar. Hadi onu güçlendirelim! Kahraman → <b>Güç</b> sekmesinden <b>Keskin Kılıç</b>'ı al.`,`Şimdi en sevdiğim kısım! Aşağıdaki <b>cine</b> dokun. İçinden yeni bir eşya çıkacak!`,`Bak ne çıktı! Eşyayı <b>Kuşan</b> düğmesiyle giy, kahramanın hemen güçlensin.`,`Saldırı tamam, şimdi biraz da dayanıklılık. <b>Güç</b> sekmesinden <b>Demir Beden</b>'i al, canın artsın.`,`Kahramanların yeteneği de olur! <b>Yetenek</b> sekmesinde parşömenle yeni bir yetenek çek.`,`Yalnız savaşmak zor. <b>Mağaza → Çekiliş</b>'te tohumla bir yoldaş çağır, seninle omuz omuza savaşsın.`,`Örsün yanındaki <b>görev kartını</b> görüyor musun? Görevi tamamla ve ödülünü al. Karta dokunursan seni oraya götürürüm.`,`Her 10. dalgada güçlü bir <b>boss</b> çıkar. Hazır olunca ilk boss'u yen, Şahmaran Yolu'nun kapısı açılsın!`],TUTHL=[null, '.biglamp', null, null, null, null, '.lamparea .qcard', null];
 const TUT=[
  {t:'Kahramanın kendi kendine savaşır ve altın toplar. ⚔️ Güç sekmesinden "Keskin Kılıç" al.',tab:'up',c:()=>S.up.atk>=1},
  {t:'⚒️ Savaş ekranının altındaki büyük örse dokun ve vur: yeni eşya kazanırsın!',tab:'home',c:()=>S.stats.rubs>=1},
@@ -4913,9 +4913,9 @@ function autoFly(it,eq,bag){if(tab!=='home'||ovOpen())return;const L=$('.biglamp
  d.innerHTML=`${itemImg(it,30)}<i>${eq?'Kuşanıldı':bag==='ask'?'Daha iyi!':'+'+fmt(sellVal(it))+'<img class="gcn" src="a/i/gold.png" alt=""> +'+fmt(sellXp(it))+' TP'}</i>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 /* v585 ÖRS: örs yerine örs + çekiç. Vuruş .42 sn; panel yeniden çizilse de sürsün diye --fd (negatif gecikme). Kıvılcım/parlama rengi = eşyanın nadirlik rengi */
 let forgeT=-9e9,forgeC='#ffcf3a';const FORGE_SVG='<img class="fanv" src="a/ref/ors.webp?v=2" alt="">';
-function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s">${FORGE_SVG}<div class="ham"></div><div class="fflash"></div></div>`;}
+function forgeHTML(){const e=(performance.now()-forgeT)/1000,on=e<.62;return `<div class="forge gn ${on?'hit':''}" style="--rc:${forgeC};--fd:${on?(-e).toFixed(3):0}s"><img class="gf g0" src="a/gn/f0.webp?v=1" alt=""><img class="gf g1" src="a/gn/f1.webp?v=1" alt=""><img class="gf g2" src="a/gn/f2.webp?v=1" alt=""><img class="gf g3" src="a/gn/f3.webp?v=1" alt=""></div>`;}
 const FORGE_STAR='<svg viewBox="-50 -50 100 100"><path d="M0-50L7-12 36-36 12-7 50 0 12 7 36 36 7 12 0 50-7 12-36 36-12 7-50 0-12-7-36-36-7-12z" fill="currentColor"/><path d="M0-30L5-8 22-22 8-5 30 0 8 5 22 22 5 8 0 30-5 8-22 22-8 5-30 0-8-5-22-22-5-8z" fill="#fff"/></svg>';
-function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');
+function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3a';if(tab!=='home'||ovOpen())return;const F=$('.biglamp .forge');if(!F||!F.offsetWidth)return;F.style.setProperty('--rc',forgeC);F.style.setProperty('--fd','0s');F.classList.remove('hit');void F.offsetWidth;F.classList.add('hit');if(F.classList.contains('gn'))return;
  const r=F.getBoundingClientRect(),d=document.createElement('div'),D=.27;d.className='fsp';d.style.left=(r.left+r.width*.55)+'px';d.style.top=(r.top+r.height*.19)+'px';const rr=it?it.r:0;d.style.setProperty('--rc',rr?forgeC:'#ffc24a');d.style.setProperty('--D',D+'s');const sc=(1+rr*.1).toFixed(2),rnd=Math.random;
  let h='';
  const KC=k=>rr>=2&&k%3===0?`--kc:${forgeC};`:'';const N=Math.min(40,18+rr*3);for(let k=0;k<N;k++){const a=-(4+172*(k+rnd())/N),R=50+rnd()*(60+rr*10);h+=`<i class="fk" style="${KC(k)}--a:${a.toFixed(0)}deg;--d:${R.toFixed(0)}px;--l:${(14+rnd()*20).toFixed(0)}px;--t:${rnd()<.35?3.5:2.2}px;animation-delay:${(D+rnd()*.04).toFixed(2)}s"></i>`;}
@@ -5110,7 +5110,7 @@ function qGo(t){try{closeQ();}catch(e){}try{closeModal();}catch(e){}try{gCloseAl
  switch(t){
   case 'kill':case 'stage':case 'login':goTab('home');S.auto=true;gohl('#scene');toast('⚔️ Kahramanın burada savaşıyor, düşmanlar kendiliğinden gelir','#ffe08a');break;
   case 'boss':goTab('home');S.auto=true;S.lost=0;gohl('#bossb');gohl('#bossCh',350);toast("💀 Boss'a ilerleniyor",'#ffb35c');break;
-  case 'rub':case 'sell':goTab('home');gohl('.biglamp');toast(t==='sell'?'⚒️ Örse vur, çıkan eşyayı sat':'⚒️ Örse dokun ve vur','#ffe08a');break;
+  case 'rub':case 'sell':goTab('home');gohl('.biglamp');toast(t==='sell'?'🧞 Cine dokun, çıkan eşyayı sat':'🧞 Cine dokun','#ffe08a');break;
   case 'lamp':goTab('home');gohl('[data-act="lampv"][data-k="up"]');toast('⚒️ Örs seviyesini buradan yükselt','#ffe08a');break;
   case 'level':goTab('home');gohl('#scene');toast('⭐ Savaşarak ve örste döverek tecrübe kazan','#ffe08a');break;
   case 'up':goTab('up');gohl('#panel .row .btn');break;
@@ -5764,7 +5764,7 @@ const NAVLK={man:()=>unl('mine'),adv:()=>unl('dung')},NAVLV={man:()=>FEAT.mine,a
 function tutTarget(){if(S.tut>=TUT.length)return null;const q=x=>document.querySelector(x),inG=g=>(TGRP[tab]||tab)===g&&!rwPrev;const mo=$('#modal').style.display==='flex';
  switch(S.tut){
   case 0:case 3:if(mo)return null;if(tab==='up'){const k=S.tut?'hp':'atk',b=q(`#panel [data-act=up][data-k=${k}]`);return b?[b,'Satın al']:null;}if(inG('hero'))return[q('.subt [data-k=up]'),'Güç'];return[q('#tabs .tab[data-tab=eq]'),'Kahraman'];
-  case 1:if(mo)return null;return tab==='home'?[q('.biglamp'),'Örse dokun']:[q('#tabs .tab[data-tab=home]'),'Savaş'];
+  case 1:if(mo)return null;return tab==='home'?[q('.biglamp'),'Cine dokun']:[q('#tabs .tab[data-tab=home]'),'Savaş'];
   case 2:return mo&&q('#mbox [data-act=pendeq]')?[q('#mbox [data-act=pendeq]'),'Kuşan']:null;
   case 4:if(mo)return null;return tab==='skl'?[q('[data-act=skshop]'),'Çek']:[q('#tabs .tab[data-tab=skl]'),'Yetenek'];
   case 5:if(mo)return null;if(tab==='shop'){if((S.shopTab||'draw')!=='draw')return[q('[data-act=shtab][data-k=draw]'),'Çekiliş'];if(S.machSel!=='pal')return[q('[data-act=machsel][data-k=pal]'),'Yoldaş'];return[q('#clawm .cbtn'),'Çağır'];}return[q('#tabs .tab[data-tab=shop]'),'Mağaza'];
@@ -8685,6 +8685,23 @@ html body #panel.homep .lamparea>.gs.bnkL>span.sil,html body #panel.homep .ggrid
 /* v1236: eser kutusu yukari dogru buyudu */
 html body:not(.dmode) #panel.homep .ggrid .gr .gs.gref.bwide{height:calc(var(--gsz)*1.3)!important}
 html body #panel.homep .ggrid .gr .gs.bwide>span.sil{top:27%!important;height:46%!important;left:21%!important;width:58%!important}
+
+/* v1237: orsun yerine cin */
+html body #panel.homep .biglamp .forge.gn{width:138%!important;aspect-ratio:360/313!important;margin:-26px -19% -8px -19%!important;flex:none}
+.biglamp .forge.gn::before{display:none!important}
+.forge.gn .gf{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 0 #0005)}
+.forge.gn .g1,.forge.gn .g2,.forge.gn .g3{opacity:0}
+.forge.gn .g0{animation:gnb0 3.2s ease-in-out infinite}
+.forge.gn .g1{animation:gnb1 3.2s ease-in-out infinite}
+@keyframes gnb0{0%,40%{opacity:1}55%,85%{opacity:0}100%{opacity:1}}
+@keyframes gnb1{0%,40%{opacity:0}55%,85%{opacity:1}100%{opacity:0}}
+.forge.gn.hit .g0,.forge.gn.hit .g1{animation:none;opacity:0}
+.forge.gn.hit .g2{animation:gnh2 .62s linear var(--fd,0s) both}
+.forge.gn.hit .g3{animation:gnh3 .62s linear var(--fd,0s) both}
+@keyframes gnh2{0%{opacity:1}38%{opacity:1}40%,100%{opacity:0}}
+@keyframes gnh3{0%,38%{opacity:0}40%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.biglamp:active .forge.gn{transform:scale(.96)}
+.biglamp.empty .forge.gn .gf{filter:grayscale(.7) drop-shadow(0 3px 0 #0005)}
 </style>
 
 </body>
