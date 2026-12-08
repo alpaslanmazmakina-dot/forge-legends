@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1220</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1221</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5349,7 +5349,7 @@ function closeRw(){SOLO=null;document.body.classList.remove('solo');$('#rwv').st
 function openQ(){qOpen=true;renderQ();$('#qv').style.display='flex';}
 function closeQ(){qOpen=false;$('#qv').style.display='none';uiDirty=true;}
 /* ================= PVP ARENA (gerçek zamanlı düello) ================= */
-window.ARENA_BG='a/bg/arena.jpg?v=1';let PV=null;const BGU=k=>'a/bg/'+k+'.jpg'+(k==='col'?'?v=4':(/^w\d/.test(k)||k==='cayir')?'?v=5':'');const BGL=['spring','forestbr','col','bamboo','winter','skybr','avlu','castlebr'].map(x=>BGU(x));const ARBG=['a/bg/arena.jpg?v=1'];const PVBG={tower:ARBG,arena:ARBG,cross:ARBG,gwar:ARBG};
+window.ARENA_BG='a/bg/arena.jpg?v=1';let PV=null;const BGU=k=>'a/bg/'+k+'.jpg'+(k==='col'?'?v=4':(/^w\d/.test(k)||k==='cayir')?'?v=6':'');const BGL=['spring','forestbr','col','bamboo','winter','skybr','avlu','castlebr'].map(x=>BGU(x));const ARBG=['a/bg/arena.jpg?v=1'];const PVBG={tower:ARBG,arena:ARBG,cross:ARBG,gwar:ARBG};
 const PXN={war:'knight',arc:'archer',mag:'mage',sum:'cleric'};
 function pvFighter(side,o){return Object.assign({side,hp:o.max,at:.4+Math.random()*.3,sw:-1,cast:-1,stunT:0,flash:0,dmg:0,b:{haste:0,rage:0,shield:0,vamp:0},bv:{},dots:[],aura:0},o);}
 function pvMe(K){const sk=eqSkills().filter(k=>k!=='rain').map(k=>({k,lv:(S.skills[k]||{lv:1}).lv,t:1.5+Math.random()*2}));
