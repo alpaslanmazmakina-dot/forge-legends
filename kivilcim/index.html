@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1206</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1207</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5913,28 +5913,18 @@ function formTap(s){s=+s;const f=formGet();const who=x=>x===f.h?'H':S.palSlots[f
  put(wa,b);put(wb,a);sfx('equip');openForm();}
 const palPos=i=>{const k=KH(),f=formGet(),sl=f.ps[i]!=null?f.ps[i]:4,b=Math.abs(Math.sin(glob*3+i*2))*k*1.2;return[slotX(sl),groundY()-k*10.8+slotDY(sl)-b];};
 const easeOut=t=>1-Math.pow(1-clamp(t,0,1),3);
-/* v1204: dünyaya göre düşman saldırı efektleri (Cehennem: alev/lav, Buz: buz kristali ...) */
-const ETH=[['tongue','#ff8a3a','#ffe27a'],['tongue','#ff5a1a','#ffd04a'],['shard','#7fd8ff','#e8fbff'],['shard','#d9a84a','#fff0b0'],['tongue','#7ad03a','#d8ff7a'],['shard','#9ad0ff','#fffbb0'],['tongue','#b070ff','#ecd0ff'],['shard','#b07aff','#f0e0ff'],['tongue','#6a4ad0','#c8a8ff'],['tongue','#ffb020','#fff2a0']];
-const ethI=()=>{try{const d=diffOf(S.zone);const i=DIFFS.indexOf(d);return i<0?0:i;}catch(_){return 0;}};
-const ETH_ON=false; /* v1206: kapalı, GPT efektleri gelince açılacak */
-function ethHit(e,crit){if(!ETH_ON||!e)return;e._an=(e._an||0)+1;const th=ETH[ethI()],hx=heroX(),gy=groundY(),k=KH();
- const ult=e.boss&&(e._sk!=null?!!e._sk:e._an%3===0),big=ult?2:(e.boss||e._an%3===0||crit)?1:0;
- fx.push({type:'eth',kind:ult?'u':'h',big,th:ethI(),t:0,dur:ult?1.15:big?.62:.45,ex:enemyX(),sd:Math.random()*99});
- burstAt(hx,gy-k*6,big?22:10,th[1],big?200:130);if(big>0)burstAt(hx,gy-k*10,10,th[2],160);
- if(ult){camShake=Math.max(camShake||0,.6);}else if(big)camShake=Math.max(camShake||0,.18);}
-function ethWind(e){if(!ETH_ON||!e)return;fx.push({type:'eth',kind:'c',th:ethI(),t:0,dur:.35,ex:enemyX(),big:e.boss?1:0,sd:0});}
-function ethDraw(f,k,p){const th=ETH[f.th],gy=groundY(),hx=heroX(),ex=f.ex,c1=th[1],c2=th[2],sh=th[0]==='shard';
- const spike=(x,h,w,a)=>{ctx.globalAlpha=Math.max(0,a);const g=ctx.createLinearGradient(x,gy,x,gy-h);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.beginPath();if(sh){ctx.moveTo(x-w,gy);ctx.lineTo(x,gy-h);ctx.lineTo(x+w,gy);}else{const sw=Math.sin(p*14+x)*w*.6;ctx.moveTo(x-w,gy);ctx.quadraticCurveTo(x-w*.9,gy-h*.55,x+sw,gy-h);ctx.quadraticCurveTo(x+w*.9,gy-h*.5,x+w,gy);}ctx.closePath();ctx.fill();};
- ctx.save();
- if(f.kind==='c'){const q=Math.sin(Math.PI*p);glow(ex,gy-k*14,k*(16+22*f.big)*q+4,hexRgb(c1),.55*q);ctx.restore();return;}
- const q=Math.sin(Math.PI*Math.min(1,p*(f.kind==='u'?1.4:1.15)));
- // zemin parıltısı
- ctx.globalAlpha=.55*(1-p);ctx.fillStyle=c1;ctx.beginPath();ctx.ellipse(hx,gy,k*(14+f.big*9),k*3.2,0,0,7);ctx.fill();
- if(f.kind==='u'){ // dalga: düşmandan kahramana sıçrayan çıkıntılar + sütun
-  const pr=Math.min(1,p/.5),n=13;for(let i=0;i<n;i++){const u=i/(n-1);if(u>pr)continue;const x=ex+(hx-ex)*u,ph=Math.max(0,Math.min(1,(pr-u)*3));spike(x,k*(16+30*Math.sin(Math.PI*Math.min(1,ph))),k*5.5,1-Math.max(0,p-.6)/.4);}
-  if(p>.3){const pq=Math.sin(Math.PI*Math.min(1,(p-.3)/.7));const g=ctx.createLinearGradient(0,gy-k*120,0,gy);g.addColorStop(0,c2+'00');g.addColorStop(.45,c2);g.addColorStop(1,c1);spike(hx,k*115*pq,k*22*pq,.95);spike(hx-k*16,k*70*pq,k*12*pq,.9);spike(hx+k*16,k*80*pq,k*12*pq,.9);ctx.globalAlpha=1;glow(hx,gy-k*24,k*80*pq,hexRgb(c1),.6);glow(hx,gy-k*10,k*40*pq,hexRgb(c2),.7);}
-  ctx.globalAlpha=.22*q;ctx.fillStyle=c1;ctx.fillRect(0,0,W,H);
- }else{const n=4+f.big*2;for(let i=0;i<n;i++){const o=(i-(n-1)/2)*k*(5+f.big*1.5)+(((f.sd*7+i*13)%10)-5)*.4*k,hh=k*(14+f.big*12+((f.sd*3+i*5)%7)*.6);spike(hx+o,hh*q,k*(3.6+f.big*1.2),1-p*.5);glow(hx+o,gy-k*4,k*10*q,hexRgb(c2),.35*q);}}
+/* v1207: Cehennem düşman saldırı efektleri (GPT çizimi: lv_hit 5 kare, lv_ult 5x2 kare). Diğer dünyalar sonra. */
+const ETH_ON=true;
+const ethI=()=>{try{const i=DIFFS.indexOf(diffOf(S.zone));return i<0?0:i;}catch(_){return 0;}};
+try{img('a/fx/lv_hit.webp?v=1');img('a/fx/lv_ult.webp?v=1');}catch(_){}
+function ethHit(e,crit){if(!ETH_ON||!e||ethI()!==1)return;e._an=(e._an||0)+1;const ult=e.boss&&(e._sk!=null?!!e._sk:e._an%3===0);
+ fx.push({type:'eth',kind:ult?'u':'h',t:0,dur:ult?1.2:.5,ex:enemyX(),big:(e.boss||crit)?1:0});if(ult)camShake=Math.max(camShake||0,.45);}
+function ethWind(e){}
+function ethDraw(f,k,p){const gy=groundY()+k*2,hx=heroX(),c=320,r=256;ctx.save();ctx.globalAlpha=Math.min(1,(1-p)*4+.2);
+ if(f.kind==='h'){const im=img('a/fx/lv_hit.webp?v=1');if(im&&im.complete&&im.naturalWidth){const fi=Math.min(4,Math.floor(p*5)),w=k*(f.big?64:50),h=w*r/c;ctx.drawImage(im,fi*c,0,c,r,hx-w/2,gy-h,w,h);}}
+ else{const im=img('a/fx/lv_ult.webp?v=1');if(im&&im.complete&&im.naturalWidth){const fi=Math.min(9,Math.floor(p*10)),cx=(fi%5)*c,cy=Math.floor(fi/5)*r;
+  if(fi<5){const h=k*78,w=h*c/r,u=Math.min(1,p/.5),x=f.ex+(hx-f.ex)*u;ctx.translate(x,gy);ctx.scale(-1,1);ctx.drawImage(im,cx,cy,c,r,-w/2,-h,w,h);}
+  else{const w=k*120,h=w*r/c;ctx.drawImage(im,cx,cy,c,r,hx-w/2,gy-h,w,h);}}}
  ctx.restore();}
 function burstAt(x,y,n,col,sp){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:rnd(.4,.9),max:.9,r:rnd(1.5,4),col,g:260});}}
 function glow(x,y,r,rgb,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
