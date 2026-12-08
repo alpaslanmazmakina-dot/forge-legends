@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1211</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1212</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5933,9 +5933,8 @@ function ethDraw(f,k,p){const gy=groundY()+k*3,hx=heroX(),c=320,r=256,hb=f.kind=
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;
  const dr=(im,sx,sy,x,y,w,h,flip,add)=>{ctx.drawImage(im,sx,sy,c,r,x,y,w,h);if(add){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fade*.45;ctx.drawImage(im,sx,sy,c,r,x,y,w,h);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;}};
  if(f.kind==='h'){const im=img('a/fx/lv_hit.webp?v=1');if(im&&im.complete&&im.naturalWidth){const fi=Math.min(4,Math.floor(p*5)),w=k*(f.big?118:88),h=w*r/c;dr(im,fi*c,0,hx-w/2,gy-h+k*4,w,h,false,true);}}
- else{const im=img('a/fx/lv_ult.webp?v=1');if(im&&im.complete&&im.naturalWidth){const fi=Math.min(9,Math.floor(p*10)),cx=(fi%5)*c,cy=Math.floor(fi/5)*r;
-  if(fi<5){const h=k*118,w=h*c/r,u=Math.min(1,p/.5),x=f.ex+(hx-f.ex)*u;ctx.translate(x,gy);ctx.scale(-1,1);dr(im,cx,cy,-w/2,-h,w,h,true,true);}
-  else{const w=k*230,h=w*r/c;dr(im,cx,cy,hx-w/2,gy-h+k*6,w,h,false,true);}}}
+ else{const im=img('a/fx/lv_ult.webp?v=1');if(im&&im.complete&&im.naturalWidth){const fi=5+Math.min(4,Math.floor(p*5)),cx=(fi%5)*c,cy=Math.floor(fi/5)*r;
+  {const w=k*230,h=w*r/c;dr(im,cx,cy,hx-w/2,gy-h+k*6,w,h,false,true);}}}
  ctx.restore();}
 function burstAt(x,y,n,col,sp){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:rnd(.4,.9),max:.9,r:rnd(1.5,4),col,g:260});}}
 function glow(x,y,r,rgb,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
