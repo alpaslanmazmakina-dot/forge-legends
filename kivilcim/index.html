@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1256</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1257</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4936,12 +4936,12 @@ function alignBnk(){try{const es=document.querySelector('.lamparea>.bnkL'),er=do
 addEventListener('resize',()=>setTimeout(alignBnk,60));
 function gnTap(F,it){try{clearTimeout(F._ht);F._ht=setTimeout(()=>F.classList.remove('hit'),680);const q=F.getBoundingClientRect(),c=it?RAR[it.r].c:'#ffd24a';
  F.getAnimations().filter(x=>x.effect&&x.effect.getKeyframes&&x.effect.getKeyframes().some(k=>k.transform)).forEach(x=>x.cancel());
- const cx=q.left+q.width*.5,cy=q.top+q.height*.62,w=document.createElement('div');w.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:9998';
- let h=`<i style="position:absolute;left:${cx}px;top:${cy}px;width:10px;height:10px;margin:-5px;border-radius:50%;border:3px solid ${c};box-shadow:0 0 12px ${c},inset 0 0 8px ${c};animation:gnring .55s ease-out both"></i>`;
+ const cx=q.left+q.width*.42,cy=q.top+q.height*.3,w=document.createElement('div');w.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:9998';
+ let h=`<i style="position:absolute;left:${cx}px;top:${cy}px;width:10px;height:10px;margin:-5px;border-radius:50%;border:3px solid ${c};box-shadow:0 0 12px ${c},inset 0 0 8px ${c};animation:gnring .5s ease-out both"></i>`;
  for(let k=0;k<12;k++){const an=Math.random()*Math.PI*2,d=34+Math.random()*44,sz=6+Math.random()*7;h+=`<i style="position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px;background:${k%3?'#ffe07a':'#fff'};clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px ${c});--dx:${Math.cos(an)*d}px;--dy:${Math.sin(an)*d*.8-14}px;animation:gnspk ${.5+Math.random()*.25}s ease-out ${(Math.random()*.08).toFixed(2)}s both"></i>`;}
  w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),900);}catch(e){}}
 function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,g=R.g||c;
- let x0=r.left+r.width*.5,y0=r.top+r.height*.28;const gf=$('.biglamp .forge.gn');if(gf&&gf.offsetWidth){const q=gf.getBoundingClientRect();x0=q.left+q.width*.4;y0=q.top+q.height*.2;}
+ let x0=r.left+r.width*.5,y0=r.top+r.height*.28;const gf=$('.biglamp .forge.gn');if(gf&&gf.offsetWidth){const q=gf.getBoundingClientRect();x0=q.left+q.width*.42;y0=q.top+q.height*.3;}
  const k=Math.min(innerWidth,480)/480,P=[[x0,y0],[x0+95*k,y0-25*k],[x0+100*k,y0-105*k],[x0+10*k,y0-122*k]];
  const bz=t=>{const u=1-t;return[u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0],u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]];};
  const d=document.createElement('div');d.className='lsmk';d.style.cssText='position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999';document.body.appendChild(d);
@@ -8751,7 +8751,7 @@ html body:not(.dmode) #panel.homep .ggrid .gr.grb{align-content:start!important}
 html body:not(.dmode) #panel.homep .ggrid .gr .gs.gref.bwide{height:calc(var(--gsz)*1.47)!important}
 html body:not(.dmode) #panel.homep .lamparea>.gs.gref.bnkL{height:calc(var(--gsz)*1.47)!important;margin:2px calc(var(--u)*.026 - 2px) 0 0!important}
 html body #panel.homep .lamparea>.gs.bnkL>span.sil,html body #panel.homep .ggrid .gr .gs.bwide>span.sil{top:12%!important;height:76%!important}
-@keyframes gnring{to{transform:scale(11);opacity:0}}@keyframes gnspk{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
+@keyframes gnring{to{transform:scale(6);opacity:0}}@keyframes gnspk{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
 </style>
 
 </body>
