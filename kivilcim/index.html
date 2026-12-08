@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1209</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1210</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4293,7 +4293,7 @@ function admT(k){const ST=Math.max(1,stage());const all=(list,fn)=>{for(const x 
  case 'arts':all(ARTS,x=>{if(!S.arts[x.k])S.arts[x.k]={lv:1};});break;
  case 'relics':all(RELICS,x=>{if(!S.relics[x.k])S.relics[x.k]={lv:1,copies:2};});break;
  case 'souls':all(SOULS,x=>{S.spirits[x.k]=Math.max(10,S.spirits[x.k]||0);});break;
- case 'legset':{let n=0;for(const q of SLOTK){const it=makeItem(ST,false,5);it.slot=q;it.name=pick(PREF[5])+' '+pick(SLOTS[q].names);it.st={};baseSt(it,Math.pow(BAL.gearG,ST-1)*RAR[5].m);it.st.counter=Math.round(rnd(5,8));it.st.cc=Math.round(rnd(4,7));if(better(it))equipItem(it);else sellGive(it);n++;}msg=`🎁 ${n} efsanevi eşya: daha iyiler kuşanıldı, diğerleri satıldı`;break;}
+ case 'legset':{let n=0;for(const q of SLOTK){const it=makeItem(ST,false,5);it.slot=q;it.name=pick(PREF[5])+' '+pick(SLOTS[q].names);it.st={};baseSt(it,Math.pow(BAL.gearG,ST-1)*RAR[5].m);it.st.combo=Math.round(rnd(5,8));it.st.cc=Math.round(rnd(4,7));if(better(it))equipItem(it);else sellGive(it);n++;}msg=`🎁 ${n} efsanevi eşya: daha iyiler kuşanıldı, diğerleri satıldı`;break;}
  case 'qdone':for(const q in S.qc)S.qc[q]=(S.qc[q]||0)+99999;try{dqSync();for(const t of DTASK)S.dq.c[t.k]=99999;for(const t of WTASK)S.wq.c[t.k]=99999;}catch(e){}msg='📋 Görev sayaçları dolduruldu';break;
  case 'd7all':{const D=d7();D.start=Math.floor(dayNo())-6;break;}
  case 'd7done':{const D=d7();D.start=Math.floor(dayNo())-6;for(const q in S.qc)S.qc[q]=(S.qc[q]||0)+99999;admLv(Math.max(S.level,30));break;}
@@ -4322,7 +4322,7 @@ function admT(k){const ST=Math.max(1,stage());const all=(list,fn)=>{for(const x 
    if(z.startsWith('b_')){if(!S.nCls){msg='Önce sınıf seç';break;}S.nBr=z.slice(2);if(S.level<50)admLv(50);msg='Kol: '+narStageName();back();break;}}
   if(k.startsWith('cls_')){S.cls=k.slice(4);S.prevCls=null;if(S.level<CLSLV)admLv(CLSLV);break;}
   if(k.startsWith('look_')){S.look=k.slice(5);break;}
-  if(k.startsWith('item_')){const r=+k.slice(5),ST2=Math.max(1,stage());let n=0;for(const q of SLOTK){const it=makeItem(ST2,false,r);if(it.slot!==q){it.slot=q;it.name=pick(PREF[r]||PREF[0])+' '+pick(SLOTS[q].names);it.st={};baseSt(it,Math.pow(BAL.gearG,ST2-1)*RAR[r].m);}if(better(it))equipItem(it);else sellGive(it);n++;}msg=`🎁 ${n} ${RAR[r].n} eşya: daha iyiler kuşanıldı, diğerleri satıldı`;break;}
+  if(k.startsWith('item_')){const r=+k.slice(5),ST2=Math.max(1,stage());let n=0;for(const q of SLOTK){const it=makeItem(ST2,false,r);if(it.slot!==q){it.slot=q;it.name=pick(PREF[r]||PREF[0])+' '+pick(SLOTS[q].names);it.st={};baseSt(it,Math.pow(BAL.gearG,ST2-1)*RAR[r].m);}it.st.combo=Math.round(rnd(3,5)+r);it.st.cc=Math.round(rnd(3,5)+r);if(better(it))equipItem(it);else sellGive(it);n++;}msg=`🎁 ${n} ${RAR[r].n} eşya: daha iyiler kuşanıldı, diğerleri satıldı`;break;}
   if(k.startsWith('feat_')){admLv(Math.max(S.level,FEAT[k.slice(5)]||1));break;}
   if(k.startsWith('tg_')){const A=S.adm||(S.adm=admDef()),q=k.slice(3);A[q]=!A[q];msg=(A[q]?'✅ Açık: ':'⬜ Kapalı: ')+q;break;}
   if(k.startsWith('spd_')){(S.adm||(S.adm=admDef())).spd=+k.slice(4);msg='⏩ Oyun hızı ×'+k.slice(4);break;}
