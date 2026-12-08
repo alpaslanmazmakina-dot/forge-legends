@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1242</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1243</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4921,7 +4921,7 @@ function forgeHit(it){try{forgeT=performance.now();forgeC=it?RAR[it.r].c:'#ffcf3
  const KC=k=>rr>=2&&k%3===0?`--kc:${forgeC};`:'';const N=Math.min(40,18+rr*3);for(let k=0;k<N;k++){const a=-(4+172*(k+rnd())/N),R=50+rnd()*(60+rr*10);h+=`<i class="fk" style="${KC(k)}--a:${a.toFixed(0)}deg;--d:${R.toFixed(0)}px;--l:${(14+rnd()*20).toFixed(0)}px;--t:${rnd()<.35?3.5:2.2}px;animation-delay:${(D+rnd()*.04).toFixed(2)}s"></i>`;}
  const M=Math.min(26,10+rr*2);for(let k=0;k<M;k++){const a=-Math.PI*(.06+.88*rnd()),R=30+rnd()*(46+rr*8);h+=`<i class="fe" style="${KC(k+1)}--s:${(3.5+rnd()*3.5).toFixed(1)}px;--dx:${(Math.cos(a)*R).toFixed(0)}px;--dy:${(Math.sin(a)*R).toFixed(0)}px;--fy:${(26+rnd()*34).toFixed(0)}px;animation-delay:${(D+.01+rnd()*.06).toFixed(2)}s"></i>`;}
  d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1300);}catch(e){}}
-function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,d=document.createElement('div');d.className='lsmk'+(it.r>=5?' hi':'');d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.28)+'px';const cc=c;d.style.setProperty('--rc',cc);d.style.setProperty('--rg',R.g||c);
+function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;$('.lsmk')?.remove();const r=L.getBoundingClientRect(),R=RAR[it.r],c=R.c,d=document.createElement('div');d.className='lsmk'+(it.r>=5?' hi':'');{const gf=$('.biglamp .forge.gn');if(gf&&gf.offsetWidth){const q=gf.getBoundingClientRect();d.style.left=(q.left+q.width*.4)+'px';d.style.top=(q.top+q.height*.2)+'px';}else{d.style.left=(r.left+r.width*.5)+'px';d.style.top=(r.top+r.height*.28)+'px';}}const cc=c;d.style.setProperty('--rc',cc);d.style.setProperty('--rg',R.g||c);
  d.innerHTML=`<svg class="ltail" viewBox="0 0 120 120"><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".75"/><path d="M70 115 C 20 105, 10 80, 30 70 S 60 55, 40 40 S 30 15, 60 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg><div class="lswirl"></div><div class="lcloud"><i></i><i></i><i></i><i></i></div><div class="lstr"></div><div class="litem">${itemImg(it,58)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
 let spT=0,spAcc=[0,0];
 /* v615: LoM gibi satış patlaması — örsten yeşil toplar + altınlar fışkırır, saçılır, sonra üstteki altın/seviye çubuğuna uçar */
@@ -4938,7 +4938,7 @@ function sellOrbs(r,G,X){try{const cx=r.left+r.width/2,cy=r.top+r.height*.4,gE=$
  const nx=Math.min(9,4+Math.floor(Math.log10(1+X))),ng=Math.min(5,2+Math.floor(Math.log10(1+G)/1.5));
  for(let i=0;i<nx;i++)mk('xp',i);for(let i=0;i<ng;i++)mk('gd',i+nx);}catch(e){}}
 function sellPop(g,x){spAcc[0]+=g;spAcc[1]+=x;const now=Date.now();if(now-spT<180)return;spT=now;const G=spAcc[0],X=spAcc[1];spAcc=[0,0];
- if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if(!L||!L.offsetWidth)return;const r=L.getBoundingClientRect();
+ if(tab!=='home'||ovOpen())return;const L=$('.biglamp .forge.gn')||$('.biglamp');if(!L||!L.offsetWidth)return;const r=L.getBoundingClientRect();
  sellOrbs(r,G,X);
  [[X,'xp'],[G,'gd']].forEach(([v,c],j)=>{for(let i=0;i<(c==='xp'?3:1);i++){const d=document.createElement('div');d.className='spop '+c;d.textContent='+'+fmt(Math.max(1,Math.round(c==='xp'?v/3:v)));const dx=(Math.random()*2-1)*90,dy=-40-Math.random()*70;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.35)+'px';d.style.setProperty('--dx',dx+'px');d.style.setProperty('--dy',dy+'px');d.style.animationDelay=(i*.08+j*.05)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),1400);}});}
 function bagFullMsg(){toast('🎒 Çanta doldu! Otomatik vuruş durdu. Çantadan eşya sat ya da kuşan.','#ff9aa6');sfx('rare');try{if(tab==='home'&&!ovOpen()&&$('#modal').style.display!=='flex')openBag();}catch(e){}}
