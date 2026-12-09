@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1268</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1269</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4948,12 +4948,12 @@ function lampSmoke(it){if(tab!=='home'||ovOpen())return;const L=$('.biglamp');if
  const KP=[[0,0],[55,27],[79,60],[11,64],[-5,91],[-9,124]].map(p=>[p[0]*k,-p[1]*k]),PE=[KP[0],...KP,KP[KP.length-1]],cr=(p0,p1,p2,p3,t)=>p0.map((_,j)=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t*t+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t*t*t)),
  SP=[];for(let i=0;i<KP.length-1;i++)for(let j=0;j<14;j++)SP.push(cr(PE[i],PE[i+1],PE[i+2],PE[i+3],j/14));SP.push(KP[KP.length-1]);
  const cum=[0];for(let i=1;i<SP.length;i++)cum.push(cum[i-1]+Math.hypot(SP[i][0]-SP[i-1][0],SP[i][1]-SP[i-1][1]));const TL=cum[cum.length-1],at=f=>{const l=f*TL;let i=1;while(i<cum.length-1&&cum[i]<l)i++;const u=(l-cum[i-1])/((cum[i]-cum[i-1])||1);return[SP[i-1][0]+(SP[i][0]-SP[i-1][0])*u,SP[i-1][1]+(SP[i][1]-SP[i-1][1])*u];};
- const U='a/fx/puf3.webp?v=1',NP=17;
- for(let i=0;i<NP;i++){const t=i/(NP-1),[px,py]=at(t),sz=(30+26*Math.sin(Math.PI*Math.min(1,t*.9+.1))+Math.random()*8)*k,sx=(i%3)*50,del=t*470+Math.random()*30,
+ const U='a/fx/puf6.webp?v=1',NP=17;
+ for(let i=0;i<NP;i++){const t=i/(NP-1),[px,py]=at(t),sz=(36+30*Math.sin(Math.PI*Math.min(1,t*.9+.1))+Math.random()*8)*k,sx=[0,2,4][i%3]*20,del=t*470+Math.random()*30,
   wr=document.createElement('div');wr.style.cssText=`position:absolute;left:${x0+px+(Math.random()-.5)*8*k}px;top:${y0+py+(Math.random()-.5)*8*k}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px;isolation:isolate;filter:drop-shadow(0 0 5px ${c});opacity:0`;
-  const l1=document.createElement('div'),l2=document.createElement('div'),bp=`background-size:300% 100%;background-position:${sx}% 0;background-repeat:no-repeat;`;
+  const l1=document.createElement('div'),l2=document.createElement('div'),bp=`background-size:600% 100%;background-position:${sx}% 0;background-repeat:no-repeat;`;
   l1.style.cssText=`position:absolute;inset:0;background-image:url(${U});`+bp;
-  l2.style.cssText=`position:absolute;inset:0;background:${c};mix-blend-mode:color;-webkit-mask:url(${U}) ${sx}% 0/300% 100% no-repeat;mask:url(${U}) ${sx}% 0/300% 100% no-repeat`;
+  l2.style.cssText=`position:absolute;inset:0;background:${c};mix-blend-mode:color;-webkit-mask:url(${U}) ${sx}% 0/600% 100% no-repeat;mask:url(${U}) ${sx}% 0/600% 100% no-repeat`;
   wr.appendChild(l1);wr.appendChild(l2);d.appendChild(wr);const rot=(Math.random()-.5)*60,dy=-(8+Math.random()*10)*k;
   wr.animate([{transform:`translate(0,0) scale(.25) rotate(${rot}deg)`,opacity:0},{transform:`translate(0,${dy*.3}px) scale(1) rotate(${rot*.5}deg)`,opacity:1,offset:.3},{transform:`translate(0,${dy*.7}px) scale(1.1) rotate(0deg)`,opacity:.95,offset:.65},{transform:`translate(0,${dy}px) scale(1.35)`,opacity:0}],{duration:900+t*250,delay:del,easing:'ease-out',fill:'both'});}
  for(let i=0;i<9;i++){const t=.1+i*.1,[qx,qy]=at(t),s2=document.createElement('i'),sz=(5+Math.random()*5)*k;s2.style.cssText=`position:absolute;left:${x0+qx}px;top:${y0+qy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px ${c});opacity:0`;d.appendChild(s2);
