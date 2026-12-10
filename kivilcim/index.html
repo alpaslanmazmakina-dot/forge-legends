@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1275</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1276</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4848,7 +4848,7 @@ function update(dt){smartTick(dt);if(S.cls==='war'&&S.level>=70){wShT+=dt;if(wSh
    if(E.lunge>=0){const p0=E.lunge;E.lunge+=dt*(E.cr?1.25:1.6);
     if(p0<.5&&E.lunge>=.5){
      if(Math.random()*100<C.evade){nums.push({x:heroX(),y:groundY()-HH()*.42,txt:'Kaçındı',col:'#bfe8ff',size:14,t:0});try{window.ARC30&&ARC30.play('jump');}catch(e){}}
-     else{const ecr=E.cr!=null?E.cr:yCrit(E.boss);const d=(E.mul||1)*E.atk*rnd(.9,1.1)*(ecr?1.6:1)*(1-(C.dmgR||0)/100)*Math.max(.35,1-(C.def||0)/((C.def||0)+E.atk*6*DFK/HPK))*(shieldT>0?.5:1);{let dd=d;if(C.blk>0&&Math.random()*100<C.blk){dd*=.5;nums.push({x:heroX(),y:groundY()-HH()*.62,txt:'Blok',col:'#b9d6ff',size:13,t:0});}if(S.cls==='war'&&S.level>=100)dd*=1-.02*Math.floor((1-hero.hp/C.hp)*10);if(wShield>0){const a=Math.min(wShield,dd);wShield-=a;dd-=a;if(a>0)nums.push({x:heroX(),y:groundY()-HH()*.4,txt:'🛡️'+fmt(a),col:'#9fd8ff',size:13,t:0});}if(DEV&&S.adm&&S.adm.god)dd=0;hero.hp-=dd;}hero.flash=.15;potCheck();if(ecr){try{window.ARC30&&ARC30.play('stun');}catch(e){}sfxAt('x_crit','h',{sz:44,dur:.5});sfx('crit');camShake=Math.max(camShake||0,.35);hero.flash=.3;burstAt(heroX(),groundY()-HH()*.2,16,'#ff4a3a',200);}else sfxAt('x_hit','h',{sz:30,flip:true,dur:.35});sfx('hurt');try{ethHit(E,ecr);}catch(_e){}nums.push({x:heroX()+(NAR?rnd(-6,6):0),y:groundY()-HH()*(NAR?.5:.4),txt:(ecr?'KRİTİK ':NAR?'':'-')+fmt(d),col:NAR?(ecr?'#ffb0b0':'#ffffff'):ecr?'#ff3a4a':'#ff6b7a',size:ecr?19:14,t:0});if(E&&E.sp==='poison'){hero.hpz={t:3,dps:C.hp*.015};bvx('poison','h');sfx('poison');}if(hero.hp<=0){heroDie();return;}}
+     else{const ecr=E.cr!=null?E.cr:yCrit(E.boss);const d=(E.mul||1)*E.atk*rnd(.9,1.1)*(ecr?1.6:1)*(1-(C.dmgR||0)/100)*Math.max(.35,1-(C.def||0)/((C.def||0)+E.atk*6*DFK/HPK))*(shieldT>0?.5:1);{let dd=d;if(C.blk>0&&Math.random()*100<C.blk){dd*=.5;nums.push({x:heroX(),y:groundY()-HH()*.62,txt:'Blok',col:'#b9d6ff',size:13,t:0});}if(S.cls==='war'&&S.level>=100)dd*=1-.02*Math.floor((1-hero.hp/C.hp)*10);if(wShield>0){const a=Math.min(wShield,dd);wShield-=a;dd-=a;if(a>0)nums.push({x:heroX(),y:groundY()-HH()*.4,txt:'🛡️'+fmt(a),col:'#9fd8ff',size:13,t:0});}if(DEV&&S.adm&&S.adm.god)dd=0;hero.hp-=dd;}hero.flash=.15;potCheck();if(ecr){try{window.ARC30&&ARC30.play('stun');}catch(e){}sfxAt('x_crit','h',{sz:44,dur:.5});sfx('crit');camShake=Math.max(camShake||0,.35);hero.flash=.3;burstAt(heroX(),groundY()-HH()*.2,16,'#ff4a3a',200);}else if(!String(E.type).startsWith('Z_cin'))sfxAt('x_hit','h',{sz:30,flip:true,dur:.35});sfx('hurt');try{ethHit(E,ecr);}catch(_e){}nums.push({x:heroX()+(NAR?rnd(-6,6):0),y:groundY()-HH()*(NAR?.5:.4),txt:(ecr?'KRİTİK ':NAR?'':'-')+fmt(d),col:NAR?(ecr?'#ffb0b0':'#ffffff'):ecr?'#ff3a4a':'#ff6b7a',size:ecr?19:14,t:0});if(E&&E.sp==='poison'){hero.hpz={t:3,dps:C.hp*.015};bvx('poison','h');sfx('poison');}if(hero.hp<=0){heroDie();return;}}
      if(Math.random()*100<C.counter){damage(C.atk*C.cntM*rnd(.9,1.1),false,false,'KARŞI','#ff9a6a');}
     }
     if(E&&E.lunge>=1){E.lunge=-1;E.turn='h';}}
@@ -6785,10 +6785,13 @@ function drawCrowd(t){if(dun||!Q.length||runT>0)return;const k=KH(),base=W*.72,g
   drawEnemyShape({type:f.type,ph:f.ph+t*.5,col:f.col,state:'idle',lunge:-1,flash:0,stun:0,boss:false},k,t+i*.37);ctx.filter='none';ctx.restore();
   {const w=W*.06,by=y-k*26,r=Math.max(0,f.hp/f.max);ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(x-w/2-1,by-1,w+2,7,3);ctx.fill();ctx.fillStyle='#e8414f';ctx.beginPath();ctx.roundRect(x-w/2,by,w*r,5,2);ctx.fill();}}
  ctx.globalAlpha=1;}
-/* v1275 Cin Tapınağı efektleri: vuruş (mavi patlama) ve boss yeteneği (Cin Özü patlaması, kahramanın üstünde) */
+/* v1276 Cin Tapınağı efektleri: vuruş (mavi patlama) ve boss yeteneği (Cin Özü patlaması, kahramanın üstünde) */
 function cinFx(E,ih){if(E.state==='dead')return;const draw=(f,idx,cx,cy,w)=>{const im=img(f);if(!im||!im.complete||!im.naturalWidth)return;const c=idx%4,r=Math.floor(idx/4),cw=im.naturalWidth/4,ch=im.naturalHeight/2;ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(im,c*cw,r*ch,cw,ch,cx-w/2,cy-w*.96,w,w);ctx.restore();};
  if(E._sk&&E.lunge>=0){const dx=heroX()-enemyX();draw('a/fx/cin_skl.webp?v=1',Math.min(7,Math.floor(E.lunge*8)),dx,k0()*2,ih*1.7);}
- else if(E.flash>0){const p=1-Math.min(1,E.flash/.12);draw('a/fx/cin_hit.webp?v=1',4+Math.min(3,Math.floor(p*4)),-ih*.05,-ih*.18,ih*.95);}}
+ else if(E.lunge>=.5){const dx=heroX()-enemyX(),p=Math.min(.999,(E.lunge-.5)/.45),hy=-HH()*.38,w=KH()*62,t=String(E.type);
+  if(t==='Z_cin2')draw('a/fx/cin_hit.webp?v=1',4+Math.floor(p*4),dx,hy,w*1.1);
+  else{draw('a/fx/cin_hit.webp?v=1',Math.floor(p*4),dx,hy,w*(E.boss?1.5:1.1));if(E.boss)draw('a/fx/cin_hit.webp?v=1',4+Math.floor(p*4),dx,hy,w*1.2);}}
+ if(E.flash>0&&!(E._sk&&E.lunge>=0)){const p=1-Math.min(1,E.flash/.12);draw('a/fx/cin_hit.webp?v=1',4+Math.min(3,Math.floor(p*4)),-ih*.05,-ih*.18,ih*.95);}}
 const k0=()=>0;
 function drawEnemy(t){
  if(!E)return;const x=enemyX(),y=groundY();let k=KH();const sc=E.boss?2.4:1.4;
@@ -8765,7 +8768,7 @@ html body:not(.dmode) #panel.homep .lamparea>.gs.gref.bnkL{height:calc(var(--gsz
 html body #panel.homep .lamparea>.gs.bnkL>span.sil,html body #panel.homep .ggrid .gr .gs.bwide>span.sil{top:12%!important;height:76%!important}
 @keyframes gnring{to{transform:scale(6);opacity:0}}@keyframes gnspk{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
 
-/* v1275 Cin Tapınağı kartı: yeni boss portresi */
+/* v1276 Cin Tapınağı kartı: yeni boss portresi */
 .zc[data-k=lamp] .zbs{background-image:url(a/mon/z_cinlord_i.webp?v=1)!important;background-size:500% auto!important;background-repeat:no-repeat!important;animation:zcin 1.6s steps(1) infinite!important;transform:scale(1.25)!important;transform-origin:30% 100%!important;filter:drop-shadow(0 .6cqw .6cqw #0008) drop-shadow(0 0 2cqw #ff7a4a88)!important}
 @keyframes zcin{0%{background-position:0 0}12.5%{background-position:25% 0}25%{background-position:50% 0}37.5%{background-position:75% 0}50%{background-position:100% 0}62.5%{background-position:75% 0}75%{background-position:50% 0}87.5%{background-position:25% 0}}@keyframes zbob{50%{translate:0 -1cqw}}
 #zlv .zlf[data-k=lamp] .zlbs{background-image:url(a/mon/z_cinlord_i.webp?v=1)!important;background-size:500% auto!important;background-repeat:no-repeat!important;animation:zcin 1.6s steps(1) infinite!important;filter:drop-shadow(0 1cqw 1cqw #000a) drop-shadow(0 0 3cqw #ff7a4a88)!important;transform:scale(.92);transform-origin:50% 100%}
