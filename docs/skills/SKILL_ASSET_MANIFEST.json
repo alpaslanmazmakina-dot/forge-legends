@@ -1,0 +1,544 @@
+{
+ "sheet_cell": 256,
+ "sheet_size": [
+  1024,
+  512
+ ],
+ "cast_cell": 277,
+ "packing": "Artifact dosya sınırı (512) nedeniyle her yeteneğin sheetleri TEK atlasta birleştirilir: a/sk/<id>.webp = sheetler dikey yığın (1024 x 512*N). İkonlar tek dosya a/sk/ik.webp (grid 160x160). Cast: a/sk/cast.webp. Durum: a/sk/st.webp.",
+ "skills": [
+  {
+   "id": "fireball",
+   "atlas": "a/sk/fireball.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "fireball_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "release",
+     "file": "fireball_release_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "projectile",
+     "file": "fireball_projectile_vfx.png",
+     "row": 2,
+     "reuse": "a/fx/cin_fb.webp satır 1 (mevcut) — yeniden üretme"
+    },
+    {
+     "part": "impact",
+     "file": "fireball_impact_vfx.png",
+     "row": 3,
+     "reuse": "a/fx/cin_fb.webp satır 2 (mevcut) — yeniden üretme"
+    }
+   ],
+   "icon": "a/sk/ik.webp#fireball"
+  },
+  {
+   "id": "ice_lance",
+   "atlas": "a/sk/ice_lance.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "ice_lance_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "release",
+     "file": "ice_lance_release_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "projectile",
+     "file": "ice_lance_projectile_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "ice_lance_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#ice_lance"
+  },
+  {
+   "id": "thunder_strike",
+   "atlas": "a/sk/thunder_strike.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "thunder_strike_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "release",
+     "file": "thunder_strike_release_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "projectile",
+     "file": "thunder_strike_projectile_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "thunder_strike_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#thunder_strike"
+  },
+  {
+   "id": "shadow_orb",
+   "atlas": "a/sk/shadow_orb.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "shadow_orb_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "release",
+     "file": "shadow_orb_release_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "projectile",
+     "file": "shadow_orb_projectile_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "shadow_orb_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#shadow_orb"
+  },
+  {
+   "id": "holy_ray",
+   "atlas": "a/sk/holy_ray.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "holy_ray_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "release",
+     "file": "holy_ray_release_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "projectile",
+     "file": "holy_ray_projectile_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "holy_ray_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#holy_ray"
+  },
+  {
+   "id": "meteor_rain",
+   "atlas": "a/sk/meteor_rain.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "meteor_rain_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "ground_warning",
+     "file": "meteor_rain_ground_warning_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "falling_or_main",
+     "file": "meteor_rain_main_vfx.png",
+     "row": 2,
+     "reuse": "a/fx/cin_met.webp satır 1 (mevcut)"
+    },
+    {
+     "part": "impact",
+     "file": "meteor_rain_impact_vfx.png",
+     "row": 3,
+     "reuse": "a/fx/cin_met.webp satır 2 (mevcut)"
+    },
+    {
+     "part": "persistent",
+     "file": "meteor_rain_area_loop_vfx.png",
+     "row": 4,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#meteor_rain"
+  },
+  {
+   "id": "blizzard",
+   "atlas": "a/sk/blizzard.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "blizzard_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "ground_warning",
+     "file": "blizzard_ground_warning_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "falling_or_main",
+     "file": "blizzard_main_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "blizzard_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    },
+    {
+     "part": "persistent",
+     "file": "blizzard_area_loop_vfx.png",
+     "row": 4,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#blizzard"
+  },
+  {
+   "id": "toxic_cloud",
+   "atlas": "a/sk/toxic_cloud.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "toxic_cloud_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "ground_warning",
+     "file": "toxic_cloud_ground_warning_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "falling_or_main",
+     "file": "toxic_cloud_main_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "toxic_cloud_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    },
+    {
+     "part": "persistent",
+     "file": "toxic_cloud_area_loop_vfx.png",
+     "row": 4,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#toxic_cloud"
+  },
+  {
+   "id": "void_vortex",
+   "atlas": "a/sk/void_vortex.webp",
+   "sheets": [
+    {
+     "part": "charge",
+     "file": "void_vortex_charge_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "ground_warning",
+     "file": "void_vortex_ground_warning_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "falling_or_main",
+     "file": "void_vortex_main_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "impact",
+     "file": "void_vortex_impact_vfx.png",
+     "row": 3,
+     "reuse": null
+    },
+    {
+     "part": "persistent",
+     "file": "void_vortex_area_loop_vfx.png",
+     "row": 4,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#void_vortex"
+  },
+  {
+   "id": "berserk_mode",
+   "atlas": "a/sk/berserk_mode.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "berserk_mode_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "berserk_mode_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "berserk_mode_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "berserk_mode_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#berserk_mode"
+  },
+  {
+   "id": "crit_focus",
+   "atlas": "a/sk/crit_focus.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "crit_focus_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "crit_focus_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "crit_focus_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "crit_focus_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#crit_focus"
+  },
+  {
+   "id": "mana_shield",
+   "atlas": "a/sk/mana_shield.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "mana_shield_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "mana_shield_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "mana_shield_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "mana_shield_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#mana_shield"
+  },
+  {
+   "id": "heal_light",
+   "atlas": "a/sk/heal_light.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "heal_light_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "heal_light_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "heal_light_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "heal_light_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#heal_light"
+  },
+  {
+   "id": "regen_bloom",
+   "atlas": "a/sk/regen_bloom.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "regen_bloom_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "regen_bloom_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "regen_bloom_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "regen_bloom_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#regen_bloom"
+  },
+  {
+   "id": "divine_aegis",
+   "atlas": "a/sk/divine_aegis.webp",
+   "sheets": [
+    {
+     "part": "activation",
+     "file": "divine_aegis_activation_vfx.png",
+     "row": 0,
+     "reuse": null
+    },
+    {
+     "part": "loop_back",
+     "file": "divine_aegis_loop_back_vfx.png",
+     "row": 1,
+     "reuse": null
+    },
+    {
+     "part": "loop_front",
+     "file": "divine_aegis_loop_front_vfx.png",
+     "row": 2,
+     "reuse": null
+    },
+    {
+     "part": "end",
+     "file": "divine_aegis_end_vfx.png",
+     "row": 3,
+     "reuse": null
+    }
+   ],
+   "icon": "a/sk/ik.webp#divine_aegis"
+  }
+ ],
+ "shared": [
+  {
+   "id": "cast_single",
+   "file": "cast_single.png",
+   "cell": 277,
+   "frames": 6
+  },
+  {
+   "id": "cast_raise",
+   "file": "cast_raise.png",
+   "cell": 277,
+   "frames": 8
+  },
+  {
+   "id": "cast_slam",
+   "file": "cast_slam.png",
+   "cell": 277,
+   "frames": 6
+  },
+  {
+   "id": "status_freeze",
+   "file": "status_freeze_vfx.png"
+  },
+  {
+   "id": "status_poison",
+   "file": "status_poison_vfx.png"
+  },
+  {
+   "id": "status_burn",
+   "file": "status_burn_vfx.png"
+  },
+  {
+   "id": "status_stun",
+   "file": "status_stun_vfx.png"
+  },
+  {
+   "id": "status_slow",
+   "file": "status_slow_vfx.png"
+  },
+  {
+   "id": "status_defbreak",
+   "file": "status_defbreak_vfx.png"
+  }
+ ]
+}

@@ -1,0 +1,556 @@
+{
+ "version": 1,
+ "notes": "Mevcut SKS (19) korunur, 15 yeni genel yetenek eklenir. Hasar: m = rarity_pps*cd (A) / *0.8 hedef başı (B). Sınıf yeteneği Kan İmparatorluğu AYRI kalır.",
+ "rarity": [
+  "Normal",
+  "Üstün",
+  "Kaliteli",
+  "Nadir",
+  "Olağanüstü",
+  "Efsanevi",
+  "Ölümsüz"
+ ],
+ "rarity_pps": [
+  0.37,
+  0.45,
+  0.6,
+  0.65,
+  0.85,
+  1.05,
+  1.2
+ ],
+ "categories": {
+  "A": "Tek hedefli saldırı",
+  "B": "Alan etkili saldırı (AOE)",
+  "C": "Self buff",
+  "D": "Savunma / iyileştirme",
+  "E": "Kontrol / zayıflatma"
+ },
+ "existing": [
+  {
+   "id": "sprout",
+   "tr": "Filiz Atışı",
+   "cat": "A",
+   "r": 0,
+   "icon": "a/i/bk_sprout.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "bomb",
+   "tr": "Mantı Bombası",
+   "cat": "B",
+   "r": 0,
+   "icon": "a/i/bk_bomb.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "combo",
+   "tr": "Mantı Kombosu",
+   "cat": "A",
+   "r": 0,
+   "icon": "a/i/bk_combo.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "thorn",
+   "tr": "Diken Topluluğu",
+   "cat": "E",
+   "r": 1,
+   "icon": "a/i/bk_thorn.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "leaf",
+   "tr": "Yaprak Fırtınası",
+   "cat": "B",
+   "r": 1,
+   "icon": "a/i/bk_leaf.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "claw",
+   "tr": "Kızıl Pençe",
+   "cat": "A",
+   "r": 2,
+   "icon": "a/i/bk_claw.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "haste",
+   "tr": "Hızlı Güçlendirici",
+   "cat": "C",
+   "r": 2,
+   "icon": "a/i/bk_haste.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "pearl",
+   "tr": "Deniz Boncuğu",
+   "cat": "E",
+   "r": 3,
+   "icon": "a/i/bk_pearl.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "icef",
+   "tr": "Buz Çiçeği",
+   "cat": "E",
+   "r": 3,
+   "icon": "a/i/bk_icef.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "bat",
+   "tr": "Yarasa İzi",
+   "cat": "B",
+   "r": 4,
+   "icon": "a/i/bk_bat.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "pflame",
+   "tr": "Mor Alev",
+   "cat": "A",
+   "r": 4,
+   "icon": "a/i/bk_pflame.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "fog",
+   "tr": "Baş Döndürücü Büyü",
+   "cat": "E",
+   "r": 5,
+   "icon": "a/i/bk_fog.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "ghost",
+   "tr": "Belirsiz Kader",
+   "cat": "A",
+   "r": 5,
+   "icon": "a/i/bk_ghost.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "storm",
+   "tr": "Fırtına Geçişi",
+   "cat": "C",
+   "r": 5,
+   "icon": "a/i/bk_storm.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "flash",
+   "tr": "Şimşek Baskını",
+   "cat": "D",
+   "r": 6,
+   "icon": "a/i/bk_flash.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "lock",
+   "tr": "Yüz Darbe Bin Kilit",
+   "cat": "D",
+   "r": 6,
+   "icon": "a/i/bk_lock.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "moon",
+   "tr": "Kanlı Ay Düşüşü",
+   "cat": "B",
+   "r": 6,
+   "icon": "a/i/bk_moon.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "web",
+   "tr": "Evrensel Ağ",
+   "cat": "C",
+   "r": 6,
+   "icon": "a/i/bk_web.webp",
+   "note": "görseller korunur"
+  },
+  {
+   "id": "crown",
+   "tr": "Atalar'ın İlahi İradesi",
+   "cat": "C",
+   "r": 6,
+   "icon": "a/i/bk_crown.webp",
+   "note": "görseller korunur"
+  }
+ ],
+ "new": [
+  {
+   "id": "fireball",
+   "tr": "Ateş Topu",
+   "en": "Fireball",
+   "r": 1,
+   "cat": "A",
+   "el": "fire",
+   "cd": 10,
+   "cast": 500,
+   "tg": 1,
+   "hits": 1,
+   "aoe": 0,
+   "pal": "orange-red fire ball with a white-yellow core and a faint blue-purple edge flame",
+   "look": "a fat round comet-like fireball, flame tail streaming behind, embers",
+   "eff": "Yanma: 3 sn, saniyede %12 hasar",
+   "m": 4.5,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Üstün"
+  },
+  {
+   "id": "ice_lance",
+   "tr": "Buz Mızrağı",
+   "en": "Ice Lance",
+   "r": 2,
+   "cat": "A",
+   "el": "ice",
+   "cd": 11,
+   "cast": 450,
+   "tg": 1,
+   "hits": 1,
+   "aoe": 0,
+   "pal": "icy cyan and white with deep blue edges and frost sparkles",
+   "look": "a long crystalline ice spear with spiral frost trail",
+   "eff": "Yavaşlatma %30, 2 sn",
+   "m": 6.6,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Kaliteli"
+  },
+  {
+   "id": "thunder_strike",
+   "tr": "Yıldırım Darbesi",
+   "en": "Thunder Strike",
+   "r": 3,
+   "cat": "A",
+   "el": "bolt",
+   "cd": 14,
+   "cast": 600,
+   "tg": 1,
+   "hits": 1,
+   "aoe": 0,
+   "pal": "electric yellow and white with violet arcs",
+   "look": "a thick jagged lightning bolt falling from the sky onto one target",
+   "eff": "Sersemletme 1 sn",
+   "m": 9.1,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Nadir"
+  },
+  {
+   "id": "shadow_orb",
+   "tr": "Karanlık Enerji Küresi",
+   "en": "Shadow Orb",
+   "r": 4,
+   "cat": "A",
+   "el": "dark",
+   "cd": 13,
+   "cast": 550,
+   "tg": 1,
+   "hits": 2,
+   "aoe": 0,
+   "pal": "deep purple and magenta with black core and pink rim light",
+   "look": "a swirling dark energy sphere with orbiting wisps and tiny skull-less spirit sparks",
+   "eff": "Savunma azaltma %15, 4 sn",
+   "m": 11.0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Olağanüstü"
+  },
+  {
+   "id": "holy_ray",
+   "tr": "Kutsal Işın",
+   "en": "Holy Ray",
+   "r": 5,
+   "cat": "A",
+   "el": "holy",
+   "cd": 17,
+   "cast": 700,
+   "tg": 1,
+   "hits": 3,
+   "aoe": 0,
+   "pal": "warm gold and white with soft cyan halo",
+   "look": "a thick beam of golden holy light with feather-like sparkles and a ring flare at the source",
+   "eff": "Boss üzerinde +%15 hasar (Kutsal damga)",
+   "m": 17.9,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Efsanevi"
+  },
+  {
+   "id": "meteor_rain",
+   "tr": "Meteor Yağmuru",
+   "en": "Meteor Rain",
+   "r": 4,
+   "cat": "B",
+   "el": "fire",
+   "cd": 18,
+   "cast": 700,
+   "tg": 5,
+   "hits": 4,
+   "aoe": 1,
+   "pal": "molten orange-red meteors with smoky dark rocks and yellow cores",
+   "look": "four flaming rock meteors falling diagonally, each ending in a crater burst",
+   "eff": "Yanma 3 sn",
+   "m": 12.2,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Olağanüstü"
+  },
+  {
+   "id": "blizzard",
+   "tr": "Buz Fırtınası",
+   "en": "Blizzard",
+   "r": 3,
+   "cat": "B",
+   "el": "ice",
+   "cd": 16,
+   "cast": 650,
+   "tg": 5,
+   "hits": 5,
+   "aoe": 1,
+   "pal": "cyan white snow with ice shards and pale blue swirl",
+   "look": "a swirling snowstorm vortex with flying ice shards over a frosty ground circle",
+   "eff": "Yavaşlatma %35, 3 sn",
+   "m": 8.3,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Nadir"
+  },
+  {
+   "id": "toxic_cloud",
+   "tr": "Zehir Bulutu",
+   "en": "Toxic Cloud",
+   "r": 2,
+   "cat": "B",
+   "el": "poison",
+   "cd": 15,
+   "cast": 600,
+   "tg": 5,
+   "hits": 6,
+   "aoe": 1,
+   "pal": "acid green and purple bubbles with sickly yellow highlights",
+   "look": "a bubbling poison gas cloud with skull-free bubbles and green drip splashes",
+   "eff": "Zehir: 5 sn, saniyede %10",
+   "m": 7.2,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Kaliteli"
+  },
+  {
+   "id": "void_vortex",
+   "tr": "Karanlık Girdap",
+   "en": "Void Vortex",
+   "r": 5,
+   "cat": "B",
+   "el": "dark",
+   "cd": 22,
+   "cast": 800,
+   "tg": 5,
+   "hits": 6,
+   "aoe": 1,
+   "pal": "violet and indigo spiral with magenta edge glow and black center",
+   "look": "a swirling black hole vortex pulling in purple particles, ground ring of runes",
+   "eff": "Düşmanları merkeze çeker, sersemletme 0.5 sn",
+   "m": 18.5,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Efsanevi"
+  },
+  {
+   "id": "berserk_mode",
+   "tr": "Öfke Modu",
+   "en": "Berserk Mode",
+   "r": 4,
+   "cat": "C",
+   "el": "blood",
+   "cd": 24,
+   "cast": 450,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "crimson red and orange with dark red smoke and white sparks",
+   "look": "a fiery red rage aura rising around the hero with angry flame wisps",
+   "eff": "Saldırı gücü +%35, saldırı hızı +%20, 8 sn",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Olağanüstü"
+  },
+  {
+   "id": "crit_focus",
+   "tr": "Kritik Odak",
+   "en": "Crit Focus",
+   "r": 3,
+   "cat": "C",
+   "el": "bolt",
+   "cd": 20,
+   "cast": 400,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "bright gold and white with thin cyan lines",
+   "look": "a sharp focused crosshair ring with golden light streaks around the hero",
+   "eff": "Kritik şansı +%20, kritik hasarı +%30, 8 sn",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Nadir"
+  },
+  {
+   "id": "mana_shield",
+   "tr": "Büyülü Kalkan",
+   "en": "Arcane Shield",
+   "r": 2,
+   "cat": "D",
+   "el": "arcane",
+   "cd": 22,
+   "cast": 450,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "royal blue and cyan with white hex-pattern highlights",
+   "look": "a translucent hexagon-patterned magic bubble shield around the hero",
+   "eff": "Maksimum canın %25'i kadar kalkan, 6 sn",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Kaliteli"
+  },
+  {
+   "id": "heal_light",
+   "tr": "Şifa Işığı",
+   "en": "Healing Light",
+   "r": 1,
+   "cat": "D",
+   "el": "holy",
+   "cd": 18,
+   "cast": 500,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "soft green and gold with white sparkles",
+   "look": "warm green-gold light pillar with floating plus-shaped sparkles and leaves",
+   "eff": "Anında maksimum canın %20'sini yeniler",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Üstün"
+  },
+  {
+   "id": "regen_bloom",
+   "tr": "Yenilenme Çiçeği",
+   "en": "Regen Bloom",
+   "r": 3,
+   "cat": "D",
+   "el": "nature",
+   "cd": 26,
+   "cast": 500,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "fresh green and pink petals with golden pollen",
+   "look": "a glowing flower blooming at the hero's feet releasing healing petals",
+   "eff": "8 sn boyunca saniyede maks. canın %4'ü",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Nadir"
+  },
+  {
+   "id": "divine_aegis",
+   "tr": "İlahi Siper",
+   "en": "Divine Aegis",
+   "r": 6,
+   "cat": "D",
+   "el": "holy",
+   "cd": 40,
+   "cast": 600,
+   "tg": 0,
+   "hits": 0,
+   "aoe": 0,
+   "pal": "radiant gold, white and rose-gold with feather wings",
+   "look": "a golden angelic shield with feather wings and halo ring",
+   "eff": "3 sn dokunulmazlık, ardından 5 sn %30 hasar azaltma",
+   "m": 0,
+   "lv": {
+    "max": 30,
+    "per_level": "+%12 (mevcut BKM formülü)",
+    "copies_merge": "mevcut kopya birleştirme sistemi"
+   },
+   "rarity": "Ölümsüz"
+  }
+ ],
+ "status": [
+  {
+   "id": "freeze",
+   "tr": "Donma"
+  },
+  {
+   "id": "poison",
+   "tr": "Zehirlenme"
+  },
+  {
+   "id": "burn",
+   "tr": "Yanma"
+  },
+  {
+   "id": "stun",
+   "tr": "Sersemletme"
+  },
+  {
+   "id": "slow",
+   "tr": "Yavaşlama"
+  },
+  {
+   "id": "defbreak",
+   "tr": "Savunma Kırılması"
+  }
+ ]
+}
