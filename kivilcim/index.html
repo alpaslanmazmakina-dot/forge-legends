@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1270</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1271</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5148,7 +5148,7 @@ function qGo(t){try{closeQ();}catch(e){}try{closeModal();}catch(e){}try{gCloseAl
  switch(t){
   case 'kill':case 'stage':case 'login':goTab('home');S.auto=true;gohl('#scene');toast('⚔️ Kahramanın burada savaşıyor, düşmanlar kendiliğinden gelir','#ffe08a');break;
   case 'boss':goTab('home');S.auto=true;S.lost=0;gohl('#bossb');gohl('#bossCh',350);toast("💀 Boss'a ilerleniyor",'#ffb35c');break;
-  case 'rub':case 'sell':goTab('home');gohl('.biglamp');toast(t==='sell'?'🧞 Cine dokun, çıkan eşyayı sat':'🧞 Cine dokun','#ffe08a');break;
+  case 'rub':case 'sell':goTab('home');gohl('.biglamp .forge.gn');toast(t==='sell'?'🧞 Cine dokun, çıkan eşyayı sat':'🧞 Cine dokun','#ffe08a');break;
   case 'lamp':goTab('home');gohl('[data-act="lampv"][data-k="up"]');toast('⚒️ Cin seviyesini buradan yükselt','#ffe08a');break;
   case 'level':goTab('home');gohl('#scene');toast('⭐ Savaşarak ve cinde döverek tecrübe kazan','#ffe08a');break;
   case 'up':goTab('up');gohl('#panel .row .btn');break;
