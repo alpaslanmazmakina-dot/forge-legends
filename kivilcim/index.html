@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1284</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1285</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -6787,16 +6787,16 @@ function drawCrowd(t){if(dun||!Q.length||runT>0)return;const k=KH(),base=W*.72,g
   drawEnemyShape({type:f.type,ph:f.ph+t*.5,col:f.col,state:'idle',lunge:-1,flash:0,stun:0,boss:false},k,t+i*.37);ctx.filter='none';ctx.restore();
   {const w=W*.06,by=y-k*26,r=Math.max(0,f.hp/f.max);ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(x-w/2-1,by-1,w+2,7,3);ctx.fill();ctx.fillStyle='#e8414f';ctx.beginPath();ctx.roundRect(x-w/2,by,w*r,5,2);ctx.fill();}}
  ctx.globalAlpha=1;}
-/* v1284 Cin Tapınağı efektleri: vuruş (mavi patlama) ve boss yeteneği (Cin Özü patlaması, kahramanın üstünde) */
+/* v1285 Cin Tapınağı efektleri: vuruş (mavi patlama) ve boss yeteneği (Cin Özü patlaması, kahramanın üstünde) */
 function cinFx(E,ih){if(E.state==='dead')return;const draw=(f,idx,cx,cy,w)=>{const im=img(f);if(!im||!im.complete||!im.naturalWidth)return;const c=idx%4,r=Math.floor(idx/4),cw=im.naturalWidth/4,ch=im.naturalHeight/2;ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(im,c*cw,r*ch,cw,ch,cx-w/2,cy-w*.96,w,w);ctx.restore();};
  if(E._sk&&E.lunge>=0){const dx=heroX()-enemyX(),mim=img('a/fx/cin_met.webp?v=1');
-  if(mim&&mim.complete&&mim.naturalWidth){const mw=KH()*110,L=E.lunge,cw2=mim.naturalWidth/4,ch2=mim.naturalHeight/2;ctx.save();ctx.globalCompositeOperation='lighter';
+  if(mim&&mim.complete&&mim.naturalWidth){const mw=KH()*150,L=E.lunge,cw2=mim.naturalWidth/4,ch2=mim.naturalHeight/2;ctx.save();ctx.globalCompositeOperation='lighter';
    for(let i=0;i<4;i++){const st=.04+i*.15,fd=.3,p=(L-st)/fd,tx=dx+(i-1.5)*KH()*17,ty=KH()*3;
     if(p>=0&&p<1){const sx=tx+KH()*95,sy=ty-KH()*150,px=sx+(tx-sx)*p,py=sy+(ty-sy)*p,fr=Math.floor(L*22+i)%4;ctx.drawImage(mim,fr*cw2,0,cw2,ch2,px-mw*.28,py-mw*.62,mw,mw);}
     else if(p>=1&&p<1.6){const fr=4+Math.min(3,Math.floor((p-1)/.6*4)),c=fr%4;ctx.drawImage(mim,c*cw2,ch2,cw2,ch2,tx-mw*.7,ty-mw*1.2,mw*1.4,mw*1.4);}}
    ctx.restore();}
 draw('a/fx/cin_skl.webp?v=1',Math.min(7,Math.floor(E.lunge*8)),dx,k0()*2,ih*1.7);}
- else if(E.boss&&E.lunge>=0&&E.state!=='enter'){const dx=heroX()-enemyX(),hy=-KH()*15,fw=KH()*125,fim=img('a/fx/cin_fb.webp?v=1');
+ else if(E.boss&&E.lunge>=0&&E.state!=='enter'){const dx=heroX()-enemyX(),hy=-KH()*15,fw=KH()*170,fim=img('a/fx/cin_fb.webp?v=1');
   if(fim&&fim.complete&&fim.naturalWidth){const q=Math.min(1,E.lunge/.5),fx0=-ih*.18,fy0=-ih*.55,bx=fx0+(dx-fx0)*q,by=fy0+(hy-fy0)*q;
    const fr=E.lunge<.5?Math.floor(E.lunge*24)%4:4+Math.min(3,Math.floor((E.lunge-.5)/.45*4)),c=fr%4,r=Math.floor(fr/4),cw=fim.naturalWidth/4,ch=fim.naturalHeight/2,w=E.lunge<.5?fw:fw*1.8,yy=E.lunge<.5?by-w*.45:hy+KH()*9-w*.82;
    ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(fim,c*cw,r*ch,cw,ch,(E.lunge<.5?bx:dx)-w/2,yy,w,w);ctx.restore();}}
@@ -8780,7 +8780,7 @@ html body:not(.dmode) #panel.homep .lamparea>.gs.gref.bnkL{height:calc(var(--gsz
 html body #panel.homep .lamparea>.gs.bnkL>span.sil,html body #panel.homep .ggrid .gr .gs.bwide>span.sil{top:12%!important;height:76%!important}
 @keyframes gnring{to{transform:scale(6);opacity:0}}@keyframes gnspk{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
 
-/* v1284 Cin Tapınağı kartı: yeni boss portresi */
+/* v1285 Cin Tapınağı kartı: yeni boss portresi */
 .zc[data-k=lamp] .zbs{background-image:url(a/mon/z_cinlord_i.webp?v=1)!important;background-size:500% auto!important;background-repeat:no-repeat!important;animation:zcin 1.6s steps(1) infinite!important;transform:scale(1.25)!important;transform-origin:30% 100%!important;filter:drop-shadow(0 .6cqw .6cqw #0008) drop-shadow(0 0 2cqw #ff7a4a88)!important}
 @keyframes zcin{0%{background-position:0 0}12.5%{background-position:25% 0}25%{background-position:50% 0}37.5%{background-position:75% 0}50%{background-position:100% 0}62.5%{background-position:75% 0}75%{background-position:50% 0}87.5%{background-position:25% 0}}@keyframes zbob{50%{translate:0 -1cqw}}
 #zlv .zlf[data-k=lamp] .zlbs{background-image:url(a/mon/z_cinlord_i.webp?v=1)!important;background-size:500% auto!important;background-repeat:no-repeat!important;animation:zcin 1.6s steps(1) infinite!important;filter:drop-shadow(0 1cqw 1cqw #000a) drop-shadow(0 0 3cqw #ff7a4a88)!important;transform:scale(.92);transform-origin:50% 100%}
