@@ -3410,7 +3410,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1290</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1291</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -3510,6 +3510,20 @@ const SKS=[
  {k:'thorn',c:'all',n:'Diken Topluluğu',r:1,cd:12,i:'🌿',fx:'a_gas',e:{dot:1.3,dotT:5,slow:1},d:l=>`Tuzak kurar; 5 sn boyunca her saniye %${bkP(BKM(1.3,l))} hasar verir ve düşmanı yavaşlatır`},
  {k:'leaf',c:'all',n:'Yaprak Fırtınası',r:1,cd:11,i:'🍃',fx:'a_ring',e:{m:.85,hits:6},d:l=>`6 yaprak bıçağı fırlatır, her biri %${bkP(BKM(.85,l))} hasar verir`},
  {k:'fireball',c:'all',n:'Ateş Topu',r:1,cd:10,i:'🔥',fx:'w_fire',e:{m:4.5,dot:.9,dotT:3},d:l=>`Ateş topu fırlatır, %${bkP(BKM(4.5,l))} hasar verir ve 3 sn boyunca her saniye %${bkP(BKM(.9,l))} yanık hasarı bırakır`},
+ {k:'ice_lance',c:'all',n:'Buz Mızrağı',r:2,cd:11,i:'🧊',fx:'m_ice',e:{m:6.6,st:'freeze',stT:2},d:l=>`Buz mızrağı fırlatır, %${bkP(BKM(6.6,l))} hasar verir ve 2 sn yavaşlatır`},
+ {k:'thunder_strike',c:'all',n:'Yıldırım Darbesi',r:3,cd:14,i:'⚡',fx:'m_bolt',e:{m:9.1,stun:1,st:'stun',stT:1},d:l=>`Hedefe yıldırım indirir, %${bkP(BKM(9.1,l))} hasar verir ve 1 sn sersemletir`},
+ {k:'shadow_orb',c:'all',n:'Karanlık Enerji Küresi',r:4,cd:13,i:'🔮',fx:'s_smoke',e:{m:11,hits:2,dbk:4,st:'defbreak',stT:4},d:l=>`2 karanlık küre fırlatır, toplam %${bkP(BKM(11,l))} hasar verir; 4 sn hedefin savunmasını kırar (+%15 hasar)`},
+ {k:'holy_ray',c:'all',n:'Kutsal Işın',r:5,cd:17,i:'✨',fx:'s_heal',e:{m:17.9,hits:3,mark:8},d:l=>`Kutsal ışın, 3 vuruşta toplam %${bkP(BKM(17.9,l))} hasar verir; hedefe kutsal damga basar (+%15 hasar)`},
+ {k:'meteor_rain',c:'all',n:'Meteor Yağmuru',r:4,cd:18,i:'☄️',fx:'w_boom',e:{m:12.2,hits:4,dot:1.4,dotT:3,st:'burn',stT:3},d:l=>`4 meteor yağdırır, toplam %${bkP(BKM(12.2,l))} hasar verir ve 3 sn yakar`},
+ {k:'blizzard',c:'all',n:'Buz Fırtınası',r:3,cd:16,i:'🌨️',fx:'m_ice',e:{m:8.3,hits:5,slow:1,st:'slow',stT:3},d:l=>`Buz fırtınası, 5 vuruşta toplam %${bkP(BKM(8.3,l))} hasar verir ve 3 sn yavaşlatır`},
+ {k:'toxic_cloud',c:'all',n:'Zehir Bulutu',r:2,cd:15,i:'☠️',fx:'a_gas',e:{m:7.2,hits:6,dot:1.0,dotT:5,st:'poison',stT:5},d:l=>`Zehir bulutu salar, toplam %${bkP(BKM(7.2,l))} hasar verir ve 5 sn zehirler`},
+ {k:'void_vortex',c:'all',n:'Karanlık Girdap',r:5,cd:22,i:'🌀',fx:'s_smoke',e:{m:18.5,hits:6,stun:.5},d:l=>`Karanlık girdap, 6 vuruşta toplam %${bkP(BKM(18.5,l))} hasar verir ve kısa süre sersemletir`},
+ {k:'berserk_mode',c:'all',n:'Öfke Modu',r:4,cd:24,i:'😡',fx:'w_fire',e:{gb:'atk'},d:l=>`8 sn saldırı gücü +%${Math.round(35*GBF(l))}, saldırı hızı +%20`},
+ {k:'crit_focus',c:'all',n:'Kritik Odak',r:3,cd:20,i:'🎯',fx:'m_bolt',e:{gb:'cr'},d:l=>`8 sn kritik şansı +%${Math.round(20*GBF(l))}, kritik hasarı +%30`},
+ {k:'mana_shield',c:'all',n:'Büyülü Kalkan',r:2,cd:22,i:'🛡️',fx:'m_shield',e:{gb:'sh'},d:l=>`6 sn boyunca maks. canın %${Math.round(25*GBF(l))}'i kadar kalkan kazanırsın`},
+ {k:'heal_light',c:'all',n:'Şifa Işığı',r:1,cd:18,i:'💚',fx:'s_heal',e:{gb:'hl'},d:l=>`Anında maks. canın %${Math.round(20*GBF(l))}'sini yeniler`},
+ {k:'regen_bloom',c:'all',n:'Yenilenme Çiçeği',r:3,cd:26,i:'🌸',fx:'s_heal',e:{gb:'rg'},d:l=>`8 sn boyunca saniyede maks. canın %${(4*GBF(l)).toFixed(1)}'ünü yeniler`},
+ {k:'divine_aegis',c:'all',n:'İlahi Siper',r:6,cd:40,i:'👼',fx:'s_heal',e:{gb:'ag'},d:l=>`3 sn dokunulmazlık, ardından 5 sn %30 hasar azaltma`},
  {k:'claw',c:'all',n:'Kızıl Pençe',r:2,cd:10,i:'🐾',fx:'w_crit',e:{m:6,crit:1},d:l=>`Pençeyle yırtar: %${bkP(BKM(6,l))} hasar, her zaman kritik`},
  {k:'haste',c:'all',n:'Hızlı Güçlendirici',r:2,cd:16,i:'⏱️',fx:'a_haste',e:{m:6,rage:5},d:l=>`Hedefe %${bkP(BKM(6,l))} hasar verir ve 5 sn saldırı hızını artırır`},
  {k:'pearl',c:'all',n:'Deniz Boncuğu',r:3,cd:14,i:'🦪',fx:'m_ice',e:{m:9,slow:1},d:l=>`Deniz midyesi çağırır, %${bkP(BKM(9,l))} hasar verir ve düşmanı yavaşlatır`},
@@ -3525,9 +3539,10 @@ const SKS=[
  {k:'web',c:'all',n:'Evrensel Ağ',r:6,cd:24,i:'🕸️',fx:'a_ring',e:{m:28,crit5:5},d:l=>`Enerji ağı kurar, %${bkP(BKM(28,l))} hasar verir ve 5 sn kritik şansını artırır`},
  {k:'crown',c:'all',n:'Atalar\'ın İlahi İradesi',r:6,cd:30,i:'👑',fx:'s_heal',e:{m:28,rage:5,crit5:5},d:l=>`Atalar yardım eder: %${bkP(BKM(28,l))} hasar, 5 sn saldırı hızı ve kritik artışı`}
 ];
-let FBIC='';const BKIC={};const BKN=["bat", "bomb", "claw", "combo", "crown", "flash", "fog", "ghost", "haste", "icef", "leaf", "lock", "moon", "pearl", "pflame", "sprout", "storm", "thorn", "web"];const bkSrc=k=>k==='fireball'?FBIC:(BKIC[k]||'');
+let FBIC='';const BKIC={};const IKN=['ice_lance','thunder_strike','shadow_orb','holy_ray','meteor_rain','blizzard','toxic_cloud','void_vortex','berserk_mode','crit_focus','mana_shield','heal_light','regen_bloom','divine_aegis'];const BKN=["bat", "bomb", "claw", "combo", "crown", "flash", "fog", "ghost", "haste", "icef", "leaf", "lock", "moon", "pearl", "pflame", "sprout", "storm", "thorn", "web"];const bkSrc=k=>k==='fireball'?FBIC:(BKIC[k]||'');
 (()=>{const im=new Image();im.onload=()=>{try{BKN.forEach((n,i)=>{const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(i%5)*160,Math.floor(i/5)*160,160,160,0,0,160,160);BKIC[n]=c.toDataURL('image/png');});if(typeof uiDirty!=='undefined')uiDirty=true;}catch(e){}};im.src='a/i/bk_all.webp?v=1';})();
 (()=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,0,1024,160,160,0,0,160,160);FBIC=c.toDataURL('image/png');}catch(e){}};im.src='a/fx/fb_sk.webp?v=1';})();
+(()=>{const im=new Image();im.onload=()=>{try{IKN.forEach((n,i)=>{const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(i%5)*160,Math.floor(i/5)*160,160,160,0,0,160,160);BKIC[n]=c.toDataURL('image/png');});if(typeof uiDirty!=='undefined')uiDirty=true;}catch(e){}};im.src='a/sk/ik.webp?v=1';})();
 SKS.forEach(x=>{const e=x.e||{};x.g={m:l=>BKM(e.m||0,l),hits:e.hits,stun:e.stun,crit:!!e.crit,dot:e.dot?(l=>BKM(e.dot,l)*(e.dotT||5)):null,fx:x.fx};});
 function clsSkillFix(){if(!S.cls)return;const own=SKS.filter(x=>x.c===grp(S.cls)&&S.skills[x.k]);if(!own.length){const st=SKS.find(x=>x.c===grp(S.cls)&&x.r===1);S.skills[st.k]={lv:1,copies:0};own.push(st);}
  for(let i=0;i<3;i++){const st=(S.sets[i]||[]).filter(k=>skOK(k)&&S.skills[k]);if(i===S.setI&&!st.length)S.sets[i]=own.map(x=>x.k).slice(0,5);else S.sets[i]=st.concat((S.sets[i]||[]).filter(k=>!skOK(k)));}}
@@ -3539,7 +3554,7 @@ const CFX={war:'b',axe:'w',arc:'g',dag:'a',mag:'m',sum:'s'};const cfx=c=>c?(CFX[
 function drawSfx(key,x,y,size,p,flip,alpha){const M=FXM[key];if(!M||p<0||p>=1)return;const im=img('a/fx/'+key+'.webp');if(!im)return;const fr=Math.min(M[2]-1,Math.floor(p*M[2])),sc=size/Math.max(M[0],M[1]),w=M[0]*sc,h=M[1]*sc;
  ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.globalAlpha=(alpha==null?1:alpha)*(p>.8?(1-p)/.2:1);ctx.drawImage(im,fr*M[0],0,M[0],M[1],-w/2,-h/2,w,h);ctx.restore();}
 function sfxAt(key,tgt,o){return;o=o||{};fx.push({type:'spr',key,tgt,t:o.d?-o.d:0,dur:o.dur||.45,sz:o.sz||34,ox:o.ox||0,oy:o.oy||0,flip:!!o.flip});}
-const SKMAX=30;
+const SKMAX=30;const GBF=l=>1+.02*(Math.max(1,l)-1);
 const EVOT={
  axe:{t2:[{k:'cleave',n:'Yarma Ustası',b:{cc:6,counter:8},d:'Kritik şansı +%6 · Karşı saldırı +%8'},{k:'brute',n:'Dev Kıran',b:{counter:12,cc:4},d:'Karşı saldırı +%12 · Kritik şansı +%4'}],t3:{cleave:{n:'Kemik Kıran',b:{cc:9,counter:12},d:'Kritik şansı +%9 · Karşı saldırı +%12'},brute:{n:'Dağ Yaran',b:{counter:18,cc:6},d:'Karşı saldırı +%18 · Kritik şansı +%6'}}},
  dag:{t2:[{k:'shadow',n:'Gölge Adım',b:{evade:6,combo:10},d:'Kaçınma +%6 · Kombo +%10'},{k:'venom',n:'Zehirli Bıçak',b:{cc:6,cdP:30},d:'Kritik +%6 · Kritik hasar +%30'}],t3:{shadow:{n:'Gece Hayaleti',b:{evade:8,combo:15},d:'Kaçınma +%8 · Kombo +%15'},venom:{n:'Kobra Dişi',b:{cc:8,cdP:50},d:'Kritik +%8 · Kritik hasar +%50'}}},
@@ -4714,7 +4729,7 @@ let camShake=0;
 function critCrack(){camShake=.15;}
 window.__crack=()=>critCrack();if(DEV){window.__S=()=>S;window.__C=()=>C;}if(DEV)window.__sim=sec=>{for(let i=0;i<sec*10;i++){update(.1);if(S.x2)update(.1);}uiDirty=true;};if(DEV)window.__off=sec=>offline(sec,true);window.__skfx=k=>skFx(k);
 function heroAttack(extra){
- let d=(hero.mul||1)*C.atk*rnd(.9,1.1)*(extra?1+(C.cmbD||0)/100:1)*(1+(C.pen||0)/100);const crit=Math.random()*100<C.cc+(hasteT>0?25:0)+(NAR&&NSK.rg>0?20:0);if(crit){d*=C.cd/100;if(S.nCls==='arc'&&S.acos>0)hero.skGlow=Math.max(hero.skGlow||0,.22);}
+ let d=(hero.mul||1)*C.atk*rnd(.9,1.1)*(extra?1+(C.cmbD||0)/100:1)*(1+(C.pen||0)/100)*(GB.atk>0?1+GB.atkB:1)*(E&&E.dbk>0?1.15:1);const crit=Math.random()*100<C.cc+(hasteT>0?25:0)+(NAR&&NSK.rg>0?20:0)+(GB.cr>0?GB.crB:0);if(crit){d*=C.cd/100+(GB.cr>0?GB.cdB:0);if(S.nCls==='arc'&&S.acos>0)hero.skGlow=Math.max(hero.skGlow||0,.22);}
  const ranged=S.cls==='arc'||S.cls==='mag';if(S.cls)cEn=Math.min(100,cEn+(extra?4:8));
  if(ranged){fx.push({type:'proj',kind:S.cls==='arc'?'arrow':'orb',orbCol:S.cls==='sum'?'#ff8a2a':null,t:extra?-0.07:0,dur:.18,dmg:d,crit,label:extra?'KOMBO':null});}
  else{damage(d,crit,false,extra?'KOMBO':null);afterHit(d);hitFx(crit);if(crit&&!extra)critCrack();if(S.cls==='war'||S.cls==='axe'||S.cls==='dag')splash(d*.5);}
@@ -4820,12 +4835,13 @@ function palsAct(dt){if(NAR)return;
   const A=palAn[k];if(A){A.t+=dt;if(!A.hit&&A.t/A.dur>=.45){A.hit=true;const pp=palPos(A.i!=null?A.i:i);fx.push({type:'palp',t:0,dur:.32,x0:pp[0],y0:pp[1]-KH()*4,col:A.col,cr:A.cr,A});}if(A.t>=A.dur)delete palAn[k];}});
 }
 let rateAcc=0,rateAccX=0,rateAccC=0,rateT=0,autoRubT=0;
-let wShield=0,wShT=0,wShL=0;
+let wShield=0,wShT=0,wShL=0;const GB={atk:0,atkB:0,spdB:0,cr:0,crB:0,cdB:0,sh:0,inv:0,red:0,reg:0,regR:0};
+function gbTick(dt){for(const q of ['atk','cr','inv','red','reg'])if(GB[q]>0)GB[q]-=dt;if(GB.sh>0){GB.sh-=dt;if(GB.sh<=0)wShield=0;}if(GB.reg>0&&hero.hp>0&&hero.dead<=0&&hero.hp<C.hp)hero.hp=Math.min(C.hp,hero.hp+C.hp*GB.regR*dt);if(E&&E.dbk>0)E.dbk-=dt;if(E&&E.stf&&(E.stf.t-=dt)<=0)E.stf=null;}
 function update(dt){smartTick(dt);if(S.cls==='war'&&S.level>=70){wShT+=dt;if(wShL>0){wShL-=dt;if(wShL<=0)wShield=0;}if(wShT>=10){wShT=0;wShield=C.hp*.05;wShL=5;}}farmTick();ocTick(dt);if(techOpen&&S.tech.res){const b=$('#tbar'),tx=$('#ttxt'),rem=Math.max(0,(S.tech.res.end-Date.now())/1000);if(b)b.style.width=(1-rem/(S.tech.res.dur))*100+'%';if(tx)tx.textContent=fmtTime(rem)+' kaldı';}if(techOpen&&!S.tech.res&&$('#tbar'))renderTech();if(towOpen&&!AF&&renderTow.N!==S.trial.floor){renderTow.N=S.trial.floor;renderTow();}if(mineOpen&&Math.random()<.05)mineTick();if(potCD>0)potCD-=dt;chatTick(dt);if(palBoostT>0)palBoostT-=dt;if(cntBoostT>0)cntBoostT-=dt;if(comboBoostT>0){comboBoostT-=dt;if(comboBoostT<=0)recalc();}if(palBoostT>0&&palBoostT-dt<=0)recalc();
  if(S.cls&&cEn>=100&&E&&E.state==='fight'&&hero.dead<=0&&(S.autoSk!==false||cReq)){cReq=false;classActive();}
  S.stats.play+=dt;tickTimers(dt);
  rateT+=dt;if(rateT>=5){S.rate=lerp(S.rate,rateAcc/rateT,.35);S.rateX=lerp(S.rateX,rateAccX/rateT,.35);S.rateC=lerp(S.rateC,rateAccC/rateT,.35);rateAcc=0;rateAccX=0;rateAccC=0;rateT=0;}
- if(rage>0)rage-=dt;if(rain>0)rain-=dt;if(shieldT>0)shieldT-=dt;if(hasteT>0)hasteT-=dt;if(vampT>0)vampT-=dt;
+ gbTick(dt);if(rage>0)rage-=dt;if(rain>0)rain-=dt;if(shieldT>0)shieldT-=dt;if(hasteT>0)hasteT-=dt;if(vampT>0)vampT-=dt;
  hero.flash=Math.max(0,hero.flash-dt);
  if(C.regen&&hero.hp>0&&hero.dead<=0&&hero.hp<C.hp)hero.hp=Math.min(C.hp,hero.hp+C.hp*C.regen/1000*dt);
  if(S.lamp.auto&&S.lamp.fight&&!S.auto&&!dun)S.auto=true;if(S.lamp.auto&&S.level>=AUTOLV){autoRubT+=dt;const _arN=performance.now();/* v648 Nar: oto cin 1.5 sn'de bir, ×2 hızdan etkilenmez */if(NAR?(_arN-(window.__arAt||0)>=1500&&autoRubT>0):autoRubT>=.6){autoRubT=0;window.__arAt=_arN;if(S.inv.length>=INVC){S.lamp.auto=false;bagFullMsg();uiDirty=true;}else if(S.lamp.ch>=1)rub(Math.max(1,Math.min(S.lamp.batch||1,lampBatchMax(S.lamp.lv),Math.floor(S.lamp.ch))),true);}}
@@ -4842,7 +4858,7 @@ function update(dt){smartTick(dt);if(S.cls==='war'&&S.level>=70){wShT+=dt;if(wSh
  if(E.state==='enter'){E.et+=dt;bgX+=dt*(NEWBG.has(bgKey())?W*.45:90);hero.walk+=dt*9;hero.swing=-1;hero.hitDone=true;if(hero.hp>0&&hero.hp<C.hp)hero.hp=Math.min(C.hp,hero.hp+C.hp*.12*dt);if(E.et>=.6){E.state='fight';E.et=0;if(E.boss&&!E.dungeon){say('e',pick(TAUNT_E));setTimeout(()=>{if(E&&E.boss&&E.state==='fight')say('h',pick(TAUNT_H));},2500);}}}
  else if(E.state==='fight'){
   if(E.boss&&!E.dungeon&&!E.dz){bossT-=dt;if(bossT<=0){failBoss();return;}}
-  const sp=Math.min(SPDCAP*1.4,C.spd*(rage>0?(1.6+.1*skLv('rage')):1)*(NAR&&NSK.rg>0?1.5:1));
+  const sp=Math.min(SPDCAP*1.4,C.spd*(rage>0?(1.6+.1*skLv('rage')):1)*(NAR&&NSK.rg>0?1.5:1)*(GB.atk>0?1+GB.spdB:1));
   hero.atkT=Math.min(8,hero.atkT+dt*sp);if(NAR&&NFK.k==='ar_giant')hero.atkT=Math.min(hero.atkT,1);if(!E.turn||E.spd<=0)E.turn='h';
   /* 405 sıra: bir sen vurursun bir o; bekleyen vuruşlar birikir, tek darbede ×n vurulur (DPS aynı) */
   if(E.turn==='h'&&hero.swing<0&&hero.atkT>=1&&!(hero.revT0&&performance.now()-hero.revT0<900)&&!(NAR&&NRUSH.t>=0)&&!(NAR&&NFK.k==='ar_giant')){const n=Math.floor(hero.atkT);hero.atkT-=n;hero.mul=n;hero.swing=0;hero.hitDone=false;}
@@ -4856,7 +4872,7 @@ function update(dt){smartTick(dt);if(S.cls==='war'&&S.level>=70){wShT+=dt;if(wSh
    if(E.lunge>=0){const p0=E.lunge;E.lunge+=dt*(E.cr?1.25:1.6);
     if(p0<.5&&E.lunge>=.5){
      if(Math.random()*100<C.evade){nums.push({x:heroX(),y:groundY()-HH()*.42,txt:'Kaçındı',col:'#bfe8ff',size:14,t:0});try{window.ARC30&&ARC30.play('jump');}catch(e){}}
-     else{const ecr=E.cr!=null?E.cr:yCrit(E.boss);const d=(E.mul||1)*E.atk*rnd(.9,1.1)*(ecr?1.6:1)*(1-(C.dmgR||0)/100)*Math.max(.35,1-(C.def||0)/((C.def||0)+E.atk*6*DFK/HPK))*(shieldT>0?.5:1);{let dd=d;if(C.blk>0&&Math.random()*100<C.blk){dd*=.5;nums.push({x:heroX(),y:groundY()-HH()*.62,txt:'Blok',col:'#b9d6ff',size:13,t:0});}if(S.cls==='war'&&S.level>=100)dd*=1-.02*Math.floor((1-hero.hp/C.hp)*10);if(wShield>0){const a=Math.min(wShield,dd);wShield-=a;dd-=a;if(a>0)nums.push({x:heroX(),y:groundY()-HH()*.4,txt:'🛡️'+fmt(a),col:'#9fd8ff',size:13,t:0});}if((DEV&&S.adm&&S.adm.god)||(dun&&dun.k==='lamp'))dd=0;hero.hp-=dd;}hero.flash=.15;potCheck();if(ecr){try{window.ARC30&&ARC30.play('stun');}catch(e){}sfxAt('x_crit','h',{sz:44,dur:.5});sfx('crit');camShake=Math.max(camShake||0,.35);hero.flash=.3;burstAt(heroX(),groundY()-HH()*.2,16,'#ff4a3a',200);}else if(!String(E.type).startsWith('Z_cin'))sfxAt('x_hit','h',{sz:30,flip:true,dur:.35});sfx('hurt');try{ethHit(E,ecr);}catch(_e){}nums.push({x:heroX()+(NAR?rnd(-6,6):0),y:groundY()-HH()*(NAR?.5:.4),txt:(ecr?'KRİTİK ':NAR?'':'-')+fmt(d),col:NAR?(ecr?'#ffb0b0':'#ffffff'):ecr?'#ff3a4a':'#ff6b7a',size:ecr?19:14,t:0});if(E&&E.sp==='poison'){hero.hpz={t:3,dps:C.hp*.015};bvx('poison','h');sfx('poison');}if(hero.hp<=0){heroDie();return;}}
+     else{const ecr=E.cr!=null?E.cr:yCrit(E.boss);const d=(E.mul||1)*E.atk*rnd(.9,1.1)*(ecr?1.6:1)*(1-(C.dmgR||0)/100)*Math.max(.35,1-(C.def||0)/((C.def||0)+E.atk*6*DFK/HPK))*(shieldT>0?.5:1)*(GB.inv>0?0:1)*(GB.red>0?.7:1);{let dd=d;if(C.blk>0&&Math.random()*100<C.blk){dd*=.5;nums.push({x:heroX(),y:groundY()-HH()*.62,txt:'Blok',col:'#b9d6ff',size:13,t:0});}if(S.cls==='war'&&S.level>=100)dd*=1-.02*Math.floor((1-hero.hp/C.hp)*10);if(wShield>0){const a=Math.min(wShield,dd);wShield-=a;dd-=a;if(a>0)nums.push({x:heroX(),y:groundY()-HH()*.4,txt:'🛡️'+fmt(a),col:'#9fd8ff',size:13,t:0});}if((DEV&&S.adm&&S.adm.god)||(dun&&dun.k==='lamp'))dd=0;hero.hp-=dd;}hero.flash=.15;potCheck();if(ecr){try{window.ARC30&&ARC30.play('stun');}catch(e){}sfxAt('x_crit','h',{sz:44,dur:.5});sfx('crit');camShake=Math.max(camShake||0,.35);hero.flash=.3;burstAt(heroX(),groundY()-HH()*.2,16,'#ff4a3a',200);}else if(!String(E.type).startsWith('Z_cin'))sfxAt('x_hit','h',{sz:30,flip:true,dur:.35});sfx('hurt');try{ethHit(E,ecr);}catch(_e){}nums.push({x:heroX()+(NAR?rnd(-6,6):0),y:groundY()-HH()*(NAR?.5:.4),txt:(ecr?'KRİTİK ':NAR?'':'-')+fmt(d),col:NAR?(ecr?'#ffb0b0':'#ffffff'):ecr?'#ff3a4a':'#ff6b7a',size:ecr?19:14,t:0});if(E&&E.sp==='poison'){hero.hpz={t:3,dps:C.hp*.015};bvx('poison','h');sfx('poison');}if(hero.hp<=0){heroDie();return;}}
      if(Math.random()*100<C.counter){damage(C.atk*C.cntM*rnd(.9,1.1),false,false,'KARŞI','#ff9a6a');}
     }
     if(E&&E.lunge>=1){E.lunge=-1;E.turn='h';}}
@@ -6889,7 +6905,7 @@ function drawBossIn(t){const p=1-bossIn/BIN,e=bossInE;if(!e)return;const a=p<.1?
  ctx.font=`900 ${Math.round(fs*.28)}px system-ui,sans-serif`;ctx.lineWidth=fs*.07;ctx.strokeText(e.name||'Boss',0,fs*.72);ctx.fillStyle='#fff';ctx.fillText(e.name||'Boss',0,fs*.72);ctx.restore();
  ctx.restore();}
 function drawFX(t){
- const k=KH();
+ const k=KH();try{drawStf(k,t);}catch(_){}
  for(const f of fx){if(f.t<0)continue;const p=clamp(f.t/f.dur,0,1);
   if(f.type==='bfx'){if(f.dur>1.5&&f.en&&(f.en!==E||f.en.hp<=0||(E&&E.state!=='fight'))){f.t=f.dur;continue;}bfxDraw(f,p,k);continue;}
   if(f.type==='fbs'){const im=img('a/fx/fb_sk.webp?v=1');if(!im||!im.complete||!im.naturalWidth)continue;const hx=heroX()+k*16,hy=groundY()-k*44,ex=enemyX(),ey=groundY()-k*22,FD=f.FD,T=f.t;
@@ -6901,6 +6917,7 @@ function drawFX(t){
     if(T>=.5&&T<FD){const q=(T-.5)/(FD-.5),bx=hx+(ex-hx)*q,by=hy+(ey-hy)*q;pc(Math.floor(T*24)%4,bx,by,k*115,1);}
     else if(T>=FD){const p2=Math.min(.999,(T-FD)/.4);pc(4+Math.floor(p2*4),ex,ey,k*150,0);}}
    continue;}
+  if(f.type==='sk2'){try{drawSk2(f,k);}catch(_){}continue;}
   if(f.type==='bhit'||f.type==='spr')continue;
   if(f.type==='fire'&&f.meteor){const x=enemyX()+(1-p)*k*30,y=lerp(-20,groundY()-HH()*.12,p);glow(x,y,k*16,'255,120,40',.85);ctx.fillStyle='#fff3c0';ctx.beginPath();ctx.arc(x,y,k*4,0,7);ctx.fill();parts.push({x,y,vx:rnd(-20,20),vy:-40,life:.35,max:.35,r:rnd(2,5),col:'#ff8a3d',g:0});}
   else if(f.type==='cact'){const q=f.t/f.dur;ctx.save();ctx.globalAlpha=q<.15?q/.15:q>.75?(1-q)/.25:1;ctx.font=`900 ${Math.round(H*.075)}px system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#3a1c00';const y=(document.body.classList.contains('dmode')?Math.max(H*.3,170):H*.22)-q*10;ctx.strokeText(CT(f.n),W/2,y);ctx.fillStyle=f.col;ctx.fillText(CT(f.n),W/2,y);ctx.restore();}
@@ -8543,11 +8560,62 @@ const bkOwnOne=(x,l)=>l*SKOW[x.r]*.3;
 const bkNeed=o=>Math.max(1,o.lv);
 const bkF=n=>n>=1e4?(n/1e3).toFixed(1)+'K':String(Math.round(n));
 const BKFX={fx:'a_hit'};
+/* ===== v1291: komple beceri paketi (ChatGPT sheet atlasları) ===== */
+const SKB4=['act','back','front','end'];
+const SKA={ice_lance:{c:'A',P:['charge','release','projectile','impact']},thunder_strike:{c:'A',P:['charge','release','projectile','impact']},shadow_orb:{c:'A',P:['charge','release','projectile','impact']},holy_ray:{c:'A',P:['charge','release','projectile','impact']},
+ meteor_rain:{c:'M',P:['charge','warn','loop']},blizzard:{c:'B',P:['charge','warn','main','impact','loop']},toxic_cloud:{c:'B',P:['charge','warn','main','impact','loop']},void_vortex:{c:'B',P:['charge','warn','main','impact','loop']},
+ berserk_mode:{c:'C',P:SKB4,T:8},crit_focus:{c:'C',P:SKB4,T:8},mana_shield:{c:'C',P:SKB4,T:6},heal_light:{c:'C',P:SKB4,T:2.2},regen_bloom:{c:'C',P:SKB4,T:8},divine_aegis:{c:'C',P:SKB4,T:8}};
+const STFN=['freeze','poison','burn','stun','slow','defbreak'];
+function scell(id,sh,fr,cx,cy,w,flip,al){const im=img('a/sk/'+id+'.webp?v=2');if(!im)return;const q=im.naturalWidth/1024,c=fr%4,r=Math.floor(fr/4)%2;ctx.save();if(al!=null&&al<1)ctx.globalAlpha=Math.max(0,al);ctx.translate(cx,cy);if(flip)ctx.scale(-1,1);ctx.drawImage(im,c*256*q,(sh*512+r*256)*q,256*q,256*q,-w/2,-w/2,w,w);ctx.restore();}
+const f8=(a,b,T)=>Math.min(7,Math.max(0,Math.floor((T-a)/(b-a)*8)));
+const MOFF=[-18,14,-4,20];
+function drawSk2(f,k){const a=SKA[f.k],T=f.t,id=f.k,P=a.P,I=n=>P.indexOf(n);
+ if(a.c!=='C'&&f.en&&f.en!==E)return;
+ const hx=heroX(),hy=groundY()-k*44,ex=enemyX(),ey=groundY()-k*22,gy=groundY()-k*34;
+ if(a.c==='A'){const FD=f.FD;
+  if(T<.5)scell(id,I('charge'),f8(0,.5,T),hx+k*16,hy,k*72);
+  else if(T<.8)scell(id,I('release'),f8(.5,.8,T),hx+k*16,hy,k*66);
+  if(T>=.5&&T<FD){const q=(T-.5)/(FD-.5);scell(id,I('projectile'),Math.floor(T*24)%8,hx+(ex-hx)*q,hy+(ey-hy)*q,k*130);}
+  else if(T>=FD&&T<FD+.5)scell(id,I('impact'),f8(FD,FD+.5,T),ex,ey,k*125);return;}
+ if(a.c==='M'){
+  if(T<.5)scell(id,I('charge'),f8(0,.5,T),hx+k*16,hy,k*72);
+  if(T>=.3&&T<1.0)scell(id,I('warn'),f8(.3,1.0,T),ex,gy,k*180,0,.85);
+  const pm=img('a/fx/cin_met.webp?v=1');
+  if(pm){const cw=pm.naturalWidth/4,ch=pm.naturalHeight/2,pc=(fr,cx,cy,w)=>{ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(pm,(fr%4)*cw,Math.floor(fr/4)*ch,cw,ch,cx-w/2,cy-w/2,w,w);ctx.restore();};
+   for(let i=0;i<4;i++){const ti=.9+i*.22,ox=MOFF[i]*k;if(T>=ti&&T<ti+.28){const q=(T-ti)/.28;pc(Math.floor(T*24)%4,ex+ox+(1-q)*k*70,lerp(groundY()-k*190,ey,q),k*80);}else if(T>=ti+.28&&T<ti+.68)pc(4+Math.min(3,Math.floor((T-ti-.28)/.4*4)),ex+ox,ey,k*105);}}
+  if(T>=1.9&&T<4.9){const al=T>4.4?(4.9-T)/.5:1;scell(id,I('loop'),Math.floor(T*10)%8,ex,gy,k*150,0,al*.8);}return;}
+ if(a.c==='B'){
+  if(T<.5)scell(id,I('charge'),f8(0,.5,T),hx+k*16,hy,k*72);
+  if(T>=.3&&T<.95)scell(id,I('warn'),f8(.3,.95,T),ex,gy,k*190,0,.85);
+  if(T>=.9&&T<1.9)scell(id,I('main'),Math.floor((T-.9)*14)%8,ex,gy-k*14,k*200);
+  else if(T>=1.9&&T<2.4)scell(id,I('impact'),f8(1.9,2.4,T),ex,gy,k*200);
+  if(T>=2.2&&T<3.4){const al=T>2.9?(3.4-T)/.5:1;scell(id,I('loop'),Math.floor(T*10)%8,ex,gy,k*170,0,al*.8);}return;}
+ /* buff / koruma: kahraman çevresinde */
+ const cx=hx,cy=hy+k*2,w=k*150,D=a.T;
+ if(T<.6)scell(id,I('act'),f8(0,.6,T),cx,cy,w);
+ if(T>=.35&&T<D-.5){const al=Math.min(1,(T-.35)/.25);scell(id,I('back'),Math.floor(T*12)%8,cx,cy,w,0,al);scell(id,I('front'),Math.floor(T*12)%8,cx,cy,w,0,al);}
+ else if(T>=D-.5)scell(id,I('end'),f8(D-.5,D,T),cx,cy,w);}
+function drawStf(k,t){if(!E||E.state!=='fight'||!E.stf)return;const i=STFN.indexOf(E.stf.k);if(i<0)return;if(fx.some(q=>q.type==='sk2'&&q.en===E&&SKA[q.k].c==='B'))return;scell('st',i,Math.floor(t*10)%8,enemyX(),groundY()-k*30,k*120,0,.85);}
+function skCast2(k,x,e,l,A,tot){const a=SKA[k],col=SKC[x.r],f=GBF(l);
+ nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col,size:13,t:0});
+ fx=fx.filter(q=>!(q.type==='sk2'&&q.k===k));
+ if(a.c==='C'){fx.push({type:'sk2',k,t:0,dur:a.T});
+  switch(e.gb){case'atk':GB.atk=8;GB.atkB=.35*f;GB.spdB=.2;break;case'cr':GB.cr=8;GB.crB=20*f;GB.cdB=.3;break;case'sh':wShield=Math.max(wShield||0,C.hp*.25*f);GB.sh=6;break;case'hl':heal(C.hp*.2*f,true);break;case'rg':GB.reg=8;GB.regR=.04*f;break;case'ag':GB.inv=3;GB.red=8;break;}
+  return;}
+ const n=e.hits||1;let dur;
+ if(a.c==='A'){const FD=.95;dur=FD+.5+(n-1)*.2;fx.push({type:'sk2',k,t:0,dur,en:E,FD});for(let i=0;i<n;i++)bhit(FD+i*.2,tot/n,false,col);}
+ else if(a.c==='M'){fx.push({type:'sk2',k,t:0,dur:4.95,en:E});for(let i=0;i<n;i++)bhit(.9+i*.22+.28,tot/n,false,col);}
+ else{fx.push({type:'sk2',k,t:0,dur:3.45,en:E});for(let i=0;i<n;i++)bhit(.9+i*(1/n),tot/n,false,col);}
+ if(e.dot)E.poison={dps:A*BKM(e.dot,l),t:e.dotT||3,acc:0};
+ if(e.stun&&!E.dungeon){E.stun=e.stun;E.atkT=0;}else if(e.slow&&!E.dungeon){E.stun=Math.max(E.stun||0,.7);E.atkT=0;}
+ if(e.dbk)E.dbk=Math.max(E.dbk||0,e.dbk);if(e.mark&&E.boss)E.dbk=Math.max(E.dbk||0,e.mark);
+ if(e.st)E.stf={k:e.st,t:e.stT||2};}
 function bskCast(k){const x=SKS.find(q=>q.k===k);if(!x||!E||E.state!=='fight')return false;const l=skLv(k)||1,e=x.e||{},A=C.atk*(C.skM||1);
  heroCast();sfx('skill');hero.skGlow=.4;
  let tot=A*BKM(e.m||0,l);
  if(e.exec&&E.hp!=null&&E.mhp&&E.hp<E.mhp*e.exec)tot*=3;
  if(k==='fireball'){const k0=KH(),FD=.95;fx.push({type:'fbs',t:0,dur:1.35,FD});bhit(FD,tot,false,SKC[x.r]);if(e.dot)E.poison={dps:A*BKM(e.dot,l),t:e.dotT||3,acc:0};nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col:SKC[x.r],size:13,t:0});return true;}
+ if(SKA[k]){skCast2(k,x,e,l,A,tot);return true;}
  const T=BKV[k]?BKV[k]():[.25];
  if(tot>0&&T.length){const m=e.crit?C.cd/100:1;T.forEach(d=>bhit(d,tot*m/T.length,!!e.crit,SKC[x.r]));}else if(tot>0)damage(tot,false,true,null,SKC[x.r]);
  if(e.dot)E.poison={dps:A*BKM(e.dot,l),t:e.dotT||5,acc:0};
@@ -8555,7 +8623,7 @@ function bskCast(k){const x=SKS.find(q=>q.k===k);if(!x||!E||E.state!=='fight')re
  if(e.rage)rage=Math.max(rage||0,e.rage);if(e.crit5)hasteT=Math.max(hasteT||0,e.crit5);if(e.shield)shieldT=Math.max(shieldT||0,e.shield);
  if(e.vamp)vampT=Math.max(vampT||0,e.vamp);if(e.wsh){wShield=Math.max(wShield||0,C.hp*.5);NSK.sh=e.wsh;}
  nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col:SKC[x.r],size:13,t:0});return true;}
-let BSKG=0,BKPRE=0;function bskTick(dt){bkEnsure();if(narSwA())return;if(!BKPRE){BKPRE=1;['fire','ice','bolt','toxic','slash','rune','leaf','blood','water','holy'].forEach(n=>bt(n));Object.keys(BFN).forEach(n=>img('a/fx/f_'+n+'.webp'));0;}if(BSKG>0)BSKG-=dt;const fight=E&&E.state==='fight'&&hero.dead<=0;
+let BSKG=0,BKPRE=0;function bskTick(dt){bkEnsure();if(narSwA())return;if(!BKPRE){BKPRE=1;['fire','ice','bolt','toxic','slash','rune','leaf','blood','water','holy'].forEach(n=>bt(n));Object.keys(BFN).forEach(n=>img('a/fx/f_'+n+'.webp'));0;}if(BSKG>0)BSKG-=dt;for(const q of eqSkills())if(SKA[q])img('a/sk/'+q+'.webp?v=2');img('a/sk/st.webp?v=2');const fight=E&&E.state==='fight'&&hero.dead<=0;
  for(const k of eqSkills()){const x=SKS.find(q=>q.k===k);if(!x)continue;if(skT[k]==null)skT[k]=1+Math.random()*2;if(skT[k]>0){skT[k]-=dt;continue;}
   if(S.autoSk===false&&!skReq[k])continue;if(!fight||BSKG>0||NRUSH.t>=0)continue;skReq[k]=false;if(bskCast(k)){skT[k]=x.cd*(C.cdM||1);BSKG=.4;}}}
 const bkTile=(x,o,on)=>{const can=o&&o.lv<SKMAX&&o.copies>=bkNeed(o);const pct=o?(o.lv>=SKMAX?100:Math.min(100,o.copies/bkNeed(o)*100)):0;
