@@ -3410,7 +3410,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1292</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1293</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4737,11 +4737,12 @@ function damage(d,crit,skill,label,col){
  const cv=2;
  if(!E||E.state!=='fight')return;if(E.armor>0)d*=.3;if(E.boss&&!E.dungeon&&C.bossD)d*=1+C.bossD/100;if(skill&&!crit&&C.skc&&Math.random()*100<C.skc){crit=true;d*=C.cd/100;}
  if(DEV&&S.adm&&S.adm.oneHit)d=Math.max(d,E.hp);E.hp-=d;E.flash=.12;if(dun)dun.dmg+=d;
- if(crit||skill||label||nums.length<3)nums.push({x:enemyX()+rnd(-10,10),y:groundY()-HH()*(NAR?.31:.36),txt:(label?label+' ':'')+fmt(d)+(crit?'!':''),col:col||(skill?'#ff9b5a':crit?'#ffd23a':'#ffffff'),size:crit?18:skill?16:11,t:0,cv:cv});
+ if(crit||skill||label||nums.length<3)nums.push({x:enemyX()+rnd(-10,10),y:groundY()-HH()*(NAR?.31:.36),txt:(label?label+' ':'')+fmt(d)+(crit?'!':''),col:col||(skill?'#ff9b5a':crit?'#ffd23a':'#ffffff'),size:crit?18:skill?16:11,t:0,cv:cv,pop:skill?1:0});
  if(nums.length>6)nums.splice(0,nums.length-6);
  for(let i=0;i<(crit?5:2);i++)parts.push({x:enemyX(),y:groundY()-HH()*.15,vx:rnd(-120,120),vy:rnd(-160,-40),life:.5,max:.5,r:rnd(2,4),col:crit?'#ffe14d':'#fff',g:400});
  if(E.hp<=0)killEnemy();
 }
+function skHitFx(f){try{if(!E)return;const c=!!f.crit,col=f.col||'#ffb060';camShake=Math.max(camShake||0,c?.2:.08);E.flash=Math.max(E.flash||0,c?.22:.16);E.kb=Math.max(E.kb||0,c?1:.6);burstAt(enemyX(),groundY()-HH()*.18,c?22:12,col,c?270:200);fx.push({type:'impact',t:0,dur:c?.4:.28,crit:c,col});}catch(_){}}
 function heal(v,show){const before=hero.hp;hero.hp=Math.min(C.hp,hero.hp+v);if(show&&hero.hp>before)nums.push({x:heroX(),y:groundY()-HH()*.42,txt:'+'+fmt(hero.hp-before),col:'#6dff9e',size:16,t:0});}
 function heroDie(){if(dun&&dun.mode==='st'){hero.dead=hero.dm=1.2;hero.hp=0;dunEnd(false,'Kahraman düştü');return;}hero.dead=hero.dm=2.7;Q=[];hero.hp=0;if(tab==='adv')uiDirty=true;S.auto=false;S.lost=1;S.stats.deaths++;S.dStreak=(S.dStreak||0)+1;smartArm();if(S.wave>1)S.wave--;S.kills=0;E=null;
  if(S.dStreak>=3&&S.dStreak%3===0){const h=deathHint();setTimeout(()=>toast(`💡 ${S.dStreak} kez üst üste yenildin. ${h}`,'#ffe08a'),900);}
@@ -4870,7 +4871,7 @@ function update(dt){smartTick(dt);if(S.cls==='war'&&S.level>=70){wShT+=dt;if(wSh
   else if(f.type==='pal'){damage(f.dmg,false,false,null,f.col);}
   else if(f.type==='palp'){palHit(f.A);}
   else if(f.type==='slash'){damage(f.dmg,false,true,null,'#e0d0ff');}
-  else if(f.type==='bhit'){if(E&&E.state==='fight')damage(f.dmg,!!f.crit,true,null,f.col);}}
+  else if(f.type==='bhit'){if(E&&E.state==='fight'){damage(f.dmg,!!f.crit,true,null,f.col);skHitFx(f);}}}
  fx=fx.filter(f=>f.t<f.dur);
 }
 
@@ -6952,7 +6953,7 @@ function drawFX(t){
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  bvDraw();
  ctx.textAlign='center';ctx.textBaseline='middle';
- for(const n of nums){const a=NAR?clamp((1-n.t)/.3,0,1):clamp(1-n.t/1,0,1);ctx.globalAlpha=a;const NB=((!dun&&tab==='home')?1.9:(dun&&dun.k==='lamp')?1.5:1)*(NAR?(n.t<.1?.55+n.t/.1*.6:n.t<.18?1.15-(n.t-.1)/.08*.15:1):1);ctx.font=`900 ${Math.round(n.size*NB*Math.max(.8,HH()/300))}px system-ui,sans-serif`;ctx.lineWidth=(NAR?4.2:3)*NB;ctx.strokeStyle=NAR?'#2a1206':'#000a';ctx.lineJoin='round';const yy=Math.max(NAR?26:0,n.y-(NAR?Math.min(n.t,.2)*60+Math.max(0,n.t-.6)*30:n.t*40));if(NAR&&/KRİTİK/.test(n.txt)){critTxt(ctx,n,n.x,yy,Math.round(n.size*((!dun&&tab==='home')?1.9:1)*Math.max(.8,HH()/300)*1.1),a);ctx.globalAlpha=1;continue;}ctx.strokeText(CT(n.txt),n.x,yy);ctx.fillStyle=n.col;ctx.fillText(CT(n.txt),n.x,yy);}
+ for(const n of nums){const a=NAR?clamp((1-n.t)/.3,0,1):clamp(1-n.t/1,0,1);ctx.globalAlpha=a;const NB=((!dun&&tab==='home')?1.9:(dun&&dun.k==='lamp')?1.5:1)*(NAR?(n.t<.1?.55+n.t/.1*.6:n.t<.18?1.15-(n.t-.1)/.08*.15:1):n.pop?(n.t<.1?.6+n.t/.1*.8:n.t<.22?1.4-(n.t-.1)/.12*.4:1):1);ctx.font=`900 ${Math.round(n.size*NB*Math.max(.8,HH()/300))}px system-ui,sans-serif`;ctx.lineWidth=(NAR?4.2:3)*NB;ctx.strokeStyle=NAR?'#2a1206':'#000a';ctx.lineJoin='round';const yy=Math.max(NAR?26:0,n.y-(NAR?Math.min(n.t,.2)*60+Math.max(0,n.t-.6)*30:n.t*40));if(NAR&&/KRİTİK/.test(n.txt)){critTxt(ctx,n,n.x,yy,Math.round(n.size*((!dun&&tab==='home')?1.9:1)*Math.max(.8,HH()/300)*1.1),a);ctx.globalAlpha=1;continue;}ctx.strokeText(CT(n.txt),n.x,yy);ctx.fillStyle=n.col;ctx.fillText(CT(n.txt),n.x,yy);}
  ctx.globalAlpha=1;
 }
 function drawHUD(t){narChargeDraw();
@@ -8597,7 +8598,7 @@ function skCast2(k,x,e,l,A,tot){const a=SKA[k],col=SKC[x.r],f=GBF(l);
  if(e.dbk)E.dbk=Math.max(E.dbk||0,e.dbk);if(e.mark&&E.boss)E.dbk=Math.max(E.dbk||0,e.mark);
  if(e.st)E.stf={k:e.st,t:e.stT||2};}
 function bskCast(k){const x=SKS.find(q=>q.k===k);if(!x||!E||E.state!=='fight')return false;const l=skLv(k)||1,e=x.e||{},A=C.atk*(C.skM||1);
- heroCast();sfx('skill');hero.skGlow=.4;
+ heroCast();sfx('skill');hero.skGlow=.4;try{burstAt(heroX()+KH()*16,groundY()-KH()*44,12,SKC[x.r],160);}catch(_){}
  let tot=A*BKM(e.m||0,l);
  if(e.exec&&E.hp!=null&&E.mhp&&E.hp<E.mhp*e.exec)tot*=3;
  if(k==='fireball'){const k0=KH(),FD=.95;fx.push({type:'fbs',t:0,dur:1.35,FD});bhit(FD,tot,false,SKC[x.r]);if(e.dot)E.poison={dps:A*BKM(e.dot,l),t:e.dotT||3,acc:0};nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col:SKC[x.r],size:13,t:0});return true;}
