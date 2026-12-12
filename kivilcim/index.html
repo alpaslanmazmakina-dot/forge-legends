@@ -3410,7 +3410,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1291</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1292</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -3510,20 +3510,6 @@ const SKS=[
  {k:'thorn',c:'all',n:'Diken Topluluğu',r:1,cd:12,i:'🌿',fx:'a_gas',e:{dot:1.3,dotT:5,slow:1},d:l=>`Tuzak kurar; 5 sn boyunca her saniye %${bkP(BKM(1.3,l))} hasar verir ve düşmanı yavaşlatır`},
  {k:'leaf',c:'all',n:'Yaprak Fırtınası',r:1,cd:11,i:'🍃',fx:'a_ring',e:{m:.85,hits:6},d:l=>`6 yaprak bıçağı fırlatır, her biri %${bkP(BKM(.85,l))} hasar verir`},
  {k:'fireball',c:'all',n:'Ateş Topu',r:1,cd:10,i:'🔥',fx:'w_fire',e:{m:4.5,dot:.9,dotT:3},d:l=>`Ateş topu fırlatır, %${bkP(BKM(4.5,l))} hasar verir ve 3 sn boyunca her saniye %${bkP(BKM(.9,l))} yanık hasarı bırakır`},
- {k:'ice_lance',c:'all',n:'Buz Mızrağı',r:2,cd:11,i:'🧊',fx:'m_ice',e:{m:6.6,st:'freeze',stT:2},d:l=>`Buz mızrağı fırlatır, %${bkP(BKM(6.6,l))} hasar verir ve 2 sn yavaşlatır`},
- {k:'thunder_strike',c:'all',n:'Yıldırım Darbesi',r:3,cd:14,i:'⚡',fx:'m_bolt',e:{m:9.1,stun:1,st:'stun',stT:1},d:l=>`Hedefe yıldırım indirir, %${bkP(BKM(9.1,l))} hasar verir ve 1 sn sersemletir`},
- {k:'shadow_orb',c:'all',n:'Karanlık Enerji Küresi',r:4,cd:13,i:'🔮',fx:'s_smoke',e:{m:11,hits:2,dbk:4,st:'defbreak',stT:4},d:l=>`2 karanlık küre fırlatır, toplam %${bkP(BKM(11,l))} hasar verir; 4 sn hedefin savunmasını kırar (+%15 hasar)`},
- {k:'holy_ray',c:'all',n:'Kutsal Işın',r:5,cd:17,i:'✨',fx:'s_heal',e:{m:17.9,hits:3,mark:8},d:l=>`Kutsal ışın, 3 vuruşta toplam %${bkP(BKM(17.9,l))} hasar verir; hedefe kutsal damga basar (+%15 hasar)`},
- {k:'meteor_rain',c:'all',n:'Meteor Yağmuru',r:4,cd:18,i:'☄️',fx:'w_boom',e:{m:12.2,hits:4,dot:1.4,dotT:3,st:'burn',stT:3},d:l=>`4 meteor yağdırır, toplam %${bkP(BKM(12.2,l))} hasar verir ve 3 sn yakar`},
- {k:'blizzard',c:'all',n:'Buz Fırtınası',r:3,cd:16,i:'🌨️',fx:'m_ice',e:{m:8.3,hits:5,slow:1,st:'slow',stT:3},d:l=>`Buz fırtınası, 5 vuruşta toplam %${bkP(BKM(8.3,l))} hasar verir ve 3 sn yavaşlatır`},
- {k:'toxic_cloud',c:'all',n:'Zehir Bulutu',r:2,cd:15,i:'☠️',fx:'a_gas',e:{m:7.2,hits:6,dot:1.0,dotT:5,st:'poison',stT:5},d:l=>`Zehir bulutu salar, toplam %${bkP(BKM(7.2,l))} hasar verir ve 5 sn zehirler`},
- {k:'void_vortex',c:'all',n:'Karanlık Girdap',r:5,cd:22,i:'🌀',fx:'s_smoke',e:{m:18.5,hits:6,stun:.5},d:l=>`Karanlık girdap, 6 vuruşta toplam %${bkP(BKM(18.5,l))} hasar verir ve kısa süre sersemletir`},
- {k:'berserk_mode',c:'all',n:'Öfke Modu',r:4,cd:24,i:'😡',fx:'w_fire',e:{gb:'atk'},d:l=>`8 sn saldırı gücü +%${Math.round(35*GBF(l))}, saldırı hızı +%20`},
- {k:'crit_focus',c:'all',n:'Kritik Odak',r:3,cd:20,i:'🎯',fx:'m_bolt',e:{gb:'cr'},d:l=>`8 sn kritik şansı +%${Math.round(20*GBF(l))}, kritik hasarı +%30`},
- {k:'mana_shield',c:'all',n:'Büyülü Kalkan',r:2,cd:22,i:'🛡️',fx:'m_shield',e:{gb:'sh'},d:l=>`6 sn boyunca maks. canın %${Math.round(25*GBF(l))}'i kadar kalkan kazanırsın`},
- {k:'heal_light',c:'all',n:'Şifa Işığı',r:1,cd:18,i:'💚',fx:'s_heal',e:{gb:'hl'},d:l=>`Anında maks. canın %${Math.round(20*GBF(l))}'sini yeniler`},
- {k:'regen_bloom',c:'all',n:'Yenilenme Çiçeği',r:3,cd:26,i:'🌸',fx:'s_heal',e:{gb:'rg'},d:l=>`8 sn boyunca saniyede maks. canın %${(4*GBF(l)).toFixed(1)}'ünü yeniler`},
- {k:'divine_aegis',c:'all',n:'İlahi Siper',r:6,cd:40,i:'👼',fx:'s_heal',e:{gb:'ag'},d:l=>`3 sn dokunulmazlık, ardından 5 sn %30 hasar azaltma`},
  {k:'claw',c:'all',n:'Kızıl Pençe',r:2,cd:10,i:'🐾',fx:'w_crit',e:{m:6,crit:1},d:l=>`Pençeyle yırtar: %${bkP(BKM(6,l))} hasar, her zaman kritik`},
  {k:'haste',c:'all',n:'Hızlı Güçlendirici',r:2,cd:16,i:'⏱️',fx:'a_haste',e:{m:6,rage:5},d:l=>`Hedefe %${bkP(BKM(6,l))} hasar verir ve 5 sn saldırı hızını artırır`},
  {k:'pearl',c:'all',n:'Deniz Boncuğu',r:3,cd:14,i:'🦪',fx:'m_ice',e:{m:9,slow:1},d:l=>`Deniz midyesi çağırır, %${bkP(BKM(9,l))} hasar verir ve düşmanı yavaşlatır`},
