@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1381</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1382</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7265,7 +7265,7 @@ function openProfile(){if(profOnly&&profTab==='mail'){mailOv();return;}const hea
  else{setFromProf=true;openSettings();setFromProf=false;return;}
  showModal(`<h3>${profTab==='mail'?'Posta Kutusu':profTab==='rank'?'Sıralama':profTab==='cos'?'Görünüm':profTab==='kit'?'Koleksiyon Kitabı':'Yol Haritası'}</h3>${head}<div style="text-align:left;margin-top:8px">${b}</div>`);}
 // ===== Mağaza =====
-const SHO=['charge','scroll','seed','coupon','potion','rfrag','feather','feather50','key','fodder','goldbag','gift'];const SHK={ch50:'charge',sc10:'scroll',sd20:'seed',cp5:'coupon',pt5:'potion',rf10:'rfrag',ft10:'feather',dk1:'key',fd10:'fodder',ft50:'feather50',ru20:'rfrag',dr10:'key'};const shI=(k,sz)=>{const i=Math.max(0,SHO.indexOf(k));return `<span class="shx" style="width:${sz}px;height:${sz}px;background-position:${(i%4)*100/3}% ${Math.floor(i/4)*50}%"></span>`;};
+const SHO=['charge','scroll','seed','coupon','potion','rfrag','feather','feather50','key','fodder','goldbag','gift'];const SHK={ch50:'charge',sc10:'scroll',sd20:'seed',cp5:'coupon',pt5:'potion',rf10:'rfrag',ft10:'feather',dk1:'key',fd10:'fodder',ft50:'feather50',ru20:'runeS',dr10:'drillS'};const SHC={runeS:'a/i/run.webp',drillS:'a/i/matkap.webp'};const shI=(k,sz)=>{if(SHC[k])return `<img src="${SHC[k]}" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain;vertical-align:middle">`;const i=Math.max(0,SHO.indexOf(k));return `<span class="shx" style="width:${sz}px;height:${sz}px;background-position:${(i%4)*100/3}% ${Math.floor(i/4)*50}%"></span>`;};
 /* v621: kaldırılan sistemlerin malzemeleri (parşömen, tohum, tüy, binek yemi) Nar'da satılmaz */
 const NAR_SHOPHIDE=false;/* true yapılırsa Nar'da çekiliş ve bu malzemeler gizlenir — sistemler geri gelecek, şimdilik açık */
 const NARBADSHOP=NAR_SHOPHIDE?['sc10','sd20','ft10','fd10','ft50']:[];
