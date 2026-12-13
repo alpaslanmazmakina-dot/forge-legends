@@ -3406,7 +3406,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1382</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1383</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -8102,7 +8102,7 @@ function renderPanel(){bagSync();
    h+=`<div class="sec">⚔️ Klan Savaşı</div>`+gwHTML();
    h+=`<div class="sec">Bağış (${G.don}/3)</div>`+DONS.map(D=>{const c=D.c();return `<div class="row"><div class="ic">${D.cur==='gold'?'<img class="gcn" src="a/i/gold.png" alt="">':'💎'}</div><div class="tx"><div class="nm">${D.n}</div><div class="ds">+${D.xp} aile TP · +${D.co} 🏅</div></div><button class="btn gold" data-act="gdon" data-k="${D.k}" ${G.don>=3||S[D.cur]<c?'disabled':''}>${fmt(c)} ${D.cur==='gold'?'<img class="gcn" src="a/i/gold.png" alt="">':'💎'}</button></div>`;}).join('');
    h+=`<div class="sec">Aile Canavarı</div>`+gbHTML();
-   h+=`<div class="sec">Aile Mağazası</div>`+GSHOP.map(it=>`<div class="row"><div class="ic" style="font-size:24px">${(REWN[Object.keys(it.r)[0]]||['🎁'])[0]}</div><div class="tx"><div class="nm">${it.n}</div></div><button class="btn ok" data-act="gbuy" data-k="${it.k}" ${G.coins<it.c?'disabled':''}>${it.c} 🏅</button></div>`).join('');
+   h+=`<div class="sec">Aile Mağazası</div>`+GSHOP.map(it=>`<div class="row"><div class="ic" style="font-size:24px">${(k0=>k0==='runeSt'?shI('runeS',30):k0==='drill'?shI('drillS',30):(REWN[k0]||['🎁'])[0])(Object.keys(it.r)[0])}</div><div class="tx"><div class="nm">${it.n}</div></div><button class="btn ok" data-act="gbuy" data-k="${it.k}" ${G.coins<it.c?'disabled':''}>${it.c} 🏅</button></div>`).join('');
    h+=`<div class="sec">Üyeler</div><table>${[{n:'Sen',p:pwr(),act:true,cls:S.cls||'war'}].concat(G.mem).sort((a,b)=>b.p-a.p).map((m,i)=>`<tr><td>${i+1}. <img data-pt="${FA[m.cls]?m.cls:'axe'}:1" src="${PTU(m.cls,1)}" style="width:22px;height:22px;border-radius:50%;vertical-align:middle"> ${m.n==='Sen'?'<b>Sen</b>':m.n} ${m.act?'<span style="color:#36a03a">●</span>':'<span style="color:#aaa">○</span>'}</td><td>${fmt(m.p)}</td></tr>`).join('')}</table>`;}
   }else if(tab==='arhub'){
    h+=`<div class="sec">${bld('guard_tower')}Arena</div>`;
@@ -8126,7 +8126,7 @@ function renderPanel(){bagSync();
    <button class="cb2 cbC" data-act="claw" data-f="${fn}" data-n="35" ${cur<Math.ceil(MCOST[35]*PC())?'disabled':''}>Çek ×35<small>${icon} ${Math.ceil(MCOST[35]*PC())}</small></button>
    <div class="cc2">${icon} <b>${fmt(cur)}</b></div></div></div>`;}
   else if(T==='sup'){h+='</div></div>';const pc=Math.floor(50*Math.pow(BAL.goldG,Math.max(1,S.runMax)-1)),gp=Math.floor(800*Math.pow(BAL.goldG,Math.max(1,S.runMax)-1));
-   h+=`<div class="mailhd"><span>📦 Tedarik — kalıcı malzemeler</span><span>Sende: <b>${fmt(S.gems)} 💎</b></span></div><div class="sgrid">${SHOPI.filter(x=>!(NAR&&NARBADSHOP.includes(x.k))).map(it=>`<div class="scard"><div class="sic">${shI(SHK[it.k],46)}</div><b>${it.n}</b><button class="btn gold sm" data-act="shopbuy" data-k="${it.k}" ${S.gems<it.c?'disabled':''}>${it.c} 💎</button></div>`).join('')}
+   h+=`<div class="mailhd"><span>📦 Tedarik — kalıcı malzemeler</span><span>Sende: <b>${fmt(S.gems)} 💎</b></span></div><div class="sgrid">${SHOPI.filter(x=>!(NAR&&NARBADSHOP.includes(x.k))).map(it=>`<div class="scard"><div class="sic">${shI(SHK[it.k],46)}</div><b>${it.n}</b>${it.k==='ru20'?`<small>Sende ${fmt(S.runeSt||0)}</small>`:it.k==='dr10'?`<small>Sende ${fmt((S.mine&&S.mine.drill)||0)}</small>`:''}<button class="btn gold sm" data-act="shopbuy" data-k="${it.k}" ${S.gems<it.c?'disabled':''}>${it.c} 💎</button></div>`).join('')}
    <div class="scard"><div class="sic">${shI('goldbag',46)}</div><b>Altın kesesi</b><small>${fmt(gp)} altın</small><button class="btn gold sm" data-act="gbag" ${S.gems<10?'disabled':''}>10 💎</button></div>
    <div class="scard"><div class="sic">${shI('potion',46)}</div><b>Can iksiri</b><small>Sende ${S.potions}</small><button class="btn sm" data-act="potgold" ${S.gold<pc?'disabled':''}>${fmt(pc)} <img class="gcn" src="a/i/gold.png" alt=""></button></div></div>`;}
   else if(T==='lim'){h+='</div></div>';const left=(nextReset()-Date.now())/1000;
