@@ -3404,7 +3404,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1343</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1344</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -8317,7 +8317,7 @@ function updateUI(){
  const dot=(t,v)=>{const el=document.querySelector(`.tab[data-tab=${t}] .dot`);if(el)el.classList.toggle('show',!!v);};
  dot('up',UPS.some(u=>upOn(u)&&(S.up[u.k]||0)<u.max&&upCost(u,S.up[u.k]||0)<=S.gold));
  dot('lamp',S.lamp.ch>=1&&!(S.lamp.auto&&S.level>=AUTOLV));
- dot('eq',S.inv.some(better));
+ dot('eq',S.inv.some(better));try{dot('guild',!!S.guild&&(tavTasks().some((x,i)=>x.ok&&!S.guild.tv.c[i])||(tvwGet().n>=3&&!tvwGet().got)));}catch(_){}
  dot('pal',NAR?npDotNeed():(S.seeds>=10||Object.values(S.pals).some(o=>o.copies>=palNeed(o.lv)&&o.lv<10)));
  dot('sk',(S.sp>0&&TAL.some(t=>(!t.c||t.c===S.cls)&&talLv(t.k)<t.max))||S.scrolls>=10||Object.values(S.skills).some(o=>o.copies>=o.lv&&o.lv<SKMAX)||(S.level>=CLSLV&&!S.cls)||(S.cls&&(S.evo||0)<3&&S.level>=EVOLV[S.evo||0]));
  dot('mys',(unl('relic')&&(S.runeSt>0||S.runes.some((r,i)=>S.relicSlots[i]&&r.some(x=>!x))))||(unl('trial')&&SOULS.some(so=>S.essence>=soulCost(S.spirits[so.k]||0))));
