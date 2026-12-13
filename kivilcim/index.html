@@ -3404,7 +3404,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1348</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1349</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -3676,7 +3676,7 @@ function npGive(r){const ev=npEvNow(),pool=NPD.filter(p=>p.r===r&&(!npIsEv(p.k)|
 const NPW_FORGE=[60,25,10,4,1,0,0],NPW_GEM=[38,28,18,10,4.5,1.2,.3];
 function npForgeDrop(c){if(!NAR)return;for(let i=0;i<c;i++){if(Math.random()<.03){const p=npGive(npRoll(NPW_FORGE));toast(`🐾 Dost kopyası: ${p.n} (${NPR[p.r].n})`,NPR[p.r].c);uiDirty=true;}}}
 function npSummon(m){const n=NPS(),today=Math.floor(dayNo());let cost=m===10?270:30;if(m===1&&(S.eggs||0)>0){S.eggs--;cost=0;}else if(m===0){if(n.free===today){toast('Günlük ücretsiz çağırma yarın yenilenir','#ffb35c');return;}n.free=today;cost=0;m=1;}
- if(S.gems<cost){toast('💎 Yeterli elmas yok','#ff9aa6');return;}S.gems-=cost;const got=[];for(let i=0;i<m;i++){let r=npRoll(NPW_GEM);if(m===10&&i===9&&!got.some(p=>p.r>=2))r=Math.max(r,2);got.push(npGive(r));}
+ if(S.gems<cost){toast('💎 Yeterli elmas yok','#ff9aa6');return;}S.gems-=cost;const got=[];for(let i=0;i<m;i++){let r=npRoll(NPW_GEM);if(m===10&&i===9&&!got.some(p=>p.r>=2))r=Math.max(r,2);n.pity=(n.pity||0)+1;if(r>=4)n.pity=0;else if(n.pity>=40){r=4;n.pity=0;}got.push(npGive(r));}
  try{sfx(got.some(p=>p.r>=4)?'rare':'win');}catch(e){}save();uiDirty=true;
  const top=got.reduce((a,p)=>Math.max(a,p.r),0),tc=NPR[top].c,big=top>=4;
  showModal(`<div class="npban">Dost Yumurtası</div><div class="npeggw ${big?'big':''}" style="--gc:${tc}"><div class="npegg2">${npIk(1,96)}</div><div class="npburst"></div>${big?'<div class="nprays"></div>':''}</div><div class="npgot">${got.map((p,i)=>`<div class="npgc" style="--rc:${NPR[p.r].c};animation-delay:${(big?1.7:1.15)+i*.09}s">${npIco(p,54)}<b style="color:${NPR[p.r].c}">${NPR[p.r].n}</b><i>${p.n}</i></div>`).join('')}</div><div class="note" style="text-align:center;margin:6px 0">Yeni kopyalar dost listesinde <b>+</b> ile görünür. <b>Tek tıklamayla birleştir</b> ile ekle.</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" data-act="npsum" data-k="1">Tekrar 1× · ${(S.eggs||0)>0?'🥚'+S.eggs:'💎30'}</button><button class="btn gold" data-act="npsum" data-k="10">10× · 💎270</button></div><button class="btn" style="margin:8px auto 0;display:block" data-act="closem">Tamam</button>`);}
