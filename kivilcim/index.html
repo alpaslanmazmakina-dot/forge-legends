@@ -1338,7 +1338,7 @@ body:not(.dmode) #panel:not(.homep){padding-top:10px}
 .rbx.l .rrib{filter:grayscale(.7) brightness(.9) hue-rotate(180deg) saturate(1.6)}
 .rto{font-size:11px;font-weight:700;color:#8a6a3a;margin-bottom:4px}
 .rrow{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
-.rvs{font-weight:900;font-size:20px;color:#b2401a;text-shadow:0 2px 0 #ffe08a}
+.rvsx{font-weight:900;font-size:20px;color:#b2401a;text-shadow:0 2px 0 #ffe08a}
 .rc{flex:1;min-width:0;background:linear-gradient(#e8f2ff,#c8dcf4);border:2px solid #4a7ac8;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .rc.foe{background:linear-gradient(#ffeee8,#f4d0c8);border-color:#c84a3a}
 .rcp{position:relative;width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid #4a7ac8;background:#fff8e8}.rc.foe .rcp{border-color:#c84a3a}
@@ -3404,7 +3404,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1328</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1329</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5584,7 +5584,7 @@ function pvResult(){const P=PV;P.shown=true;const msg=P.onEnd?P.onEnd(P.win):'';
  <div class="dvmsg ${P.win?'w':'l'}">${msg}</div></div>${P.win?'':hotCards()}<div class="dvbtn"><button class="btn ok" data-act="dvshare">📤 Paylaş</button><button class="btn" data-act="pvagain">🎬 Tekrar dövüş</button></div><button class="btn gold dvgo" data-act="pvclose">Devam</button></div>`;el.style.display='flex';return;}
  const pt=F=>F.mon?monPort(F.mon):F.side?rivSrc(F.cls,F.n):elfPort(VC()),hp=F=>Math.max(0,Math.round(F.hp/F.max*100)),cd=(F,me)=>`<div class="rc ${me?'me':'foe'} ${hp(F)<=0?'ko':''}"><div class="rcp"><img src="${pt(F)}" alt="">${hp(F)<=0?'<i>K.O.</i>':''}</div><b>${me?'Sen':F.n}</b><div class="rchp"><i style="width:${hp(F)}%"></i><span>%${hp(F)}</span></div><small>⚔️ ${fmt(F.dmg)}</small></div>`;
  el.innerHTML=`<div class="rbx ${P.win?'w':'l'}"><div class="rray"></div><div class="rbd"><div class="rrib">${P.win?'ZAFER!':'YENİLGİ'}</div>${P.timeout?'<div class="rto">⏳ Süre doldu — kalan cana göre karar verildi</div>':''}
- <div class="rrow">${cd(P.A,1)}<div class="rvs">VS</div>${cd(P.B,0)}</div>
+ <div class="rrow">${cd(P.A,1)}<div class="rvsx">VS</div>${cd(P.B,0)}</div>
  ${msg?`<div class="rmsg">${msg}</div>`:''}${P.win?'':hotCards()}${P.mode==='arena'||P.mode==='practice'?`<button class="btn ok" data-act="pvagain" style="width:100%;margin-bottom:6px">🔁 Tekrar dövüş (antrenman)</button>`:''}<button class="btn ${P.win?'gold':''} rgo" data-act="pvclose">Devam</button></div></div>`;el.style.display='flex';}
 if(DEV)window.__pvres=w=>{if(PV){PV.over=true;PV.win=w;PV.B.hp=w?0:PV.B.hp;pvResult();}};function pvSkip(){if(!PV||PV.over)return;PV.intro=0;let n=0;while(!PV.over&&n<4000){pvStep(.05);n++;}PV.skipd=1;PV.endT=1.2;}
 function pvClose(){if(!PV||!PV.shown)return;PV=null;$('#pvpv').style.display='none';if(arOpen)renderAr();if(typeof towOpen!=='undefined'&&towOpen)renderTow();uiDirty=true;renderPanel();}
