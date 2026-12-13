@@ -3410,7 +3410,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1308</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1309</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -4742,7 +4742,7 @@ function damage(d,crit,skill,label,col){
  for(let i=0;i<(crit?5:2);i++)parts.push({x:enemyX(),y:groundY()-HH()*.15,vx:rnd(-120,120),vy:rnd(-160,-40),life:.5,max:.5,r:rnd(2,4),col:crit?'#ffe14d':'#fff',g:400});
  if(E.hp<=0)killEnemy();
 }
-function skHitFx(f){try{if(!E)return;const c=!!f.crit,col=f.col||'#ffb060';camShake=Math.max(camShake||0,c?.2:.08);E.flash=Math.max(E.flash||0,c?.22:.16);E.kb=Math.max(E.kb||0,c?1:.6);burstAt(enemyX(),groundY()-HH()*.18,c?22:12,col,c?270:200);fx.push({type:'impact',t:0,dur:c?.4:.28,crit:c,col});try{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(col||'');if(m){const r=+('0x'+m[1]),g=+('0x'+m[2]),b=+('0x'+m[3]),kk=W/430,k=(g>r+25&&g>b+25)?'hit_poison':(b>g+40&&r>g+20)?'hit_dark':(b>r+30&&b>=g*.85)?'hit_ice':(r>215&&g>200&&b>170)?'hit_holy':(r>200&&g>200&&b<150)?'hit_bolt':(r>200&&b<130&&g<=200)?'hit_fire':'';if(k)nvSheet(k,enemyX(),groundY()-HH()*.3,150*kk,.5,1);}}catch(_){}}catch(_){}}
+function skHitFx(f){try{if(!E)return;const c=!!f.crit,col=f.col||'#ffb060';camShake=Math.max(camShake||0,c?.2:.08);E.flash=Math.max(E.flash||0,c?.22:.16);E.kb=Math.max(E.kb||0,c?1:.6);burstAt(enemyX(),groundY()-HH()*.18,c?22:12,col,c?270:200);fx.push({type:'impact',t:0,dur:c?.4:.28,crit:c,col});try{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(col||'');if(m){const r=+('0x'+m[1]),g=+('0x'+m[2]),b=+('0x'+m[3]),kk=W/430,k=(g>r+25&&g>b+25)?'hit_poison':(b>g+40&&r>g+20)?'hit_dark':(b>r+30&&b>=g*.85)?'hit_ice':(r>215&&g>200&&b>170)?'hit_holy':(r>200&&g>200&&b<150)?'hit_bolt':(r>200&&b<130&&g<=200)?'hit_fire':'';const kz=f.sh!==undefined?f.sh:k;if(kz)nvSheet(kz,enemyX(),groundY()-HH()*.3,150*kk,.5,1);}}catch(_){}}catch(_){}}
 function heal(v,show){const before=hero.hp;hero.hp=Math.min(C.hp,hero.hp+v);if(show&&hero.hp>before)nums.push({x:heroX(),y:groundY()-HH()*.42,txt:'+'+fmt(hero.hp-before),col:'#6dff9e',size:16,t:0});}
 function heroDie(){if(dun&&dun.mode==='st'){hero.dead=hero.dm=1.2;hero.hp=0;dunEnd(false,'Kahraman düştü');return;}hero.dead=hero.dm=2.7;Q=[];hero.hp=0;if(tab==='adv')uiDirty=true;S.auto=false;S.lost=1;S.stats.deaths++;S.dStreak=(S.dStreak||0)+1;smartArm();if(S.wave>1)S.wave--;S.kills=0;E=null;
  if(S.dStreak>=3&&S.dStreak%3===0){const h=deathHint();setTimeout(()=>toast(`💡 ${S.dStreak} kez üst üste yenildin. ${h}`,'#ffe08a'),900);}
@@ -6579,7 +6579,7 @@ function nvFx(){const hx=bdHX(),gy=bdGY();for(let k=0;k<3;k++)setTimeout(()=>{bu
 function nvWingDraw(t){const k=S.nvSel&&S.nvSel.wg;if(!k)return;const P=grPic('wg',k);if(!P)return;const kk=W/430,hx=heroX0(),gy=groundY(),sz=84*kk,fl=1+Math.sin(t*5)*.06;ctx.save();ctx.globalAlpha=.95;ctx.translate(hx-14*kk,gy-98*kk+Math.sin(t*2.2)*3);ctx.scale(fl,1);ctx.drawImage(P.im,P.r[0],P.r[1],P.r[2],P.r[3],-sz/2,-sz/2,sz,sz);ctx.restore();}
 function nvSoulDraw(t){const k=S.nvSel&&S.nvSel.sl;if(!k)return;const P=grPic('sl',k);if(!P)return;const kk=W/430,hx=heroX0(),gy=groundY(),sz=36*kk,x=hx+40*kk+Math.sin(t*1.9)*5,y=gy-122*kk+Math.sin(t*3.1)*5;ctx.save();ctx.globalAlpha=.28;ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(x,y,sz*.7,0,7);ctx.fill();ctx.globalAlpha=1;ctx.drawImage(P.im,P.r[0],P.r[1],P.r[2],P.r[3],x-sz/2,y-sz/2,sz,sz);ctx.restore();}
 /* v1299 boss giriş/ölüm efekti (ChatGPT sheet, 4x2 kare) */
-let nvSh=[],nvLB=null;img('a/fx/fxs.webp');
+let nvSh=[],nvLB=null;let nvCurE;const SKELE={sprout:'hit_poison',bomb:'hit_fire',combo:'hit_fire',thorn:'hit_poison',leaf:'hit_poison',fireball:'hit_fire',claw:'hit_fire',haste:'',pearl:'hit_ice',icef:'hit_ice',bat:'hit_dark',pflame:'hit_dark',fog:'hit_dark',ghost:'hit_dark',storm:'hit_bolt',flash:'hit_bolt',lock:'hit_holy',moon:'hit_fire',web:'hit_holy'};img('a/fx/fxs.webp');
 function nvSheet(key,x,y,sz,dur,add){if(S.fxOff===undefined){try{S.fxOff=!!((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2));}catch(_){S.fxOff=false;}}if(S.fxOff)return;nvSh.push({key,x,y,sz,dur,add,st:performance.now()});}
 function nvSheetDraw(){try{if(E!==nvLB){nvLB=E;if(E&&E.boss&&E.state==='enter'){const kk=W/430;nvSheet('boss_spawn',enemyX(),groundY()-70*kk,260*kk,1.1,1);camShake=Math.max(camShake||0,.35);try{fx.push({type:'bossin',t:0,dur:1.1,name:E.name||''});sfx('boss');}catch(_){}}}}catch(e){}
  const now=performance.now();nvSh=nvSh.filter(o=>(now-o.st)/1000<o.dur);for(const o of nvSh){const p=(now-o.st)/1000/o.dur,f=Math.min(7,Math.floor(p*8)),im=img('a/fx/fxs.webp'),ro=({boss_spawn:0,boss_death:1,mob_death:2,crit_hit:3,hit_ice:4,hit_bolt:5,hit_fire:6,hit_holy:7,hit_poison:8,hit_dark:9})[o.key]||0;if(!im||!im.complete||!im.naturalWidth)continue;ctx.save();if(o.add)ctx.globalCompositeOperation='lighter';ctx.globalAlpha=p>.85?(1-p)/.15:1;ctx.drawImage(im,(f%4)*256,ro*512+((f/4)|0)*256,256,256,o.x-o.sz/2,o.y-o.sz/2,o.sz,o.sz);ctx.restore();}}
@@ -8622,7 +8622,7 @@ function skCast2(k,x,e,l,A,tot){const a=SKA[k],col=SKC[x.r],f=GBF(l);
  if(e.dbk)E.dbk=Math.max(E.dbk||0,e.dbk);if(e.mark&&E.boss)E.dbk=Math.max(E.dbk||0,e.mark);
  if(e.st)E.stf={k:e.st,t:e.stT||2};}
 function bskCast(k){const x=SKS.find(q=>q.k===k);if(!x||!E||E.state!=='fight')return false;const l=skLv(k)||1,e=x.e||{},A=C.atk*(C.skM||1);
- heroCast();sfx('skill');hero.skGlow=.4;try{burstAt(heroX()+KH()*16,groundY()-KH()*44,12,SKC[x.r],160);}catch(_){}
+ nvCurE=SKELE[k];heroCast();sfx('skill');hero.skGlow=.4;try{burstAt(heroX()+KH()*16,groundY()-KH()*44,12,SKC[x.r],160);}catch(_){}
  let tot=A*BKM(e.m||0,l);
  if(e.exec&&E.hp!=null&&E.mhp&&E.hp<E.mhp*e.exec)tot*=3;
  if(k==='fireball'){const k0=KH(),FD=.95;fx.push({type:'fbs',t:0,dur:1.35,FD});bhit(FD,tot,false,SKC[x.r]);if(e.dot)E.poison={dps:A*BKM(e.dot,l),t:e.dotT||3,acc:0};nums.push({x:heroX(),y:groundY()-HH()*.62,txt:x.n,col:SKC[x.r],size:13,t:0});return true;}
@@ -8671,7 +8671,7 @@ function bAdd(im,x,y,sz,a,rot,flt,sy){if(!im||!(a>0))return;ctx.save();ctx.globa
 function bIco(k,x,y,sz,a,rot,flt){const im=img(bkSrc(k));if(!im||!(a>0))return;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flt)ctx.filter=flt;ctx.drawImage(im,-sz/2,-sz/2,sz,sz);ctx.restore();}
 const bpos=()=>({hx:heroX(),hy:groundY()-HH()*.3,ex:enemyX(),ey:groundY()-HH()*.2,gy:groundY(),k:KH()});
 const bsp=o=>{o.en=E;o.t=-(o.d||0);o.type='bfx';o.dur=o.dur||.5;fx.push(o);};
-const bhit=(d,dmg,crit,col)=>fx.push({type:'bhit',t:-d,dur:.01,dmg,crit,col});
+const bhit=(d,dmg,crit,col)=>fx.push({type:'bhit',t:-d,dur:.01,dmg,crit,col,sh:nvCurE});
 const BFN={fire:5,ice:4,bolt:4,holy:5,blood:5,water:4};
 function bFr(n,p,x,y,sz,a,rot,flt){const N=BFN[n];if(!N)return false;const im=img('a/fx/f_'+n+'.webp');if(!im||!im.width)return false;const u=Math.min(.999,p)*N,i=Math.floor(u),fr=u-i,al=(p<.08?p/.08:1)*(p>.8?(1-p)/.2:1)*a,w=im.width/N;[[i,1-fr*.55],[Math.min(N-1,i+1),fr*.55+.0]].forEach(([j,m])=>{if(m<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,al*(j===i?1:fr*1.2));ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flt)ctx.filter=flt;ctx.drawImage(im,j*w,0,w,im.height,-sz/2,-sz/2,sz,sz);ctx.restore();});return true;}
 function bfxDraw(f,p,k){const P=bpos(),t=f.t,ki=k*2.2,kt=k*1.6;
