@@ -3404,7 +3404,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1347</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1348</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -5049,7 +5049,7 @@ function checkDay(){try{mailDaily();shopDay();}catch(_){}const d=gameDay();if(S.
 
 // ===== Zindanlar: seviyeli aşamalar =====
 const DMAX=300,DSTG=9,DTIME=90;
-const dLvRew=(k,L)=>{const o=dLvRew0(k,L);for(const q in o)if(q!=='awkSh')o[q]=Math.ceil(o[q]*1.2);return o;};
+const dLvRew=(k,L)=>{const o=dLvRew0(k,L);for(const q in o)if(q!=='awkSh')o[q]=Math.ceil(o[q]*1.2);if(o.gems&&L>100){const g=dLvRew0(k,100).gems;o.gems=Math.ceil((g+(o.gems/1.2-g)*.3)*1.2);}return o;};
 const dLvRew0=(k,L)=>{const s=Math.max(1,L*3);switch(k){case 'gold':return{gold:Math.floor(60*Math.pow(BAL.goldG,s-1)*C.goldM*(1+L*.15))};case 'seed':return{eggs:1+Math.floor(L/10)};case 'lamp':return{charges:25+L*5};case 'scroll':return{scrolls:20+L*3};case 'feather':return{feathers:3+L};case 'ruin':return{rfrag:3+L};case 'guard':return{rfrag:2+L,gems:6+L*2};case 'sea':return{gems:6+L*2,coupons:1+Math.floor(L/3)};case 'time':return{coupons:2+Math.floor(L/2)};case 'cloud':{const r={gems:8+L*2,scrolls:2+Math.floor(L/2)};if(L%5===0)r.awkSh=1;return r;}}return{};};
 function dunStats(L,boss){const s=Math.max(1,L*3),g=1+.12*((dun&&dun.st)||0);return{hp:Math.ceil(10*eHP(s)*(boss?20:1)*g),atk:HPK*1.6*eAT(s)*(boss?2:1)*(1+.06*((dun&&dun.st)||0))};}
 /* 390: zindan seviyesi en iyi dalgaya göre yükselir (en iyi dalganın 15 gerisi); kaybedince 2 seviye düşer — güçlü kahraman eski seviyeleri 15 sn'de bitirmesin */
