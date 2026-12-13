@@ -3404,7 +3404,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1345</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1346</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -7059,7 +7059,7 @@ function sendMail(title,body,rew){S.mail.unshift({id:S.mailId++,t:Date.now(),tit
 function mailDaily(){const d=gameDay();if(S.mailDay===d)return;const first=!S.mailDay;S.mailDay=d;
  if(first)sendMail('Hoş geldin, kahraman!','Kıvılcım Diyarı\'na hoş geldin. Yolculuğun için küçük bir hediye.',{gems:50,coupons:5,potions:5,charges:30});
  else sendMail('Günlük hediye','Bugünün paketi: biraz elmas, kupon ve iksir.',{gems:10,coupons:2,potions:2});}
-const REWN={bomb:['💣','Bomba'],drill:['🔩','Matkap'],ch:['⚒️','Cin Özü'],ore:['<img class="gcn" src="a/i/ore.png" alt="">','Cevher'],pick:['<img class="gcn" src="a/i/pick.png" alt="">','Kazma'],gems:['💎','Elmas'],coupons:['⏱️','Hızlandırma kuponu'],potions:['🧪','Can iksiri'],charges:['⚒️','Cin Özü'],scrolls:['📜','Parşömen'],seeds:['🌱','Tohum'],eggs:['<img class="gcn" src="a/i/egg_dz.png?v=1" alt="">','Dost Yumurtası'],rfrag:['🧩','Kalıntı parçası'],fodder:['🌾','Binek yemi'],awkSh:['🌟','Uyanış parçası'],feathers:['🪶','Kanat tüyü'],dkeysAll:['🗝️','Zindan anahtarı'],gold:['<img class="gcn" src="a/i/gold.png" alt="">','Altın']};
+const REWN={coins:['🏅','Aile parası'],bomb:['💣','Bomba'],drill:['🔩','Matkap'],ch:['⚒️','Cin Özü'],ore:['<img class="gcn" src="a/i/ore.png" alt="">','Cevher'],pick:['<img class="gcn" src="a/i/pick.png" alt="">','Kazma'],gems:['💎','Elmas'],coupons:['⏱️','Hızlandırma kuponu'],potions:['🧪','Can iksiri'],charges:['⚒️','Cin Özü'],scrolls:['📜','Parşömen'],seeds:['🌱','Tohum'],eggs:['<img class="gcn" src="a/i/egg_dz.png?v=1" alt="">','Dost Yumurtası'],rfrag:['🧩','Kalıntı parçası'],fodder:['🌾','Binek yemi'],awkSh:['🌟','Uyanış parçası'],feathers:['🪶','Kanat tüyü'],dkeysAll:['🗝️','Zindan anahtarı'],gold:['<img class="gcn" src="a/i/gold.png" alt="">','Altın']};
 function giveR(r){for(const k in r){const v=r[k];if(k==='dkeysAll'){for(const D of DUNG)S.dkeys[D.k]=(S.dkeys[D.k]||0)+v;continue;}if(k==='charges')addCharges(v);else if(k==='gold')addGold(v);else S[k]=(S[k]||0)+v;}}
 function rewT(r){return Object.entries(r).map(([k,v])=>`<span>${(REWN[k]||['',''])[0]} ${fmt(v)}</span>`).join('');}
 function mailClaim(id){const m=S.mail.find(x=>x.id===id);if(!m||m.got)return;m.got=true;giveR(m.rew);sfx('coin');uiDirty=true;rewPop(m.rew);}
