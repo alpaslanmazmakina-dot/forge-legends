@@ -221,6 +221,7 @@ html body #ava::before{content:'';position:absolute;top:-9px;height:60px;left:50
 #stage{padding:5px 8px;gap:6px}
 #hud{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;background:radial-gradient(ellipse at center,#2a2450 0%,#141630 70%);border-bottom:2px solid #2c3160}
 .hs{display:flex;gap:6px}
+.esi{display:inline-block;image-rendering:auto;filter:drop-shadow(0 2px 2px #0008)}.shic.esbig{display:flex;align-items:center;justify-content:center}.esi{vertical-align:middle}
 .hslot{width:42px;height:42px;border-radius:8px;border:2px solid var(--line);background:#0c0e1d;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
 .hslot img{width:30px;height:30px;image-rendering:pixelated}
 .hslot i{position:absolute;bottom:-5px;right:-3px;font-style:normal;font-size:9px;font-weight:900;background:#000a;padding:0 3px;border-radius:8px;color:#fff}
@@ -3408,7 +3409,7 @@ html body:not(.dmode) #panel.homep>.skbar>.lx2.on::before{content:'';position:ab
   <button class="tab " data-tab="shop"><i class="nvi nvshop" style="--n:6"></i><em>Mağaza</em><span class="dot"></span></button>
  </div>
 </div>
-<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1415</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
+<div id="boot"><div class="bt-bg"></div><div style="position:absolute;right:8px;top:6px;font:10px sans-serif;color:#fff9;z-index:9;pointer-events:none">v1416</div><div class="bt-logo"><div class="lgw"><i class="lgs a">✦</i><i class="lgs b">✦</i><i class="lgs c">✧</i><b data-t="Kıvılcım">Kıvılcım</b></div><span class="lgr"><s data-t="ŞAHMARAN YOLU">ŞAHMARAN YOLU</s></span></div>
 <div class="bt-pg" id="btLoad"><div class="bt-bar"><i id="btLBar"></i></div><small id="btTip">Kaynaklar yükleniyor… %0</small></div>
 <div class="bt-pg" id="btLogin" style="display:none"><div class="bt-card"><h3>Hesabınla devam et</h3>
 <button class="bt-btn g" data-bt="g"><i>G</i>Google ile devam et</button>
@@ -3899,13 +3900,26 @@ const wingFit=w=>!!(w&&w.g&&S.cls&&S.cls===w.g);
 const wingMul=(w,lv)=>(1+.5*(lv-1))*(wingFit(w)?1.5:1);
 const wingDesc=(w,lv)=>Object.entries(w.x).map(([k,v])=>`${STATN[k]||({skill:'Yetenek hasarı',pal:'Yoldaş hasarı'})[k]||k} +%${+(v*wingMul(w,lv||1)).toFixed(1)}`).join(' · ');
 const ARTS=[
- {k:'hammer',n:'Gök Gürültüsü Çekici',i:'🔨',b:{atk:.1},d:'Saldırı +%10',price:30},
- {k:'compass',n:'Yıldız Pusulası',i:'🧭',b:{gold:.25},d:'Altın +%25',price:30},
- {k:'hour',n:'Kadim Kum Saati',i:'⏳',b:{cdr:.06},d:'Yetenek bekleme -%6',price:60},
- {k:'heart',n:'Ejder Kalbi',i:'❤️‍🔥',b:{hp:.15},d:'Can +%15',price:60},
- {k:'bell',n:'Fırtına Çanı',i:'🔔',b:{combo:4},d:'Kombo +%4',price:120},
- {k:'eye',n:'Kâhin Gözü',i:'👁️',b:{stun:4},d:'Sersemletme +%4',price:120}
+ {k:'cekic',n:'Gök Gürültüsü Çekici',i:'🔨',col:'#ffd84a',b:{atk:.1},d:'Saldırı +%10'},
+ {k:'kilic',n:'Alev Kılıcı',i:'🗡️',col:'#ff6a2a',b:{combo:4},d:'Kombo +%4'},
+ {k:'buz',n:'Buz Asası',i:'❄️',col:'#6ad8ff',b:{cdr:.06},d:'Yetenek bekleme -%6'},
+ {k:'hancer',n:'Zehir Hançeri',i:'🗡️',col:'#7aff4a',b:{stun:4},d:'Sersemletme +%4'},
+ {k:'mizrak',n:'Işık Mızrağı',i:'🔱',col:'#fff0a8',b:{gold:.25},d:'Altın +%25'},
+ {k:'balta',n:'Fırtına Baltası',i:'🪓',col:'#4af0d8',b:{atk:.08},d:'Saldırı +%8'},
+ {k:'kitap',n:'Kadim Büyü Kitabı',i:'📕',col:'#b66aff',b:{cdr:.05},d:'Yetenek bekleme -%5'},
+ {k:'orak',n:'Gölge Orağı',i:'🌙',col:'#8a4aff',b:{combo:3},d:'Kombo +%3'},
+ {k:'kalkan',n:'Güneş Kalkanı',i:'🛡️',col:'#ffa030',b:{hp:.15},d:'Can +%15'},
+ {k:'yildiz',n:'Yıldız Asası',i:'⭐',col:'#ff6ac8',b:{gold:.2},d:'Altın +%20'}
 ];
+/* v1416: Eserler elde taşınır (10 klasik eser, 3 kare), boss parçasıyla açılır/yükselir */
+const ESOLD={hammer:'cekic',compass:'mizrak',hour:'buz',heart:'kalkan',bell:'kilic',eye:'hancer'};
+const esCost=lv=>lv?lv*10:10;
+function artMig(){if(!S.arts||S._esm)return;S._esm=1;const o={};for(const k in S.arts){const n=ESOLD[k]||k;if(ARTS.some(a=>a.k===n)&&(!o[n]||o[n].lv<S.arts[k].lv))o[n]=S.arts[k];}S.arts=o;S.artUp=null;}
+function esIco(k,sz,f){const r=ARTS.findIndex(a=>a.k===k);if(r<0)return '';sz=sz||40;f=f||0;return `<span class="esi" style="width:${sz}px;height:${sz}px;background:url(a/art/eser.webp?v=1) -${f*sz}px -${r*sz}px/${sz*3}px ${sz*10}px no-repeat"></span>`;}
+function esEq(){artMig();S.efr=S.efr||{};const k=S.artEq;if(k&&S.arts[k])return ARTS.find(a=>a.k===k);const f=ARTS.find(a=>S.arts[a.k]);return f||null;}
+function esDrop(n){artMig();S.efr=S.efr||{};const g={};for(let i=0;i<n;i++){const a=ARTS[Math.floor(Math.random()*ARTS.length)];S.efr[a.k]=(S.efr[a.k]||0)+1;g[a.n]=(g[a.n]||0)+1;}const t=Object.entries(g).map(([a,c])=>`${a} +${c}`).join(', ');if(!S.esT||Date.now()-S.esT>45000){S.esT=Date.now();toast('🔨 Eser parçası: '+t,'#ffe08a');}uiDirty=true;}
+function artBuy(k){artMig();S.efr=S.efr||{};const a=ARTS.find(x=>x.k===k),o=S.arts[k],c=esCost(o&&o.lv),have=S.efr[k]||0;if(!a||(o&&o.lv>=10)||have<c){toast('Yeterli parça yok','#ff9aa6');return;}S.efr[k]=have-c;if(o){o.lv++;toast(`🔨 ${a.n} Sv.${o.lv}!`,'#ffcc4d');}else{S.arts[k]={lv:1};if(!S.artEq)S.artEq=k;toast(`🔨 ${a.n} açıldı!`,'#ffcc4d');}recalc();uiDirty=true;sfx('equip');}
+function artWear(k){if(!S.arts[k])return;S.artEq=k;uiDirty=true;sfx('equip');}
 const ARANKS=[[0,'Bronz','#cd7f32'],[300,'Gümüş','#c0c8d8'],[700,'Altın','#ffcc4d'],[1200,'Platin','#7df3e1'],[1800,'Elmas','#8fb8ff'],[2600,'Usta','#c48bff'],[3500,'Şampiyon','#ff6a5a']];
 const RNAMES=['Demir Kurt','Gece Yıldızı','Kızıl Pençe','Sessiz Ok','Buz Kalbi','Altın Kalkan','Fırtına','Kara Büyücü','Ateş Tohumu','Gök Avcı','Taş Yumruk','Ay Işığı','Rüzgar Gülü','Bozkurt'];
 const WIMG=[['a/i/gold.png'],['a/i/gemp.png'],['a/atl/sh.webp?v=1',256,0,128],['a/ui/cin_ozu_s.webp?v=1'],['a/i/ore.png'],['a/i/pick.png'],['a/i/scroll.png'],['a/i/gemp.png']];const WHEEL=[{n:'Altın',i:'<img class="gcn" src="a/i/gold.png" alt="">',c:'#ffcc4d'},{n:'5 Elmas',i:'💎',c:'#7df3e1'},{n:'10 Tohum',i:'🌱',c:'#9be37a'},{n:'30 Şarj',i:'⚒️',c:'#ffb35c'},{n:'80 Cevher',i:'🪨',c:'#c9a27a'},{n:'5 Kazma',i:'⛏️',c:'#b8c0cc'},{n:'10 Parşömen',i:'📜',c:'#e0d0a0'},{n:'15 Elmas',i:'💎',c:'#4dd0e1'}];
@@ -3926,7 +3940,7 @@ const MTILE={dirt:{i:'',hp:1,c:'#7a5233'},stone:{i:'🪨',hp:2,c:'#6b6b75'},cu:{
 const pickCap=()=>30+5*tL('bag')+10*tL('mstore');
 const pickInt=()=>60/(1+.2*tL('shift'));
 const wingBonus=()=>({});
-const artBonus=()=>{const o={};for(const a of ARTS){const s=S.arts[a.k];if(!s)continue;const f=1+.5*(s.lv-1);for(const k in a.b)o[k]=(o[k]||0)+a.b[k]*f;}return o;};
+const artBonus=()=>{artMig();const o={};for(const a of ARTS){const s=S.arts[a.k];if(!s)continue;const f=1+.5*(s.lv-1);for(const k in a.b)o[k]=(o[k]||0)+a.b[k]*f;}return o;};
 
 const SLOTLV=[15,30,45,60];
 const TAL=[
@@ -4694,7 +4708,7 @@ function killEnemy(){
  if(!dun){const hl=Math.min(C.hp-hero.hp,C.hp*(boss?1:.18));if(hl>C.hp*.01){hero.hp+=hl;nums.push({x:heroX(),y:groundY()-HH()*.36,txt:'+'+fmt(hl)+' ❤️',col:'#6ae86a',size:13,t:0});}}
  if(S.kills>=killsNeeded()){
   S.kills=0;hero.hp=C.hp;if(!dun)runT=boss?1.5:.7;
-  if(boss){S.stats.bosses++;npevAdd(1);if(S.stats.bosses%25===0){S.gems+=10;toast('💀 25. boss bonusu: +10 💎','#ffe08a');}if(S.stats.bosses%5===0&&typeof chatSys==='function')chatSys(`Sen <b>${S.stats.bosses}.</b> bossu yendin! 💀${gsLink('💀','BOSS YENDİM',S.stats.bosses+'. boss','#ff5a4a','Bölüm '+(S.best||1))}`,'home');S.zone++;S.wave=1;/* v597 zafer kurdelesi kaldırıldı */{const z0=S.zone;setTimeout(()=>{if(S.zone===z0)fx.push({type:'chap',t:0,dur:2.6,a:`${diffOf(S.zone).n} ${chapOf(S.zone)}`,b:zoneName(),c:diffOf(S.zone).c});},400);}sfx('win');}
+  if(boss){S.stats.bosses++;npevAdd(1);if(unl('art'))esDrop(2);if(S.stats.bosses%25===0){S.gems+=10;toast('💀 25. boss bonusu: +10 💎','#ffe08a');}if(S.stats.bosses%5===0&&typeof chatSys==='function')chatSys(`Sen <b>${S.stats.bosses}.</b> bossu yendin! 💀${gsLink('💀','BOSS YENDİM',S.stats.bosses+'. boss','#ff5a4a','Bölüm '+(S.best||1))}`,'home');S.zone++;S.wave=1;/* v597 zafer kurdelesi kaldırıldı */{const z0=S.zone;setTimeout(()=>{if(S.zone===z0)fx.push({type:'chap',t:0,dur:2.6,a:`${diffOf(S.zone).n} ${chapOf(S.zone)}`,b:zoneName(),c:diffOf(S.zone).c});},400);}sfx('win');}
   else if(S.auto)S.wave=Math.min(10,S.wave+1);
   S.runMax=Math.max(S.runMax,stage());S.best=Math.max(S.best,stage());uiDirty=true;
  }
@@ -5280,7 +5294,6 @@ function tickTimers(dt){tickAcc+=dt;if(tickAcc<1)return;tickAcc=0;const now=Date
 /* ================= KANAT / ESER ================= */
 function wingBuy(k){const w=WINGS.find(x=>x.k===k),o=S.wings[k],c=o?w.price*o.lv:w.price;if(S.feathers<c||(o&&o.lv>=10))return;S.feathers-=c;if(o)o.lv++;else{S.wings[k]={lv:1};S.wing=k;}recalc();uiDirty=true;sfx('equip');}
 function wingWear(k){S.wing=S.wing===k?null:k;recalc();uiDirty=true;}
-function artBuy(k){const a=ARTS.find(x=>x.k===k),o=S.arts[k],c=o?a.price*o.lv:a.price;if(S.gems<c||(o&&o.lv>=10))return;if(o&&S.artUp){toast('⏳ Zaten bir eser yükseliyor','#ff9aa6');return;}S.gems-=c;if(o){const dur=o.lv*20*60000;S.artUp={k,end:Date.now()+dur,dur};toast(`⏳ ${a.n} yükseltmesi başladı (${fmtTime(dur/1000)})`,'#ffcc4d');}else{S.arts[k]={lv:1};recalc();}uiDirty=true;sfx('equip');}
 function artFinish(){const u=S.artUp;if(!u)return;S.artUp=null;const o=S.arts[u.k];if(o){o.lv++;recalc();toast(`🏺 ${ARTS.find(x=>x.k===u.k).n} Sv.${o.lv}!`,'#ffcc4d');sfx('level');}uiDirty=true;}
 function artSpeed(){const u=S.artUp;if(!u)return;const rem=Math.max(0,u.end-Date.now()),use=Math.min(Math.ceil(rem/60000/COUPON_MIN),S.coupons);if(use<1){toast('⏱️ Hızlandırma kuponun yok','#ff9aa6');return;}S.coupons-=use;u.end-=use*COUPON_MIN*60000;if(Date.now()>=u.end)artFinish();uiDirty=true;}
 
@@ -6711,7 +6724,9 @@ function drawNar(t){const k=KH(),walking=!!(runT>0||(E&&E.state==='enter'));let 
  else if(walking)anim='walk';
  if(anim==='walk')narWind(k,t);
  const rdx=narRushDx();ctx.save();ctx.globalAlpha=al;ctx.translate(heroX()+rdx,groundY());if(rdx>0)narRushTrail(k,rdx);if(!!arcA())narArcherFx(k);if(rage>0)glow(0,-k*18,k*26,'255,80,60',.35);if(hero.skGlow>0){hero.skGlow-=1/60;glow(0,-k*22,k*34,'255,200,90',hero.skGlow*1.2);}
- narBody(k,t,anim,q,dx);ctx.restore();if(anim==='atk'&&NRUSH.t<0)narSeed(k,t,q);return;ctx.restore();}
+ narBody(k,t,anim,q,dx);try{esHand(k,t,anim,q,rdx);}catch(e){}ctx.restore();if(anim==='atk'&&NRUSH.t<0)narSeed(k,t,q);return;ctx.restore();}
+const ESS={f:0};
+function esHand(k,t,anim,q,rdx){if(hero.dead>0)return;const e=esEq();if(!e)return;const im=img('a/art/eser.webp?v=1');if(!im||!im.complete||!im.naturalWidth)return;const r=ARTS.indexOf(e),cell=im.naturalWidth/3;let f=0;if(anim==='atk')f=q<.28?1:q<.82?2:0;else if(anim==='walk')f=0;const sz=k*32,bob=Math.sin(t*3)*k*.6;if(f===2&&ESS.f!==2){const c=e.col,rr=parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16);try{glow(k*22,-k*22,k*28,rr,.5);burstAt(heroX()+rdx+k*22,groundY()-k*22,9,c,150);}catch(x){}}ESS.f=f;ctx.save();ctx.translate(k*15,-k*21+bob);if(f===0)ctx.rotate(.22);ctx.drawImage(im,f*cell,r*cell,cell,cell,-sz/2,-sz/2,sz,sz);ctx.restore();}
 function drawChibi(sp,anim,fr,x,fy,h,flip){const im=sp.im,R=sp.r,t=performance.now()/1000,ih=h*.82,iw=ih*R[2]/R[3];let dx=0,dy=0,rot=0,sx=1,sy=1,al=1;
  if(anim==='idle'){sy=1+.02*Math.sin(t*4);sx=2-sy;}else if(anim==='walk'){dy=-Math.abs(Math.sin(t*9))*ih*.05;rot=.04*Math.sin(t*9);}else if(anim==='atk'){const q=Math.sin(Math.PI*fr/9);rot=.22*q;dx=ih*.12*q;sx=1+.06*q;}else if(anim==='hurt'){dx=Math.sin(t*60)*ih*.03;}else if(anim==='die'){const q=fr/9;rot=-1.3*q;al=1-q*.6;dy=0;}
  ctx.save();ctx.translate(x,fy);if(flip)ctx.scale(-1,1);ctx.globalAlpha*=al;ctx.translate(dx,dy);ctx.rotate(rot);ctx.scale(sx,sy);if(anim==='hurt')ctx.filter='brightness(1.5) sepia(.6) saturate(3) hue-rotate(-25deg)';ctx.drawImage(im,R[0],R[1],R[2],R[3],-iw/2,-ih,iw,ih);ctx.filter='none';ctx.restore();return true;}
@@ -8105,7 +8120,7 @@ function renderPanel(){bagSync();
   const fpq=S.fpOn?fpGet(S.fpOn):null,wgE=S.wing&&WINGS.find(x=>x.k===S.wing)?`<span class="rltl n1">${wingIco(S.wing,46)}</span>`:'',bdE=(S.nvSel&&S.nvSel.fy&&GRL.fy.find(q=>q.k===S.nvSel.fy))?`<span class="rltl n1">${grIco('fy',GRL.fy.find(q=>q.k===S.nvSel.fy),48)}<b class="nvnm">${GRL.fy.find(q=>q.k===S.nvSel.fy).n}</b></span>`:fpq?`<span class="rltl n1"><canvas data-bird="${fpq.k}" width="128" height="106" style="width:54px;height:45px"></canvas></span>`:'';
   const sb=(img,lbl,act,k,col,lock)=>`<div class="gs gsb ${lock?'lk':''}" data-act="${act}" data-k="${k||''}" style="${col&&!lock?`background:${col};border-color:#8a5528`:''}">${lock?'<span class="gh">🔒</span>':img}<u>${lbl}</u></div>`;
   h+=`<div class="ggrid"><div class="gl">${['weapon','helmet','mask','shoulder','shield','boots','ring','amulet','armor','charm'].map(gs).join('')}${NAR?'':`<div class="gs gstat" data-act="hstat">${SIL('stat')}<u>Özellik</u></div>`}${NAR?'':(()=>{const lk=!MOUNT_ON||!unl('mount'),mk=!lk&&S.mount&&MSAD[S.mount]?S.mount:null,mo=mk&&S.mounts&&S.mounts[mk];return rt('binek','solo','pal:mount',lk,mk?`<canvas class="gmnt" data-mount="${mk}" width="150" height="110"></canvas>${mo&&mo.lv?`<i class="gmlv">Sv.${mo.lv}</i>`:''}`:'',mk?'gsq gmon':'gsq');})()}${NAR?'':rt('eser','solo','pal:art',!unl('art'),'','gsq')}</div>
-   <div class="gr grb">${rt('kal','solo','mys:relic',!unl('relic'),relTile(),relTile()?'rlon':'')}${NAR?rt('sirt','solo','pal:wing',!unl('wing'),wgE,wgE?'rlon':''):''}${NAR?rt('kus','peri','peri',!unl('bird'),bdE,bdE?'rlon':''):rt('kus','solo','pal:bird',!unl('bird'))}${rt('ruh','solo','mys:soul',!unl('trial'))}${NAR?(()=>{const lk=!MOUNT_ON||!unl('mount'),mk=!lk&&S.mount&&MSAD[S.mount]?S.mount:null,mo=mk&&S.mounts&&S.mounts[mk];return rt('binek','solo','pal:mount',lk,mk?`<canvas class="gmnt" data-mount="${mk}" width="150" height="110"></canvas>${mo&&mo.lv?`<i class="gmlv">Sv.${mo.lv}</i>`:''}`:'',mk?'gsq gmon':'gsq');})()+rt('eser','solo','pal:art',!unl('art')):rt('sirt','solo','pal:wing',!unl('wing'))+`<div class="gs gcls gcl2" data-act="solo" data-k="sk:sk">${PTI(VC()||'start',VE())}</div>`}</div></div>`;
+   <div class="gr grb">${rt('kal','solo','mys:relic',!unl('relic'),relTile(),relTile()?'rlon':'')}${NAR?rt('sirt','solo','pal:wing',!unl('wing'),wgE,wgE?'rlon':''):''}${NAR?rt('kus','peri','peri',!unl('bird'),bdE,bdE?'rlon':''):rt('kus','solo','pal:bird',!unl('bird'))}${rt('ruh','solo','mys:soul',!unl('trial'))}${NAR?(()=>{const lk=!MOUNT_ON||!unl('mount'),mk=!lk&&S.mount&&MSAD[S.mount]?S.mount:null,mo=mk&&S.mounts&&S.mounts[mk];return rt('binek','solo','pal:mount',lk,mk?`<canvas class="gmnt" data-mount="${mk}" width="150" height="110"></canvas>${mo&&mo.lv?`<i class="gmlv">Sv.${mo.lv}</i>`:''}`:'',mk?'gsq gmon':'gsq');})()+rt('eser','solo','pal:art',!unl('art'),(()=>{const e=esEq();return e?`<span class="rltl n1">${esIco(e.k,46)}</span>`:'';})(),esEq()?'rlon':''):rt('sirt','solo','pal:wing',!unl('wing'))+`<div class="gs gcls gcl2" data-act="solo" data-k="sk:sk">${PTI(VC()||'start',VE())}</div>`}</div></div>`;
   const q=S.quests.find(x=>qProg(x)>=x.goal)||S.quests[0];const qd=q&&QT[q.t];const qp=q?Math.min(q.goal,qProg(q)):0,qok=q&&qp>=q.goal;const tut=S.tut<TUT.length&&S.tut!==6?TUT[S.tut]:null;
   const ch=Math.floor(S.lamp.ch)||0;
   {const LAH=`<div class="lamparea">${tut?`<div class="qcard tut" ${tut.tab?`data-act="gotab" data-k="${tut.tab}"`:''}><b>📖 Rehber ${S.tut+1}/${TUT.length} <span style="float:right;display:inline-flex;align-items:center;gap:2px;color:#ff7ac0">+5<img src="a/i/gemp.png" style="width:13px;height:13px"></span></b><span style="opacity:1;font-size:10.5px;line-height:1.25;display:block">${tut.t}</span><button class="btn sm ghost" data-act="tutskip" style="margin-top:4px;padding:1px 8px;font-size:10px">Geç</button></div>`:`<div class="qcard ${qok?'ok':''}" ${q?`data-act="${qok?'qclaimh':'qgo'}" data-k="${q.t}"`:''}>${q?`<b><span class="qa qcic" ${q.t==='sell'?'style="background:url(a/i/gold.png) center/contain no-repeat"':QIC[q.t]?`style="--r:${QIC[q.t][0]};--c:${QIC[q.t][1]}"`:''}>${QIC[q.t]||q.t==='sell'?'':qd.i}</span>${qd.n} ${q.goal}</b><span class="qrw"><img src="a/i/gemp.png">${q.rew.gems}</span><div class="qbar"><i style="width:${qp/q.goal*100}%"></i></div><span>${fmt(qp)}/${fmt(q.goal)}</span>${qok?'<em>Ödülü al!</em>':''}`:'<b>Görev yok</b>'}</div>`}
@@ -8205,12 +8220,12 @@ function renderPanel(){bagSync();
   }
   if(PS==='art'){
    h+=`<div class="sec">📿 Eserler</div>`;
-  if(!unl('art'))h+=lockBox('art');else h+=`<div class="note" style="margin-bottom:8px">Sahip olduğun her eser kalıcı bonus verir. Elmasla alınır ve yükseltilir.</div>${(()=>{const ai=Math.max(0,Math.min(ARTS.length-1,S.aSel||0)),a=ARTS[ai],o=S.arts[a.k],c=o?a.price*o.lv:a.price,lv=o?o.lv:0,mx=o&&o.lv>=10,fm=l=>1+.5*(l-1),up=S.artUp&&S.artUp.k===a.k;
-  return `<div class="shw art"><div class="shrib">${a.n}</div><div class="shtier">Sv.${lv||'-'}</div><button class="sharr l" data-act="asel" data-k="-1">‹</button><button class="sharr r" data-act="asel" data-k="1">›</button><div style="${o?'':'filter:grayscale(1);opacity:.55'}" class="shic">${ic('a_'+a.k,96)}</div></div>
+  if(!unl('art'))h+=lockBox('art');else h+=`<div class="note" style="margin-bottom:8px">Eserler elinde taşınır, vururken kendi renginde parlar. Her boss 2 eser parçası düşürür; 10 parça eseri açar, yükseltmek Sv×10 parça ister.</div>${(()=>{artMig();S.efr=S.efr||{};const ai=Math.max(0,Math.min(ARTS.length-1,S.aSel||0)),a=ARTS[ai],o=S.arts[a.k],lv=o?o.lv:0,mx=o&&o.lv>=10,c=esCost(lv),have=S.efr[a.k]||0,fm=l=>1+.5*(l-1),eq=esEq(),on=eq&&eq.k===a.k;
+  return `<div class="shw art" style="--ec:${a.col}"><div class="shrib">${a.n}</div><div class="shtier">Sv.${lv||'-'}</div><button class="sharr l" data-act="asel" data-k="-1">‹</button><button class="sharr r" data-act="asel" data-k="1">›</button><div style="${o?'':'filter:grayscale(1);opacity:.55'}" class="shic esbig">${esIco(a.k,110,Math.floor(Date.now()/450)%3)}</div></div>
   <div class="shinfo"><div class="shcmp"><div><small>${o?'Şu an':'Alınca'}</small><b>${a.d}</b><i>×${fm(Math.max(1,lv)).toFixed(1)}</i></div><span>»</span><div><small>${mx?'MAKS':'Sonraki Sv.'+(lv+1)}</small><b>${a.d}</b><i class="up">×${fm(mx?lv:lv+1).toFixed(1)}</i></div></div>
-  ${o?`<div class="shstars">${[...Array(10)].map((_,k)=>`<i class="${k<o.lv?'on':''}">★</i>`).join('')}</div>`:''}${up?`<div class="ds" style="text-align:center;font-weight:800">⏳ <span data-cd="${S.artUp.end}">${fmtTime(Math.max(0,(S.artUp.end-Date.now())/1000))}</span></div>`:''}</div>
-  <div class="shbtn">${up?`<button class="qb blue" data-act="aspeed" ${S.coupons<1?'disabled':''}>Hızlandır ⏱️ ${S.coupons||0}</button>`:`<button class="qb gold" data-act="abuy" data-k="${a.k}" ${S.gems<c||mx||(o&&S.artUp)?'disabled':''}>${o?(mx?'MAKS':`Yükselt ${c}💎 · ⏳${o.lv*20}dk`):`Al ${c}💎`}</button>`}</div>
-  <div class="shthumbs">${ARTS.map((x,q)=>`<button class="sht ${q===ai?'on':''} ${S.arts[x.k]?'':'off'}" data-act="asel" data-k="=${q}">${ic('a_'+x.k,34)}${S.arts[x.k]?`<em>${S.arts[x.k].lv}</em>`:''}</button>`).join('')}</div>`;})()}`;
+  ${o?`<div class="shstars">${[...Array(10)].map((_,k)=>`<i class="${k<o.lv?'on':''}">★</i>`).join('')}</div>`:''}<div class="ds" style="text-align:center;font-weight:800">🔨 Parça: ${have}${mx?'':' / '+c}</div></div>
+  <div class="shbtn"><button class="qb gold" data-act="abuy" data-k="${a.k}" ${mx||have<c?'disabled':''}>${o?(mx?'MAKS':`Yükselt · ${c} parça`):`Aç · ${c} parça`}</button>${o?`<button class="qb ${on?'blue':'gold'}" data-act="awear" data-k="${a.k}" ${on?'disabled':''}>${on?'Elinde':'Eline al'}</button>`:''}</div>
+  <div class="shthumbs">${ARTS.map((x,q)=>`<button class="sht ${q===ai?'on':''} ${S.arts[x.k]?'':'off'}" data-act="asel" data-k="=${q}">${esIco(x.k,34)}${S.arts[x.k]?`<em>${S.arts[x.k].lv}</em>`:`<em style="background:#0009">${S.efr[x.k]||0}</em>`}</button>`).join('')}</div>`;})()}`;
   }
   if(PS==='wing'){
   h+=`<div class="sec">🪽 Kanatlar</div>`;
@@ -8519,7 +8534,7 @@ document.addEventListener('click',e=>{
   case 'tool':mineTool=el.dataset.k;uiDirty=true;break;
   case 'dig':dig(+el.dataset.r,+el.dataset.c);break;
   case 'res':research(el.dataset.k);break;case 'speed':speedUp();break;
-  case 'abuy':artBuy(el.dataset.k);break;case 'wbuy':wingBuy(el.dataset.k);break;case 'wear':wingWear(el.dataset.k);break;
+  case 'abuy':artBuy(el.dataset.k);break;case 'awear':artWear(el.dataset.k);break;case 'wbuy':wingBuy(el.dataset.k);break;case 'wear':wingWear(el.dataset.k);break;
   case 'afight':if($('#modal').style.display==='flex')closeModal();arenaFight(+el.dataset.i);break;case 'aclaim':arenaClaim();break;
   case 'login':claimLogin();break;case 'spin':spinWheel();break;case 'ach':claimAch(el.dataset.k);break;
   case 'x2':S.x2=!S.x2;x2Sync();toast(S.x2?'⏩ Savaş hızı ×2':'Savaş hızı normal','#7df3e1');break;
